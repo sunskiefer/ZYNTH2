@@ -31,6 +31,7 @@ the two randomizers, CHAOS and SHIFT, the mixer, presets, Q-Links and automation
 13. [Recipes](#13-recipes)
 14. [Every key combination](#14-every-key-combination)
 15. [Questions and troubleshooting](#15-questions-and-troubleshooting)
+16. [Lessons: step by step](#16-lessons-step-by-step)
 
 ---
 
@@ -192,6 +193,9 @@ track, not only the selected one.
 ---
 
 ## 5. The 23 chip voices
+
+**Every fader of every voice is explained in [VOICES.md](VOICES.md).** What each chip is and where it came from is
+in [CHIPS.md](CHIPS.md). This section is the overview.
 
 Every voice is a retro sound chip. Twelve run on open-source chip cores (the chip's own registers are programmed from
 the voice's controls, as a tracker or a sound driver would); eleven are models written for ZYNTH2 that follow the
@@ -571,3 +575,101 @@ purpose. Use another CLOCK, POKEY's 16 BIT, a longer Paula LENGTH, or FINE.
 
 **Is it heavy on the CPU?** Eight tracks of the heaviest voices with UNISON, FM, SUB, NOISE, the delay and SHIFT is
 the worst case: see the README's Testing section. The FM chips with four operators (OPL3, OPN2, OPM) cost the most; the PSGs, POKEY, the Game Boy and the DAC the least.
+
+---
+
+## 16. Lessons: step by step
+
+Five short lessons. Each one starts from a known place and tells you exactly what to press.
+
+### Lesson 1: a track from an empty pattern
+
+The factory project uses patterns A1 to A6. Pattern A7 is empty.
+
+1. On the PANEL press **SHIFT**, then step key **16** (PATTERN), then step key **7**. Press play.
+2. **The bass.** Tap **TRACK 1**. Go to the **VOICE** tab and tap **VOICE ◄ ►** until it reads **AY BUZZ**. Tap
+   **SOUND ►** until it reads **BUZZ BASS**.
+3. Back on the **PANEL**, tap step keys **1, 4, 7, 11, 14**. You hear the bass on those steps.
+4. Give the steps notes: turn **SELECT/GATE** to pick a step (it lights), then turn **BACK/NOTE** to change its note.
+5. Add accents: **SHIFT**, step key **1** (ACC), then tap the steps you want louder and brighter. **SHIFT** to leave.
+6. Add a slide: **SHIFT**, step key **2** (SLIDE), tap a step, **SHIFT**. That step glides into the next one.
+7. **The lead.** Tap **TRACK 2**. On VOICE pick **NES 2A03** and the starter **ARP PULSE**. Tap steps **1, 5, 9, 13**.
+   Each step plays a fast major arpeggio, so four steps sound like four chords.
+8. **The pad.** Tap **TRACK 3**. Pick **SCC**, starter **MORPH PAD**. Tap steps **1** and **9**.
+9. **Drums.** Tap **TRACK 4**, pick **BEEPER**, starter **1 BIT DRUM**, steps **1, 5, 9, 13**. Tap **TRACK 5**, pick
+   **NES 2A03**, starter **NOISE HAT**, steps **3, 7, 11, 15**.
+10. Go to the **MIXER**. Balance the five **LEVEL** faders and turn **DLY SEND** up a little on tracks 2 and 3.
+11. Save: **FX MOD** tab, **PERF**, choose a **SLOT**, **SAVE**, **SAVE** again.
+
+If you get lost, **SHIFT**, step key **12** (CLEAR) empties the selected track's steps.
+
+### Lesson 2: shape a SID lead by hand
+
+1. Pick a track, VOICE **SID 6581**, then press the big green **VOICE RESET** key so you start from its home sound.
+2. Put some steps in, or hold a pad, so you can hear it.
+3. **WAVE (V1):** move it through its eight positions and listen. Leave it on **PULSE**.
+4. **PULSE WIDTH (V2):** the centre is a full square. Move it off-centre until it sounds thinner and more nasal.
+5. **PWM (V3)** up about halfway, **PWM RATE (V4)** low. The tone now swirls by itself.
+6. **DETUNE (V9)** up a little. The three oscillators spread and the sound gets wide.
+7. **FILTER (V10)** to **LOW PASS**. Pull **FILTER CUTOFF (V11)** down until it is dull, and add some **FILTER RESO (V12)**.
+8. Now make the filter move on every note: **ENV DECAY (V17)** about halfway, then push **ENV > b (V19)** above the
+   centre. Each note now opens bright and closes. That is the classic SID "wow".
+9. Push **VEL > c (V20)** above the centre: accented steps change the pulse width, so they sound different.
+10. Finish on the PANEL with a little **DRIVE**, and on FX MOD set **SWARM** MODE to **UNISON** with a little MIX.
+11. Keep it: **FX MOD**, **SOUND**, a **SLOT**, **SAVE**, **SAVE**.
+
+Try the same steps on **SID 8580** and compare: cleaner, brighter, a more even filter.
+
+### Lesson 3: FM from nothing (OPL2)
+
+FM sounds confusing until you hear each control alone. This lesson does that.
+
+1. Pick **OPL2** and press **VOICE RESET**. Put in a few steps.
+2. Pull **MOD LEVEL (V4)** and **FEEDBACK (V5)** all the way down. You hear a plain sine: that is the carrier alone.
+3. Raise **MOD LEVEL** slowly. The sine gets brighter and buzzier. **MOD LEVEL is the brightness of FM.** Leave it
+   about a third up.
+4. Step **MOD MULT (V2)** upwards. Each step changes the colour: x1 is warm, x2 hollow, x3 and above more bell-like
+   and metallic. Then try **CAR MULT (V3)**: it changes which octave or harmonic you hear.
+5. Raise **FEEDBACK** a little: more bite. A lot: harsh, then noisy.
+6. Change **MOD WAVE (V6)** and **CAR WAVE (V7)** from SINE to the other three. These are what make the OPL2 sound
+   like a 1990s PC game.
+7. Make a pluck: on the VOICE page set the amp **SUSTAIN** to 0 and **DECAY** about halfway. Then push **ENV > a
+   (V18)** above the centre with a short **ENV DECAY (V17)**: the brightness now snaps down at the start of each note.
+8. Switch **CONNECT (V1)** to **ADDITIVE**: both operators are heard side by side, like an organ.
+
+The same ideas work on **Y8950**, **OPLL** (PRESET on USER), **OPL3**, **OPN2** and **OPM**. On the four-operator
+chips, start by stepping through **ALGORITHM** with MOD LEVEL a third up.
+
+### Lesson 4: chip tricks
+
+- **A chord from one track.** Any voice with **ARP**: set ARP to MAJOR or MINOR and ARP SPEED above the middle. Or
+  set **STACK** to MAJOR, MINOR or MAJ 7 for a held chord. Use SCALE (SHIFT + step 8) to keep the roots in key.
+- **The buzzer bass.** AY BUZZ with SHAPE on SAW DOWN, TONE LEVEL halfway, TONE RATIO on 1 : 2. Nudge **DETUNE** just
+  off the centre so the buzz and the square beat slowly.
+- **Drums from noise.** AY with MIXER on NOISE, or NES 2A03 with CHANNEL on a NOISE setting, amp SUSTAIN at 0 and a
+  short DECAY: a hat. Longer DECAY and lower noise pitch: a snare. BEEPER with **DRUM** up: a kick.
+- **A falling "zap".** NES 2A03 or GAME BOY: pull **SWEEP** below the centre, amp SUSTAIN at 0.
+- **A moving lead.** NES 2A03 or GAME BOY: **DUTY SWEEP** up. BEEPER: **WIDTH SWEEP** up.
+- **A note is out of tune.** That is the chip (VIC-20, AY BUZZ, POKEY in 8 BIT, PAULA with a short LENGTH). Keep it
+  for character, or fix it: another **CLOCK**, POKEY's **16 BIT JOINED**, a longer PAULA **LENGTH**, VIC-20's **PERIOD
+  STEP** higher, or **FINE (V14)**.
+- **Too thin.** FX MOD, **SWARM**: BBD for chorus, UNISON for a doubled voice. Or raise **SUB LVL** on the PANEL.
+- **Too harsh.** Pull the PANEL's **CUTOFF** down a little; the chips are bright and the filter is there for that.
+
+### Lesson 5: playing it live
+
+1. **Mutes.** MUTE with a track selected, or the MIXER's MUTE and SOLO keys for any track. **SHIFT + the big green
+   key** mutes everything; again brings it all back.
+2. **Pattern changes.** SHIFT, step 16, then a pattern: it switches at the end of the one playing, so it is always
+   in time.
+3. **CHAOS as a build.** Leave CHAOS at zero, then turn it up over a few bars: every track starts to drift. On FX MOD
+   set DEST to CUTOFF for movement that stays in tune, or PITCH for a detuned mess.
+4. **SHIFT as a riser.** Turn each track's SHIFT send up on the MIXER first. Then on FX MOD set FEEDBACK high and FREQ
+   just right of the centre, and bring the PANEL's SHIFT knob up: an endless rising swirl.
+5. **Freeze the delay.** FX MOD, **HOLD**: the delay loops what it has. Mute the tracks and play over the frozen loop;
+   **ADD** lets new sound into it.
+6. **Small surprises.** Keep SOUND RANDOM's knob low (about a quarter) and tap SOUND RANDOM on one track: the sound
+   changes a little, not completely. STEP RANDOM on one track gives a new line that still fits the others.
+7. **Hands on.** Map the Q-Links you use most ([§12](#12-playing-it-from-mpc)); TIMBRE and MORPH are the two that do
+   the most on every voice.
+

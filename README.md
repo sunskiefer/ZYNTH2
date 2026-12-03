@@ -78,7 +78,7 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
 | **NES 2A03** | Nintendo Entertainment System | written here |
 | **GAME BOY** | Game Boy | written here |
 
-**What each chip is, how it sounds and where it came from: [docs/CHIPS.md](docs/CHIPS.md).** Who made what, and
+**Every fader of every voice: [docs/VOICES.md](docs/VOICES.md).** **What each chip is, how it sounds and where it came from: [docs/CHIPS.md](docs/CHIPS.md).** Who made what, and
 every license: [CREDITS.md](CREDITS.md).
 
 The full control list of every voice is in the [user guide](docs/USER_GUIDE.md#5-the-23-chip-voices); how each is
