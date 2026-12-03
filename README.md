@@ -55,43 +55,43 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
 **Looking for a machine?** The voices are named after the chip, so here is every machine, the chip it carries and the
 voice to pick for it:
 
-| Machine | Who made it, when | The sound chip inside | Pick this voice |
+| Machine | Who made it, where, when | The sound chip inside | Pick this voice |
 |---|---|---|---|
-| **Commodore Amiga** | Commodore, 1985 | MOS 8364 "Paula" | **PAULA** |
-| **Commodore 64** | Commodore, 1982 | MOS 6581 SID | **SID 6581** |
-| **Commodore 64C** and later Commodore 128s | Commodore, 1986 | MOS 8580 SID | **SID 8580** |
-| **Commodore VIC-20** | Commodore, 1980 | MOS 6560 / 6561 VIC | **VIC-20** |
-| ZX Spectrum 16K / 48K | Sinclair, 1982 | no sound chip: a 1-bit speaker | BEEPER |
-| ZX Spectrum 128, +2, +3 | Sinclair / Amstrad, 1985 | General Instrument AY-3-8912 | AY, AY BUZZ |
-| Amstrad CPC | Amstrad, 1984 | General Instrument AY-3-8912 | AY, AY BUZZ |
-| MSX (built-in sound) | Microsoft / ASCII standard, 1983 | General Instrument AY-3-8910 | AY, AY BUZZ |
+| **Commodore Amiga** | Commodore (USA), 1985 | MOS 8364 "Paula" | **PAULA** |
+| **Commodore 64** | Commodore (USA), 1982 | MOS 6581 SID | **SID 6581** |
+| **Commodore 64C** and later Commodore 128s | Commodore (USA), 1986 | MOS 8580 SID | **SID 8580** |
+| **Commodore VIC-20** | Commodore (USA), 1980 | MOS 6560 / 6561 VIC | **VIC-20** |
+| ZX Spectrum 16K / 48K | Sinclair (UK), 1982 | no sound chip: a 1-bit speaker | BEEPER |
+| ZX Spectrum 128, +2, +3 | Sinclair / Amstrad (UK), 1985 | General Instrument AY-3-8912 | AY, AY BUZZ |
+| Amstrad CPC | Amstrad (UK), 1984 | General Instrument AY-3-8912 | AY, AY BUZZ |
+| MSX (built-in sound) | Microsoft / ASCII standard (Japan), 1983 | General Instrument AY-3-8910 | AY, AY BUZZ |
 | ZX Spectrum with TurboSound | add-on, 1990s | two AY / YM chips | TURBO AY |
-| ZX Spectrum Next | SpecNext, 2017 | three AY chips | TURBO AY |
-| Atari ST | Atari, 1985 | Yamaha YM2149 | AY (CLOCK on 2.00 MHZ ST, DAC on YM2149), AY BUZZ |
-| Atari STe | Atari, 1989 | Yamaha YM2149 plus 8-bit DMA sound | ATARI STE, AY |
-| Atari 400 / 800 / XL / XE | Atari, 1979 | Atari POKEY | POKEY |
-| MSX with a Konami sound cartridge | Konami, 1987 | Konami SCC / SCC+ | SCC |
-| MSX with FM-PAC (MSX-MUSIC) | Panasoft, 1988 | Yamaha YM2413 (OPLL) | OPLL |
+| ZX Spectrum Next | SpecNext (UK), 2017 | three AY chips | TURBO AY |
+| Atari ST | Atari (USA), 1985 | Yamaha YM2149 | AY (CLOCK on 2.00 MHZ ST, DAC on YM2149), AY BUZZ |
+| Atari STe | Atari (USA), 1989 | Yamaha YM2149 plus 8-bit DMA sound | ATARI STE, AY |
+| Atari 400 / 800 / XL / XE | Atari (USA), 1979 | Atari POKEY | POKEY |
+| MSX with a Konami sound cartridge | Konami (Japan), 1987 | Konami SCC / SCC+ | SCC |
+| MSX with FM-PAC (MSX-MUSIC) | Panasoft (Japan), 1988 | Yamaha YM2413 (OPLL) | OPLL |
 | MSX with MSX-AUDIO | Philips, Panasonic, Toshiba, 1980s | Yamaha Y8950 | Y8950 |
-| MSX with Moonsound | Sunrise, 1995 | Yamaha YMF278 (OPL4); ZYNTH2 has its FM half | OPL3 |
-| IBM PC with AdLib | Ad Lib, 1987 | Yamaha YM3812 (OPL2) | OPL2 |
-| IBM PC with Sound Blaster | Creative, 1989 | Yamaha YM3812 (OPL2) | OPL2 |
-| IBM PC with Sound Blaster Pro 2 / 16 | Creative, 1991 | Yamaha YMF262 (OPL3) | OPL3 |
-| IBM PC with Game Blaster | Creative, 1987 | two Philips SAA1099 | SAA1099 |
-| Sam Coupe | Miles Gordon Technology, 1989 | Philips SAA1099 | SAA1099 |
-| TI-99/4A | Texas Instruments, 1981 | Texas Instruments SN76489 family | SN76489 |
-| BBC Micro | Acorn, 1981 | Texas Instruments SN76489 | SN76489 |
-| ColecoVision | Coleco, 1982 | Texas Instruments SN76489 | SN76489 |
-| Sega Master System | Sega, 1985 | an SN76489 copy inside Sega's video chip | SN76489 |
-| Sega Master System FM unit (Japan) | Sega, 1987 | Yamaha YM2413 (OPLL) | OPLL |
-| Sega Mega Drive / Genesis | Sega, 1988 | Yamaha YM2612 (OPN2) | OPN2 |
-| Sharp X68000 | Sharp, 1987 | Yamaha YM2151 (OPM) | OPM |
+| MSX with Moonsound | Sunrise (Switzerland), 1995 | Yamaha YMF278 (OPL4); ZYNTH2 has its FM half | OPL3 |
+| IBM PC with AdLib | Ad Lib (Canada), 1987 | Yamaha YM3812 (OPL2) | OPL2 |
+| IBM PC with Sound Blaster | Creative (Singapore), 1989 | Yamaha YM3812 (OPL2) | OPL2 |
+| IBM PC with Sound Blaster Pro 2 / 16 | Creative (Singapore), 1991 | Yamaha YMF262 (OPL3) | OPL3 |
+| IBM PC with Game Blaster | Creative (Singapore), 1987 | two Philips SAA1099 | SAA1099 |
+| Sam Coupe | Miles Gordon Technology (UK), 1989 | Philips SAA1099 | SAA1099 |
+| TI-99/4A | Texas Instruments (USA), 1981 | Texas Instruments SN76489 family | SN76489 |
+| BBC Micro | Acorn (UK), 1981 | Texas Instruments SN76489 | SN76489 |
+| ColecoVision | Coleco (USA), 1982 | Texas Instruments SN76489 | SN76489 |
+| Sega Master System | Sega (Japan), 1985 | an SN76489 copy inside Sega's video chip | SN76489 |
+| Sega Master System FM unit (Japan) | Sega (Japan), 1987 | Yamaha YM2413 (OPLL) | OPLL |
+| Sega Mega Drive / Genesis | Sega (Japan), 1988 | Yamaha YM2612 (OPN2) | OPN2 |
+| Sharp X68000 | Sharp (Japan), 1987 | Yamaha YM2151 (OPM) | OPM |
 | Arcade boards of the 1980s | Sega, Capcom, Konami and others | Yamaha YM2151 (OPM) | OPM |
-| TRS-80 Color Computer | Tandy, 1980 | no sound chip: a 6-bit DAC | DAC6 |
-| Dragon 32 / 64 | Dragon Data, 1982 | no sound chip: a 6-bit DAC | DAC6 |
-| Nintendo Famicom / NES | Nintendo, 1983 | Ricoh 2A03 | NES 2A03 |
-| Famicom, Lagrange Point cartridge | Konami, 1991 | Konami VRC7 | VRC7 |
-| Nintendo Game Boy | Nintendo, 1989 | the sound unit inside its Sharp CPU | GAME BOY |
+| TRS-80 Color Computer | Tandy (USA), 1980 | no sound chip: a 6-bit DAC | DAC6 |
+| Dragon 32 / 64 | Dragon Data (UK), 1982 | no sound chip: a 6-bit DAC | DAC6 |
+| Nintendo Famicom / NES | Nintendo (Japan), 1983 | Ricoh 2A03 | NES 2A03 |
+| Famicom, Lagrange Point cartridge | Konami (Japan), 1991 | Konami VRC7 | VRC7 |
+| Nintendo Game Boy | Nintendo (Japan), 1989 | the sound unit inside its Sharp CPU | GAME BOY |
 
 On the VOICE page, tap the arrows beside the voice's name to step through them. The same list by chip:
 
@@ -128,6 +128,358 @@ The full control list of every voice is in the [user guide](docs/USER_GUIDE.md#5
 made is in [docs/VOICE_MAP.md](docs/VOICE_MAP.md). The models written here are not cycle-exact emulations and use no
 other emulator's code (the SIDs are not reSID). The OPL4's sample half needs its ROM and is not included; its FM half
 is the OPL3.
+
+## Every chip in full
+
+One sheet per voice: the real chip, who made it, what it has inside, the machines it was in, how it sounds, and how
+ZYNTH2 makes it (with whose code and under which license).
+
+### AY
+
+| | |
+|---|---|
+| **The chip** | General Instrument AY-3-8910 (Yamaha's copy: YM2149) |
+| **Made by** | General Instrument, USA |
+| **Year** | 1978 |
+| **What it has** | 3 square-wave channels, 1 noise generator, 1 shared volume envelope, 16 volume steps, 12-bit pitch |
+| **Machines** | ZX Spectrum 128, Amstrad CPC, MSX, Atari ST, Vectrex, Intellivision |
+| **Its sound** | bright, hollow, very clean |
+| **In ZYNTH2** | emu2149 by Mitsutaka Okazaki, MIT |
+| **Its 12 own faders** | MIXER, NOISE, STACK, SPREAD, ARP, ARP SPEED, CLOCK, DAC, CH 2 LEVEL, CH 3 LEVEL, TREMOLO, TREM RATE |
+| **TIMBRE / MORPH knobs** | NOISE / SPREAD |
+| **Starter sounds** | AY, ZX ARP, CPC LEAD, ST CHIP, NOISE HAT, POWER FIFTH, MINOR ARP, WIDE PAD |
+
+### AY BUZZ
+
+| | |
+|---|---|
+| **The chip** | the same AY / YM chip, with its volume envelope run fast enough to be an oscillator |
+| **Made by** | General Instrument, USA |
+| **Year** | 1978 |
+| **What it has** | 1 envelope "buzz" (saw or triangle), 1 square beside it, 1 noise |
+| **Machines** | Atari ST and ZX Spectrum music |
+| **Its sound** | a thick growling bass |
+| **In ZYNTH2** | emu2149 by Mitsutaka Okazaki, MIT |
+| **Its 12 own faders** | SHAPE, TONE LEVEL, TONE RATIO, NOISE LEVEL, NOISE RATE, DETUNE, CLOCK, DAC, TONE FOLLOW, BUZZ DEPTH, BUZZ RATE, SYNC SHIFT |
+| **TIMBRE / MORPH knobs** | SHAPE / DETUNE |
+| **Starter sounds** | AY BUZZ, BUZZ BASS, TRI BUZZ, ST BASS, SQUEAL LEAD, NOISE BUZZ, FIFTH BUZZ, DRONE BUZZ |
+
+### TURBO AY
+
+| | |
+|---|---|
+| **The chip** | two or three AY / YM chips together |
+| **Made by** | add-on makers; SpecNext, UK |
+| **Year** | 1990s; 2017 |
+| **What it has** | 6 or 9 square-wave channels |
+| **Machines** | ZX Spectrum with TurboSound, ZX Spectrum Next |
+| **Its sound** | wide, detuned walls of squares |
+| **In ZYNTH2** | emu2149 by Mitsutaka Okazaki, MIT |
+| **Its 12 own faders** | CHIPS, SPREAD, STACK, MIXER, NOISE, CHIP DETUNE, ARP, ARP SPEED, CLOCK, DAC, TREMOLO, TREM RATE |
+| **TIMBRE / MORPH knobs** | SPREAD / CHIP DETUNE |
+| **Starter sounds** | TURBO AY, TURBO PAD, SUPER CHORD, DOUBLE LEAD, OCTAVE WALL, ARP CHOIR, NOISE WASH, SINGLE CHIP |
+
+### SN76489
+
+| | |
+|---|---|
+| **The chip** | Texas Instruments SN76489 |
+| **Made by** | Texas Instruments, USA |
+| **Year** | 1979 |
+| **What it has** | 3 square-wave channels, 1 noise channel (white or periodic), 16 volume steps, 10-bit pitch, no envelope |
+| **Machines** | TI-99/4A, BBC Micro, ColecoVision, IBM PCjr, Sega Master System |
+| **Its sound** | simple and slightly rough, with a buzzy bass |
+| **In ZYNTH2** | emu76489 by Mitsutaka Okazaki, MIT |
+| **Its 12 own faders** | NOISE MODE, NOISE RATE, NOISE LEVEL, SPREAD, STACK, ARP, ARP SPEED, CLOCK, BASS BUZZ, TREMOLO, TREM RATE, CH 3 LEVEL |
+| **TIMBRE / MORPH knobs** | NOISE LEVEL / SPREAD |
+| **Starter sounds** | SN76489, PERIODIC BASS, TI LEAD, SMS ARP, WHITE HIT, BBC BUZZ, FIFTH CHORD, BELL PAD |
+
+### SAA1099
+
+| | |
+|---|---|
+| **The chip** | Philips SAA1099 |
+| **Made by** | Philips, Netherlands |
+| **Year** | 1980s |
+| **What it has** | 6 square-wave channels in stereo, 2 noise generators, 2 envelope generators, 8-bit pitch with a 3-bit octave |
+| **Machines** | Sam Coupe, Creative Game Blaster |
+| **Its sound** | like a bigger, softer AY |
+| **In ZYNTH2** | ZYNTH2 uses 3 channels, the noise and the envelope: a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | MIXER, NOISE, STACK, SPREAD, ENVELOPE, ENV RATE, NOISE RATE, OCTAVE SPREAD, ARP, ARP SPEED, CH 2 LEVEL, TREMOLO |
+| **TIMBRE / MORPH knobs** | NOISE / ENVELOPE |
+| **Starter sounds** | SAA1099, SAM LEAD, ENV SAW, ENV TRI BASS, WIDE CHORD, NOISE SNARE, ZIGZAG, STEREO PAD |
+
+### POKEY
+
+| | |
+|---|---|
+| **The chip** | Atari POKEY |
+| **Made by** | Atari, USA |
+| **Year** | 1979 |
+| **What it has** | 4 channels, 8-bit dividers (two can join into 16-bit), polynomial counters of 4, 5, 9 and 17 bits for distortion, a high-pass trick, 16 volume steps |
+| **Machines** | Atari 400 / 800 / XL / XE, Atari arcade boards |
+| **Its sound** | from clean squares to gritty buzz to noise |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | MODE, HI PASS, STACK, SPREAD, RESOLUTION, CLOCK, POLY RATE, HP DETUNE, ARP, ARP SPEED, TREMOLO, CH 2 LEVEL |
+| **TIMBRE / MORPH knobs** | MODE / HI PASS |
+| **Starter sounds** | POKEY, BUZZ BASS, POLY5 LEAD, DISTORTED, POLY17 HIT, SIREN, HI PASS PAIR, ATARI ARP |
+
+### VIC-20
+
+| | |
+|---|---|
+| **The chip** | MOS 6560 (NTSC) / 6561 (PAL) "VIC" |
+| **Made by** | MOS Technology (Commodore), USA |
+| **Year** | 1980 |
+| **What it has** | 3 square-wave voices an octave apart, 1 noise voice, 7-bit pitch, one 16-step volume for all |
+| **Machines** | Commodore VIC-20 |
+| **Its sound** | thin and never quite in tune |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | VOICE, STACK, SPREAD, NOISE, PERIOD STEP, CLOCK, VOLUME STEPS, ARP, ARP SPEED, TREMOLO, TREM RATE, BASS MIX |
+| **TIMBRE / MORPH knobs** | NOISE / PERIOD STEP |
+| **Starter sounds** | VIC-20, BASS VOICE, SOPRANO LEAD, PERIOD STEP, NOISE CRASH, ARP CHORD, VOLUME STAIRS, BASS PAD |
+
+### SID 6581
+
+| | |
+|---|---|
+| **The chip** | MOS 6581 SID |
+| **Made by** | MOS Technology (Commodore), USA; designed by Bob Yannes |
+| **Year** | 1982 |
+| **What it has** | 3 oscillators (triangle, saw, pulse, noise and combinations), ring modulation, hard sync, an ADSR per voice, an analogue multimode filter, 16-bit pitch |
+| **Machines** | Commodore 64 |
+| **Its sound** | a small analogue synth: fat, dirty, alive |
+| **In ZYNTH2** | not reSID; a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | WAVE, PULSE WIDTH, PWM, PWM RATE, RING, SYNC, OSC 2 INTERVAL, OSC 3 INTERVAL, DETUNE, FILTER, FILTER CUTOFF, FILTER RESO |
+| **TIMBRE / MORPH knobs** | PULSE WIDTH / FILTER CUTOFF |
+| **Starter sounds** | SID 6581, SAW LEAD, PULSE BASS, SYNC LEAD, RING BELL, COMBINED, NOISE DRUM, PWM PAD |
+
+### SID 8580
+
+| | |
+|---|---|
+| **The chip** | MOS 8580 SID |
+| **Made by** | MOS Technology (Commodore), USA |
+| **Year** | 1986 |
+| **What it has** | the same as the 6581, with working combined waveforms and a cleaner, more even filter |
+| **Machines** | Commodore 64C, later Commodore 128s |
+| **Its sound** | cleaner and brighter than the 6581 |
+| **In ZYNTH2** | not reSID; a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | WAVE, PULSE WIDTH, PWM, PWM RATE, RING, SYNC, OSC 2 INTERVAL, OSC 3 INTERVAL, DETUNE, FILTER, FILTER CUTOFF, FILTER RESO |
+| **TIMBRE / MORPH knobs** | PULSE WIDTH / FILTER CUTOFF |
+| **Starter sounds** | SID 8580, CLEAN SAW, PULSE LEAD, TRI PAD, HIGH PASS, NOTCH SWEEP, SYNC BASS, COMBI PAD |
+
+### SCC
+
+| | |
+|---|---|
+| **The chip** | Konami SCC (051649) and SCC+ (052539) |
+| **Made by** | Konami, Japan |
+| **Year** | 1987 |
+| **What it has** | 5 channels, each playing a 32-byte 8-bit waveform the program can redraw, 12-bit pitch, 16 volume steps |
+| **Machines** | Konami's MSX cartridges (Nemesis 2, Salamander, Snatcher) |
+| **Its sound** | smooth, organ-like, bell-like |
+| **In ZYNTH2** | emu2212 by Mitsutaka Okazaki, MIT |
+| **Its 12 own faders** | WAVE A, WAVE B, MORPH, STACK, SPREAD, BITS, SMOOTH, FOLD, WAVE SKEW, ARP, ARP SPEED, CH LEVELS |
+| **TIMBRE / MORPH knobs** | MORPH / SMOOTH |
+| **Starter sounds** | SCC, KONAMI LEAD, ORGAN, MORPH PAD, BASS WAVE, CRUSHED, FOLD SAW, BELL ARP |
+
+### OPLL
+
+| | |
+|---|---|
+| **The chip** | Yamaha YM2413 (OPLL) |
+| **Made by** | Yamaha, Japan |
+| **Year** | 1986 |
+| **What it has** | 9 channels of 2-operator FM, 15 built-in instruments and 1 user instrument |
+| **Machines** | MSX-MUSIC / FM-PAC, Sega Master System FM unit |
+| **Its sound** | soft, slightly toy-like FM |
+| **In ZYNTH2** | emu2413 by Mitsutaka Okazaki, MIT |
+| **Its 12 own faders** | PRESET, MOD MULT, CAR MULT, MOD LEVEL, FEEDBACK, ATTACK, DECAY, SUSTAIN, MOD WAVE, CAR WAVE, LFO, KEY SCALE |
+| **TIMBRE / MORPH knobs** | MOD LEVEL / FEEDBACK |
+| **Starter sounds** | OPLL, PIANO, VIOLIN, TRUMPET, SYN BASS, VIBRAPHONE, USER FM, ORGAN |
+
+### VRC7
+
+| | |
+|---|---|
+| **The chip** | Konami VRC7 |
+| **Made by** | Konami, Japan |
+| **Year** | 1991 |
+| **What it has** | 6 channels of 2-operator FM, its own 15 built-in instruments and 1 user instrument |
+| **Machines** | the Famicom game Lagrange Point |
+| **Its sound** | like the OPLL, brighter and more metallic |
+| **In ZYNTH2** | emu2413 by Mitsutaka Okazaki, MIT |
+| **Its 12 own faders** | PRESET, MOD MULT, CAR MULT, MOD LEVEL, FEEDBACK, ATTACK, DECAY, SUSTAIN, MOD WAVE, CAR WAVE, LFO, KEY SCALE |
+| **TIMBRE / MORPH knobs** | MOD LEVEL / FEEDBACK |
+| **Starter sounds** | VRC7, BELL, CASTLEVANIA ORGAN, SLAP BASS, BRASS, SQUARE LEAD, USER FM, HARPSICHORD |
+
+### Y8950
+
+| | |
+|---|---|
+| **The chip** | Yamaha Y8950 |
+| **Made by** | Yamaha, Japan |
+| **Year** | 1980s |
+| **What it has** | 9 channels of 2-operator FM (sine only), plus an ADPCM sample channel that ZYNTH2 does not use |
+| **Machines** | MSX-AUDIO cartridges (Philips, Panasonic, Toshiba) |
+| **Its sound** | warm, plain FM |
+| **In ZYNTH2** | ymfm by Aaron Giles, BSD-3-Clause |
+| **Its 12 own faders** | CONNECT, MOD MULT, CAR MULT, MOD LEVEL, FEEDBACK, MOD ATTACK, MOD DECAY, CAR ATTACK, CAR DECAY, SUSTAIN, LFO, KEY SCALE |
+| **TIMBRE / MORPH knobs** | MOD LEVEL / FEEDBACK |
+| **Starter sounds** | Y8950, FM PIANO, ADD ORGAN, FM BASS, MSX AUDIO LEAD, BELL, PAD, TREMOLO EP |
+
+### OPL2
+
+| | |
+|---|---|
+| **The chip** | Yamaha YM3812 (OPL2) |
+| **Made by** | Yamaha, Japan |
+| **Year** | 1985 |
+| **What it has** | 9 channels of 2-operator FM, 4 waveforms, tremolo and vibrato |
+| **Machines** | AdLib, Sound Blaster |
+| **Its sound** | the buzzy, nasal sound of early PC games |
+| **In ZYNTH2** | ymfm by Aaron Giles, BSD-3-Clause |
+| **Its 12 own faders** | CONNECT, MOD MULT, CAR MULT, MOD LEVEL, FEEDBACK, MOD WAVE, CAR WAVE, ATTACK, DECAY, SUSTAIN, LFO, KEY SCALE |
+| **TIMBRE / MORPH knobs** | MOD LEVEL / FEEDBACK |
+| **Starter sounds** | OPL2, ADLIB LEAD, SQUARE BASS, FM BELL, ORGAN, PWM BUZZ, VIBE, FEEDBACK GROWL |
+
+### OPL3
+
+| | |
+|---|---|
+| **The chip** | Yamaha YMF262 (OPL3) |
+| **Made by** | Yamaha, Japan |
+| **Year** | about 1990 |
+| **What it has** | 18 channels of 2-operator FM or up to 6 of 4-operator, 8 waveforms, stereo |
+| **Machines** | Sound Blaster Pro 2, Sound Blaster 16; the FM half of the Moonsound's OPL4 |
+| **Its sound** | richer and deeper than the OPL2 |
+| **In ZYNTH2** | ymfm by Aaron Giles, BSD-3-Clause |
+| **Its 12 own faders** | ALGORITHM, MULT 1, MULT 3, MULT 4, LEVEL 1, LEVEL 3, WAVE, FEEDBACK, ATTACK, DECAY, SUSTAIN, LFO |
+| **TIMBRE / MORPH knobs** | LEVEL 1 / LEVEL 3 |
+| **Starter sounds** | OPL3, 4-OP PIANO, DOOM BASS, PARALLEL ORGAN, SINGLE OP, SYNTH PAD, METAL BELL, OPL4 STYLE |
+
+### OPN2
+
+| | |
+|---|---|
+| **The chip** | Yamaha YM2612 (OPN2) |
+| **Made by** | Yamaha, Japan |
+| **Year** | 1988 |
+| **What it has** | 6 channels of 4-operator FM, 8 algorithms, an LFO, one channel usable as a sample DAC |
+| **Machines** | Sega Mega Drive / Genesis |
+| **Its sound** | punchy, gritty, aggressive |
+| **In ZYNTH2** | ymfm by Aaron Giles, BSD-3-Clause |
+| **Its 12 own faders** | ALGORITHM, MULT 1, MULT 2, MOD LEVEL, FEEDBACK, ATTACK, DECAY, SUSTAIN, DETUNE, MULT 3, LFO AM, LFO PM |
+| **TIMBRE / MORPH knobs** | MOD LEVEL / FEEDBACK |
+| **Starter sounds** | OPN2, GENESIS BASS, SLAP, ELEC PIANO, BRASS, CLEAN GUITAR, SYNTH LEAD, BELL PAD |
+
+### OPM
+
+| | |
+|---|---|
+| **The chip** | Yamaha YM2151 (OPM) |
+| **Made by** | Yamaha, Japan |
+| **Year** | 1983 |
+| **What it has** | 8 channels of 4-operator FM, 8 algorithms, an LFO, a noise generator |
+| **Machines** | arcade boards (Sega, Capcom, Konami and others), Sharp X68000, Yamaha CX5M |
+| **Its sound** | clean, glassy, polished |
+| **In ZYNTH2** | ymfm by Aaron Giles, BSD-3-Clause |
+| **Its 12 own faders** | ALGORITHM, MULT 1, MULT 2, MOD LEVEL, FEEDBACK, ATTACK, DECAY, SUSTAIN, DETUNE, MULT 3, LFO AM, LFO PM |
+| **TIMBRE / MORPH knobs** | MOD LEVEL / FEEDBACK |
+| **Starter sounds** | OPM, X68000 LEAD, ARCADE BASS, ELEC PIANO, STRINGS, TUBULAR BELL, DETUNE KEYS, LFO WOBBLE |
+
+### PAULA
+
+| | |
+|---|---|
+| **The chip** | MOS 8364 "Paula" |
+| **Made by** | Commodore, USA |
+| **Year** | 1985 |
+| **What it has** | 4 channels of 8-bit samples (2 left, 2 right), 6-bit volume, pitch set by an integer period, channels can modulate each other |
+| **Machines** | Commodore Amiga |
+| **Its sound** | real samples, a little crunchy |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | WAVE A, WAVE B, MORPH, LENGTH, BITS, MODULATION, MOD AMOUNT, MOD RATIO, STACK, SPREAD, ARP, ARP SPEED |
+| **TIMBRE / MORPH knobs** | MORPH / MODULATION |
+| **Starter sounds** | PAULA, PROTRACKER STRINGS, SAW BASS, AM TREMOLO, FM METAL, CHORD STACK, LOW RES, MORPH PAD |
+
+### ATARI STE
+
+| | |
+|---|---|
+| **The chip** | the Atari STe's DMA sound |
+| **Made by** | Atari, USA |
+| **Year** | 1989 |
+| **What it has** | 8-bit stereo sample playback at 6.25, 12.5, 25 or 50 kHz |
+| **Machines** | Atari STe |
+| **Its sound** | lo-fi at the low rates, clean at the top |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | WAVE A, WAVE B, MORPH, RATE, BITS, INTERPOLATE, STACK, SPREAD, ARP, ARP SPEED, TREMOLO, TREM RATE |
+| **TIMBRE / MORPH knobs** | MORPH / RATE |
+| **Starter sounds** | ATARI STE, DMA STRINGS, 25K BRASS, 6K GRIT, 12K ORGAN, INTERPOLATED, STACKED, TREMOLO PAD |
+
+### BEEPER
+
+| | |
+|---|---|
+| **The chip** | no chip: one speaker bit |
+| **Made by** | Sinclair, UK |
+| **Year** | 1982 |
+| **What it has** | 1 bit, on or off; several notes are faked by switching very fast |
+| **Machines** | ZX Spectrum 16K / 48K |
+| **Its sound** | harsh, fizzy, thin |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | MODE, PULSE WIDTH, WIDTH SWEEP, DETUNE, STACK, ARP, ARP SPEED, NOISE, LOOP RATE, CLICK, PHASE, DRUM |
+| **TIMBRE / MORPH knobs** | PULSE WIDTH / WIDTH SWEEP |
+| **Starter sounds** | BEEPER, TRITONE, 1 BIT LEAD, PHASER, SQUEEKER, OCTODE, 1 BIT DRUM, BEEP ARP |
+
+### DAC6
+
+| | |
+|---|---|
+| **The chip** | no chip: a 6-bit digital-to-analogue converter |
+| **Made by** | Tandy, USA; Dragon Data, UK |
+| **Year** | 1980; 1982 |
+| **What it has** | 6 bits, every sample written by the CPU |
+| **Machines** | TRS-80 Color Computer, Dragon 32 / 64 |
+| **Its sound** | stepped and grainy |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | WAVE A, WAVE B, MORPH, RATE, BITS, STACK, SPREAD, ARP, ARP SPEED, NOISE, TREMOLO, TREM RATE |
+| **TIMBRE / MORPH knobs** | MORPH / RATE |
+| **Starter sounds** | DAC6, COCO SQUARE, DRAGON TRI, 6 BIT ORGAN, LOW RATE, NOISE SNARE, BIT BASS, STACK LEAD |
+
+### NES 2A03
+
+| | |
+|---|---|
+| **The chip** | Ricoh 2A03 (PAL: 2A07) |
+| **Made by** | Ricoh for Nintendo, Japan |
+| **Year** | 1983 |
+| **What it has** | 2 pulse channels (4 widths), 1 triangle (16 steps), 1 noise (long or short), 1 sample channel that ZYNTH2 does not use |
+| **Machines** | Nintendo Famicom / NES |
+| **Its sound** | the classic console sound |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | CHANNEL, DUTY, DUTY SWEEP, DETUNE, SWEEP, ARP, ARP SPEED, VOLUME STEPS, STACK, SPREAD, TREMOLO, TREM RATE |
+| **TIMBRE / MORPH knobs** | DUTY / DUTY SWEEP |
+| **Starter sounds** | NES 2A03, PULSE LEAD, TRIANGLE BASS, NOISE HAT, NOISE SNARE, ARP PULSE, DETUNED DUO, CHORD |
+
+### GAME BOY
+
+| | |
+|---|---|
+| **The chip** | the sound unit inside the Game Boy's Sharp CPU |
+| **Made by** | Nintendo / Sharp, Japan |
+| **Year** | 1989 |
+| **What it has** | 2 pulse channels (4 widths), 1 wave channel (32 four-bit samples), 1 noise (15 or 7 bit), stereo |
+| **Machines** | Nintendo Game Boy |
+| **Its sound** | like the NES, softer, rounder bass |
+| **In ZYNTH2** | a model written for ZYNTH2 by L'Cronx (LXR02 Open-Source license) |
+| **Its 12 own faders** | CHANNEL, DUTY, WAVE, NOISE WIDTH, NOISE CLOCK, DUTY SWEEP, VOLUME STEPS, SWEEP, STACK, SPREAD, ARP, ARP SPEED |
+| **TIMBRE / MORPH knobs** | DUTY / WAVE |
+| **Starter sounds** | GAME BOY, PULSE LEAD, WAVE BASS, NOISE HIT, 7 BIT NOISE, WAVE LEAD, SWEEP ZAP, ARP |
+
+What every fader does is in [docs/VOICES.md](docs/VOICES.md); each chip's story is in [docs/CHIPS.md](docs/CHIPS.md).
 
 ## The licenses
 
