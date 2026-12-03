@@ -78,6 +78,9 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
 | **NES 2A03** | Nintendo Entertainment System | written here |
 | **GAME BOY** | Game Boy | written here |
 
+**What each chip is, how it sounds and where it came from: [docs/CHIPS.md](docs/CHIPS.md).** Who made what, and
+every license: [CREDITS.md](CREDITS.md).
+
 The full control list of every voice is in the [user guide](docs/USER_GUIDE.md#5-the-23-chip-voices); how each is
 made is in [docs/VOICE_MAP.md](docs/VOICE_MAP.md). The models written here are not cycle-exact emulations and use no
 other emulator's code (the SIDs are not reSID). The OPL4's sample half needs its ROM and is not included; its FM half
