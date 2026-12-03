@@ -52,34 +52,46 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
 
 ## The voices
 
-**Looking for a machine?** The voices are named after the chip, so here is which voice to pick for each machine:
+**Looking for a machine?** The voices are named after the chip, so here is every machine, the chip it carries and the
+voice to pick for it:
 
-| Machine | Pick this voice |
-|---|---|
-| **Commodore Amiga** | **PAULA** |
-| **Commodore 64** | **SID 6581** |
-| **Commodore 64C, Commodore 128** | **SID 8580** |
-| **Commodore VIC-20** | **VIC-20** |
-| ZX Spectrum 48K (the beeper) | BEEPER |
-| ZX Spectrum 128, Amstrad CPC, MSX (built-in sound) | AY, AY BUZZ |
-| ZX Spectrum with TurboSound, ZX Spectrum Next | TURBO AY |
-| Atari ST | AY (CLOCK on 2.00 MHZ ST, DAC on YM2149), AY BUZZ |
-| Atari STe | ATARI STE (and AY) |
-| Atari 400 / 800 / XL / XE | POKEY |
-| MSX with a Konami SCC cartridge | SCC |
-| MSX with FM-PAC (MSX-MUSIC) | OPLL |
-| MSX with MSX-AUDIO | Y8950 |
-| MSX with Moonsound (FM half) | OPL3 |
-| IBM PC with AdLib or Sound Blaster | OPL2 |
-| IBM PC with Sound Blaster Pro 2 or 16 | OPL3 |
-| Sega Master System, BBC Micro, TI-99/4A, ColecoVision | SN76489 |
-| Sega Mega Drive / Genesis | OPN2 |
-| Sharp X68000, arcade boards | OPM |
-| Sam Coupe | SAA1099 |
-| TRS-80 Color Computer, Dragon 32/64 | DAC6 |
-| Nintendo NES / Famicom | NES 2A03 |
-| Famicom with Konami's VRC7 (Lagrange Point) | VRC7 |
-| Nintendo Game Boy | GAME BOY |
+| Machine | Who made it, when | The sound chip inside | Pick this voice |
+|---|---|---|---|
+| **Commodore Amiga** | Commodore, 1985 | MOS 8364 "Paula" | **PAULA** |
+| **Commodore 64** | Commodore, 1982 | MOS 6581 SID | **SID 6581** |
+| **Commodore 64C** and later Commodore 128s | Commodore, 1986 | MOS 8580 SID | **SID 8580** |
+| **Commodore VIC-20** | Commodore, 1980 | MOS 6560 / 6561 VIC | **VIC-20** |
+| ZX Spectrum 16K / 48K | Sinclair, 1982 | no sound chip: a 1-bit speaker | BEEPER |
+| ZX Spectrum 128, +2, +3 | Sinclair / Amstrad, 1985 | General Instrument AY-3-8912 | AY, AY BUZZ |
+| Amstrad CPC | Amstrad, 1984 | General Instrument AY-3-8912 | AY, AY BUZZ |
+| MSX (built-in sound) | Microsoft / ASCII standard, 1983 | General Instrument AY-3-8910 | AY, AY BUZZ |
+| ZX Spectrum with TurboSound | add-on, 1990s | two AY / YM chips | TURBO AY |
+| ZX Spectrum Next | SpecNext, 2017 | three AY chips | TURBO AY |
+| Atari ST | Atari, 1985 | Yamaha YM2149 | AY (CLOCK on 2.00 MHZ ST, DAC on YM2149), AY BUZZ |
+| Atari STe | Atari, 1989 | Yamaha YM2149 plus 8-bit DMA sound | ATARI STE, AY |
+| Atari 400 / 800 / XL / XE | Atari, 1979 | Atari POKEY | POKEY |
+| MSX with a Konami sound cartridge | Konami, 1987 | Konami SCC / SCC+ | SCC |
+| MSX with FM-PAC (MSX-MUSIC) | Panasoft, 1988 | Yamaha YM2413 (OPLL) | OPLL |
+| MSX with MSX-AUDIO | Philips, Panasonic, Toshiba, 1980s | Yamaha Y8950 | Y8950 |
+| MSX with Moonsound | Sunrise, 1995 | Yamaha YMF278 (OPL4); ZYNTH2 has its FM half | OPL3 |
+| IBM PC with AdLib | Ad Lib, 1987 | Yamaha YM3812 (OPL2) | OPL2 |
+| IBM PC with Sound Blaster | Creative, 1989 | Yamaha YM3812 (OPL2) | OPL2 |
+| IBM PC with Sound Blaster Pro 2 / 16 | Creative, 1991 | Yamaha YMF262 (OPL3) | OPL3 |
+| IBM PC with Game Blaster | Creative, 1987 | two Philips SAA1099 | SAA1099 |
+| Sam Coupe | Miles Gordon Technology, 1989 | Philips SAA1099 | SAA1099 |
+| TI-99/4A | Texas Instruments, 1981 | Texas Instruments SN76489 family | SN76489 |
+| BBC Micro | Acorn, 1981 | Texas Instruments SN76489 | SN76489 |
+| ColecoVision | Coleco, 1982 | Texas Instruments SN76489 | SN76489 |
+| Sega Master System | Sega, 1985 | an SN76489 copy inside Sega's video chip | SN76489 |
+| Sega Master System FM unit (Japan) | Sega, 1987 | Yamaha YM2413 (OPLL) | OPLL |
+| Sega Mega Drive / Genesis | Sega, 1988 | Yamaha YM2612 (OPN2) | OPN2 |
+| Sharp X68000 | Sharp, 1987 | Yamaha YM2151 (OPM) | OPM |
+| Arcade boards of the 1980s | Sega, Capcom, Konami and others | Yamaha YM2151 (OPM) | OPM |
+| TRS-80 Color Computer | Tandy, 1980 | no sound chip: a 6-bit DAC | DAC6 |
+| Dragon 32 / 64 | Dragon Data, 1982 | no sound chip: a 6-bit DAC | DAC6 |
+| Nintendo Famicom / NES | Nintendo, 1983 | Ricoh 2A03 | NES 2A03 |
+| Famicom, Lagrange Point cartridge | Konami, 1991 | Konami VRC7 | VRC7 |
+| Nintendo Game Boy | Nintendo, 1989 | the sound unit inside its Sharp CPU | GAME BOY |
 
 On the VOICE page, tap the arrows beside the voice's name to step through them. The same list by chip:
 
