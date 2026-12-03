@@ -1,0 +1,544 @@
+{
+ "plugin": "ZYNTH2",
+ "format": "qlink-map 1",
+ "savedAt": "2026-10-13T17:00:00.000Z",
+ "pages": {
+  "panel": {
+   "knobs": [
+    {
+     "n": 1,
+     "key": "srnd_amt"
+    },
+    {
+     "n": 2,
+     "key": "dly_wet"
+    },
+    {
+     "n": 3,
+     "key": "dly_time"
+    },
+    {
+     "n": 4,
+     "key": "sel"
+    },
+    {
+     "n": 5,
+     "key": "note"
+    },
+    {
+     "n": 6,
+     "key": "chaos_depth"
+    },
+    {
+     "n": 7,
+     "key": "shift_mix"
+    },
+    {
+     "n": 8,
+     "key": "rnd_amt"
+    },
+    {
+     "n": 9,
+     "key": "drive"
+    },
+    {
+     "n": 10,
+     "key": "timbre"
+    },
+    {
+     "n": 11,
+     "key": "morph"
+    },
+    {
+     "n": 12,
+     "key": "vcf_env"
+    },
+    {
+     "n": 13,
+     "key": "resonance"
+    },
+    {
+     "n": 14,
+     "key": "cutoff"
+    },
+    {
+     "n": 15,
+     "key": "fmode"
+    },
+    {
+     "n": 16,
+     "key": "wave"
+    },
+    {
+     "n": 17,
+     "key": "vca_atk"
+    },
+    {
+     "n": 18,
+     "key": "vca_env"
+    },
+    {
+     "n": 19,
+     "key": "sustain"
+    },
+    {
+     "n": 20,
+     "key": "vca_rel"
+    },
+    {
+     "n": 21,
+     "key": "lfo_rate"
+    },
+    {
+     "n": 22,
+     "key": "lfo_lvl"
+    },
+    {
+     "n": 23,
+     "key": "sub_lvl"
+    }
+   ]
+  },
+  "voice": {
+   "knobs": [
+    {
+     "n": 1,
+     "key": "v1"
+    },
+    {
+     "n": 2,
+     "key": "v2"
+    },
+    {
+     "n": 3,
+     "key": "v3"
+    },
+    {
+     "n": 4,
+     "key": "v4"
+    },
+    {
+     "n": 5,
+     "key": "v5"
+    },
+    {
+     "n": 6,
+     "key": "v6"
+    },
+    {
+     "n": 7,
+     "key": "voice"
+    },
+    {
+     "n": 8,
+     "key": "track"
+    },
+    {
+     "n": 9,
+     "key": "v7"
+    },
+    {
+     "n": 10,
+     "key": "v8"
+    },
+    {
+     "n": 11,
+     "key": "v9"
+    },
+    {
+     "n": 12,
+     "key": "v10"
+    },
+    {
+     "n": 13,
+     "key": "v11"
+    },
+    {
+     "n": 14,
+     "key": "v12"
+    },
+    {
+     "n": 15,
+     "key": "env_cv"
+    },
+    {
+     "n": 16,
+     "key": "pitch_dec"
+    },
+    {
+     "n": 17,
+     "key": "v13"
+    },
+    {
+     "n": 18,
+     "key": "v14"
+    },
+    {
+     "n": 19,
+     "key": "v15"
+    },
+    {
+     "n": 20,
+     "key": "v16"
+    },
+    {
+     "n": 21,
+     "key": "v17"
+    },
+    {
+     "n": 22,
+     "key": "v18"
+    },
+    {
+     "n": 23,
+     "key": "v19"
+    },
+    {
+     "n": 24,
+     "key": "v20"
+    },
+    {
+     "n": 25,
+     "key": "vca_atk"
+    },
+    {
+     "n": 26,
+     "key": "vca_env"
+    },
+    {
+     "n": 27,
+     "key": "sustain"
+    },
+    {
+     "n": 28,
+     "key": "vca_rel"
+    },
+    {
+     "n": 29,
+     "key": "vcf_atk"
+    },
+    {
+     "n": 30,
+     "key": "vcf_dec"
+    },
+    {
+     "n": 31,
+     "key": "vcf_sus"
+    },
+    {
+     "n": 32,
+     "key": "vcf_rel"
+    },
+    {
+     "n": 33,
+     "key": "acc_amt"
+    },
+    {
+     "n": 34,
+     "key": "acc_sweep"
+    },
+    {
+     "n": 35,
+     "key": "slide_time"
+    },
+    {
+     "n": 36,
+     "key": "fm_ratio"
+    },
+    {
+     "n": 37,
+     "key": "fm_lvl"
+    }
+   ]
+  },
+  "fxmod": {
+   "knobs": [
+    {
+     "n": 1,
+     "key": "dly_time"
+    },
+    {
+     "n": 2,
+     "key": "dly_in"
+    },
+    {
+     "n": 3,
+     "key": "dly_fb"
+    },
+    {
+     "n": 4,
+     "key": "dly_wet"
+    },
+    {
+     "n": 5,
+     "key": "dly_mode"
+    },
+    {
+     "n": 6
+    },
+    {
+     "n": 7
+    },
+    {
+     "n": 8
+    },
+    {
+     "n": 9,
+     "key": "chaos_rate"
+    },
+    {
+     "n": 10,
+     "key": "chaos_wild"
+    },
+    {
+     "n": 11,
+     "key": "chaos_dest"
+    },
+    {
+     "n": 12,
+     "key": "shift_freq"
+    },
+    {
+     "n": 13,
+     "key": "shift_fb"
+    },
+    {
+     "n": 14,
+     "key": "shift_mode"
+    },
+    {
+     "n": 15,
+     "key": "pr_slot"
+    },
+    {
+     "n": 16
+    },
+    {
+     "n": 17,
+     "key": "drive_pos"
+    },
+    {
+     "n": 18,
+     "key": "curve"
+    },
+    {
+     "n": 19,
+     "key": "fmodel"
+    },
+    {
+     "n": 20,
+     "key": "keytrack"
+    },
+    {
+     "n": 21,
+     "key": "noise_lvl"
+    },
+    {
+     "n": 22
+    },
+    {
+     "n": 23
+    },
+    {
+     "n": 24
+    },
+    {
+     "n": 25,
+     "key": "sw_mode"
+    },
+    {
+     "n": 26,
+     "key": "sw_rate"
+    },
+    {
+     "n": 27,
+     "key": "detune"
+    },
+    {
+     "n": 28,
+     "key": "sw_mix"
+    },
+    {
+     "n": 29,
+     "key": "mod_wave"
+    },
+    {
+     "n": 30,
+     "key": "mod_dest"
+    },
+    {
+     "n": 31,
+     "key": "mod_sync"
+    }
+   ]
+  },
+  "mixer": {
+   "knobs": [
+    {
+     "n": 1,
+     "key": "mix_lvl1"
+    },
+    {
+     "n": 2,
+     "key": "mix_lvl2"
+    },
+    {
+     "n": 3,
+     "key": "mix_lvl3"
+    },
+    {
+     "n": 4,
+     "key": "mix_lvl4"
+    },
+    {
+     "n": 5,
+     "key": "mix_lvl5"
+    },
+    {
+     "n": 6,
+     "key": "mix_lvl6"
+    },
+    {
+     "n": 7,
+     "key": "mix_lvl7"
+    },
+    {
+     "n": 8,
+     "key": "mix_lvl8"
+    },
+    {
+     "n": 9,
+     "key": "mix_pan1"
+    },
+    {
+     "n": 10,
+     "key": "mix_pan2"
+    },
+    {
+     "n": 11,
+     "key": "mix_pan3"
+    },
+    {
+     "n": 12,
+     "key": "mix_pan4"
+    },
+    {
+     "n": 13,
+     "key": "mix_pan5"
+    },
+    {
+     "n": 14,
+     "key": "mix_pan6"
+    },
+    {
+     "n": 15,
+     "key": "mix_pan7"
+    },
+    {
+     "n": 16,
+     "key": "mix_pan8"
+    },
+    {
+     "n": 17,
+     "key": "mix_snd1"
+    },
+    {
+     "n": 18,
+     "key": "mix_snd2"
+    },
+    {
+     "n": 19,
+     "key": "mix_snd3"
+    },
+    {
+     "n": 20,
+     "key": "mix_snd4"
+    },
+    {
+     "n": 21,
+     "key": "mix_snd5"
+    },
+    {
+     "n": 22,
+     "key": "mix_snd6"
+    },
+    {
+     "n": 23,
+     "key": "mix_snd7"
+    },
+    {
+     "n": 24,
+     "key": "mix_snd8"
+    },
+    {
+     "n": 25,
+     "key": "mix_chs1"
+    },
+    {
+     "n": 26,
+     "key": "mix_chs2"
+    },
+    {
+     "n": 27,
+     "key": "mix_chs3"
+    },
+    {
+     "n": 28,
+     "key": "mix_chs4"
+    },
+    {
+     "n": 29,
+     "key": "mix_chs5"
+    },
+    {
+     "n": 30,
+     "key": "mix_chs6"
+    },
+    {
+     "n": 31,
+     "key": "mix_chs7"
+    },
+    {
+     "n": 32,
+     "key": "mix_chs8"
+    },
+    {
+     "n": 33,
+     "key": "mix_shs1"
+    },
+    {
+     "n": 34,
+     "key": "mix_shs2"
+    },
+    {
+     "n": 35,
+     "key": "mix_shs3"
+    },
+    {
+     "n": 36,
+     "key": "mix_shs4"
+    },
+    {
+     "n": 37,
+     "key": "mix_shs5"
+    },
+    {
+     "n": 38,
+     "key": "mix_shs6"
+    },
+    {
+     "n": 39,
+     "key": "mix_shs7"
+    },
+    {
+     "n": 40,
+     "key": "mix_shs8"
+    },
+    {
+     "n": 41,
+     "key": "mix_master"
+    }
+   ]
+  }
+ }
+}
