@@ -52,6 +52,37 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
 
 ## The voices
 
+**Looking for a machine?** The voices are named after the chip, so here is which voice to pick for each machine:
+
+| Machine | Pick this voice |
+|---|---|
+| **Commodore Amiga** | **PAULA** |
+| **Commodore 64** | **SID 6581** |
+| **Commodore 64C, Commodore 128** | **SID 8580** |
+| **Commodore VIC-20** | **VIC-20** |
+| ZX Spectrum 48K (the beeper) | BEEPER |
+| ZX Spectrum 128, Amstrad CPC, MSX (built-in sound) | AY, AY BUZZ |
+| ZX Spectrum with TurboSound, ZX Spectrum Next | TURBO AY |
+| Atari ST | AY (CLOCK on 2.00 MHZ ST, DAC on YM2149), AY BUZZ |
+| Atari STe | ATARI STE (and AY) |
+| Atari 400 / 800 / XL / XE | POKEY |
+| MSX with a Konami SCC cartridge | SCC |
+| MSX with FM-PAC (MSX-MUSIC) | OPLL |
+| MSX with MSX-AUDIO | Y8950 |
+| MSX with Moonsound (FM half) | OPL3 |
+| IBM PC with AdLib or Sound Blaster | OPL2 |
+| IBM PC with Sound Blaster Pro 2 or 16 | OPL3 |
+| Sega Master System, BBC Micro, TI-99/4A, ColecoVision | SN76489 |
+| Sega Mega Drive / Genesis | OPN2 |
+| Sharp X68000, arcade boards | OPM |
+| Sam Coupe | SAA1099 |
+| TRS-80 Color Computer, Dragon 32/64 | DAC6 |
+| Nintendo NES / Famicom | NES 2A03 |
+| Famicom with Konami's VRC7 (Lagrange Point) | VRC7 |
+| Nintendo Game Boy | GAME BOY |
+
+On the VOICE page, tap the arrows beside the voice's name to step through them. The same list by chip:
+
 | Voice | The chip | Core |
 |---|---|---|
 | **AY** | AY-3-8910 / YM2149: ZX Spectrum 128, Amstrad CPC, MSX, Atari ST | emu2149 (MIT) |
