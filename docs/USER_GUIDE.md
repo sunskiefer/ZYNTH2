@@ -534,7 +534,7 @@ RANDOM: every track gets a part over the pattern's harmony. Then on each track S
 |---|---|
 | TRACK 1-8 | select a track |
 | SHIFT + MUTE | RESET: the factory project |
-| Ice key | VOICE RESET (the voice's home sound) |
+| The big green key | VOICE RESET (the voice's home sound) |
 | SHIFT + green key | MUTE ALL / all back |
 | STEP RANDOM | a new line on the selected track |
 | SHIFT + STEP RANDOM | its setup (then STEP RANDOM: every track) |
