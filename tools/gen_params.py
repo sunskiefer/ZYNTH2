@@ -59,7 +59,7 @@ SOUND = [
     ("PITCH_DEC", "pitch_dec", "PITCH DEC", 0.3, None),
     ("LEVEL", "level", "LEVEL", 0.8, None),
     ("PAN", "pan", "PAN", 0.5, None),
-    ("FMODEL", "fmodel", "FILTER MODEL", 0, ["POLIVOKS", "DIODE"]),
+    ("FMODEL", "fmodel", "FILTER MODEL", 0, ["POLIV", "DIODE", "WASP", "W.HP"]),
     ("KEYTRACK", "keytrack", "KEY TRACK", 0.5, None),
     ("SW_MODE", "sw_mode", "SWARM MODE", 0, ["BBD", "UNISON"]),
     ("SW_RATE", "sw_rate", "SWARM RATE", 0.3, None),

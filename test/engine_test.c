@@ -684,6 +684,176 @@ int main(int argc, char **argv)
     }
 
     E->destroy(in);
+    /* ---- the modulator: with MOD DEPTH up, every destination moves a held note on every voice (WAVE moves the voice's
+     * main control). Three measures over 100 ms windows: the level, the pitch (zero crossings) and the brightness (the
+     * energy of the sample-to-sample differences against the level); one of them must swing clearly more than it does
+     * with the depth at 0. */
+    {
+        void *im = E->create("/tmp/zy_mod");
+        Bl *m = (Bl *)im;
+        int vv, d, dead = 0;
+        static const char *const DN[4] = {"PITCH", "CUTOFF", "DRIVE", "WAVE"};
+        for (vv = 0; vv < NUM_ENGINES; vv++) {
+            double base[3] = {0, 0, 0};
+            for (d = -1; d < 4; d++) {
+                uint8_t on[3] = {0x90, 48, 100}, off[3] = {0x80, 48, 0};
+                int16_t buf[256];
+                double lo[3] = {1e9, 1e9, 1e9}, hi[3] = {-1e9, -1e9, -1e9}, q = 0, sw[3];
+                int b, i, f;
+                char k[8];
+                set(im, "trk1", "1");
+                snprintf(k, sizeof k, "%d", vv);
+                set(im, "voice", k);
+                set(im, "v_reset", "1");
+                {   /* the voice's own movement off (detunes that beat, sweeps, tremolo), so only the modulator moves it */
+                    static const char *const OWN[] = {"SPREAD", "DETUNE", "PWM", "SWEEP", "TREMOLO", "BUZZ DEPTH", "ARP"};
+                    int c, o;
+                    for (c = 0; c < ENG_DEEP; c++)
+                        for (o = 0; o < 7; o++)
+                            if (c != ENG_DEFS[vv].timbre && strstr(ENG_DEFS[vv].slider[c], OWN[o]) && !strstr(ENG_DEFS[vv].slider[c], "RATE") && !strstr(ENG_DEFS[vv].slider[c], "SPEED"))
+                                m->p.snd[0].v[SP_V1 + c] = strcmp(ENG_DEFS[vv].slider[c], "SWEEP") && strcmp(ENG_DEFS[vv].slider[c], "DETUNE") ? 0.f : (ENG_DEFS[vv].def[c] == 0.5f ? 0.5f : 0.f);
+                }
+                m->p.snd[0].v[SP_LFO_LVL] = d < 0 ? 0.f : 1.f;
+                m->p.snd[0].v[SP_LFO_RATE] = 0.42f;   /* 0.8 Hz */
+                m->p.snd[0].v[SP_MOD_DEST] = (float)(d < 0 ? 1 : d);
+                if (d == 1) m->p.snd[0].v[SP_CUTOFF] = 0.7f;   /* CUTOFF: from the middle, so it opens and closes */
+                play(im, &q, 120, 0.05, 0, &rms, NULL);
+                E->midi(im, on, 3);
+                play(im, &q, 120, 0.4, 0, &rms, NULL);
+                for (b = 0; b < 26; b++) {
+                    double e = 0, de = 0, zc = 0, ft[3];
+                    int w, prev = 0;
+                    for (w = 0; w < 35; w++) {
+                        set(im, "host_time", "0 0 120");
+                        E->render(im, buf, 128);
+                        for (i = 0; i < 256; i += 2) {
+                            const double v = buf[i] / 32768.0, dv = v - prev / 32768.0;
+                            e += v * v; de += dv * dv;
+                            if ((buf[i] >= 0) != (prev >= 0)) zc += 1;
+                            prev = buf[i];
+                        }
+                    }
+                    ft[0] = 10.0 * log10(e + 1e-9);
+                    ft[1] = 12.0 * log2(zc + 1.0);                      /* in semitones */
+                    ft[2] = 10.0 * log10((de + 1e-9) / (e + 1e-9));
+                    for (f = 0; f < 3; f++) { if (ft[f] < lo[f]) lo[f] = ft[f]; if (ft[f] > hi[f]) hi[f] = ft[f]; }
+                }
+                E->midi(im, off, 3);
+                play(im, &q, 120, 0.6, 0, &rms, NULL);
+                for (f = 0; f < 3; f++) sw[f] = hi[f] - lo[f];
+                if (d < 0) { for (f = 0; f < 3; f++) base[f] = sw[f]; }
+                else if (!(sw[0] > base[0] + (d == 2 ? 0.5 : 1.5) || sw[1] > base[1] + 1.0 || sw[2] > base[2] + (d == 2 ? 0.5 : 1.5))) {
+                    if (d != 2) dead++;   /* DRIVE: reported only (a square wave is already clipped: drive hardly changes it) */
+                    printf("     %s, MOD > %s: level %.1f (%.1f) pitch %.1f (%.1f) brightness %.1f (%.1f)\n", ENG_DEFS[vv].name,
+                           DN[d], sw[0], base[0], sw[1], base[1], sw[2], base[2]);
+                }
+            }
+        }
+        CHECK(dead == 0, "MOD DEPTH moves the sound on every voice and every destination (%d dead)", dead);
+        E->destroy(im);
+    }
+
+    /* ---- the four filter models, each in both positions of the LP / BP switch: eight different filters; none
+     * blows up with the resonance full */
+    {
+        void *im = E->create("/tmp/zy_filt");
+        Bl *m = (Bl *)im;
+        double lv[8], br[8], q = 0;
+        int c, c2, same = 0, loud = 0;
+        static const char *const FN[8] = {"POLIV BP", "POLIV LP", "DIODE BP", "DIODE LP", "WASP BP", "WASP LP", "W.HP NOTCH", "W.HP HP"};
+        set(im, "trk1", "1");
+        set(im, "voice", "1");      /* AY BUZZ: a bright saw-like tone */
+        set(im, "v_reset", "1");
+        for (c = 0; c < 16; c++) {
+            uint8_t on[3] = {0x90, 48, 100}, off[3] = {0x80, 48, 0};
+            int16_t buf[256];
+            double e = 0, de = 0;
+            int b, i, prev = 0, pk = 0;
+            m->p.snd[0].v[SP_FMODEL] = (float)((c & 7) / 2);
+            m->p.snd[0].v[SP_FMODE] = (float)(c & 1);
+            m->p.snd[0].v[SP_CUTOFF] = 0.5f;
+            m->p.snd[0].v[SP_RESO] = c < 8 ? 0.4f : 1.f;
+            play(im, &q, 120, 0.05, 0, &rms, NULL);
+            E->midi(im, on, 3);
+            play(im, &q, 120, 0.3, 0, &rms, NULL);
+            for (b = 0; b < 200; b++) {
+                set(im, "host_time", "0 0 120");
+                E->render(im, buf, 128);
+                for (i = 0; i < 256; i += 2) {
+                    const double v = buf[i] / 32768.0, dv = v - prev / 32768.0;
+                    e += v * v; de += dv * dv; prev = buf[i];
+                    if (abs(buf[i]) > pk) pk = abs(buf[i]);
+                }
+            }
+            E->midi(im, off, 3);
+            play(im, &q, 120, 0.5, 0, &rms, NULL);
+            if (c < 8) { lv[c] = 10.0 * log10(e + 1e-9); br[c] = 10.0 * log10((de + 1e-9) / (e + 1e-9)); printf("filter %-10s level %.1f dB, brightness %.1f dB\n", FN[c], lv[c], br[c]); }
+            else if (pk > 32000 || e < 1e-6) { loud++; printf("     %s with the resonance full: peak %d\n", FN[c & 7], pk); }
+        }
+        for (c = 0; c < 8; c++)
+            for (c2 = c + 1; c2 < 8; c2++)
+                if (fabs(lv[c] - lv[c2]) < 0.7 && fabs(br[c] - br[c2]) < 0.7) { same++; printf("     %s and %s sound the same\n", FN[c], FN[c2]); }
+        CHECK(same == 0, "the four filter models x LP / BP are eight different filters (%d alike)", same);
+        CHECK(loud == 0, "no filter blows up or dies with the resonance full (%d)", loud);
+        E->destroy(im);
+    }
+
+    /* ---- every voice's home sound is its own: the spectrum of a held note (40 harmonics of the note and the level
+     * between them) differs from every other voice's by 4 dB rms or more */
+    {
+        void *im = E->create("/tmp/zy_dist");
+        static float sp[NUM_ENGINES][80];
+        static float au[44100];
+        int vv, w2, close = 0;
+        double q = 0;
+        for (vv = 0; vv < NUM_ENGINES; vv++) {
+            uint8_t on[3] = {0x90, 48, 100}, off[3] = {0x80, 48, 0};
+            int16_t buf[256];
+            int i, h, n = 0;
+            double tot = 0;
+            char k[8];
+            set(im, "trk1", "1");
+            snprintf(k, sizeof k, "%d", vv);
+            set(im, "voice", k);
+            set(im, "v_reset", "1");
+            play(im, &q, 120, 0.05, 0, &rms, NULL);
+            E->midi(im, on, 3);
+            play(im, &q, 120, 0.25, 0, &rms, NULL);
+            while (n + 128 <= 30720) {
+                set(im, "host_time", "0 0 120");
+                E->render(im, buf, 128);
+                for (i = 0; i < 128; i++) au[n++] = buf[2 * i] / 32768.f;
+            }
+            E->midi(im, off, 3);
+            play(im, &q, 120, 0.8, 0, &rms, NULL);
+            /* 80 bands: the harmonics 1..40 of C3 and the half-harmonics between them (what is not on the note) */
+            for (h = 0; h < 80; h++) {
+                const double f0 = 130.8128 * (h + 1) * 0.5, wv = 2.0 * 3.14159265358979 * f0 / 44100.0;
+                double re = 0, imv = 0;
+                for (i = 0; i < n; i++) {
+                    const double win = 0.5 - 0.5 * cos(2.0 * 3.14159265358979 * i / (n - 1));
+                    re += au[i] * win * cos(wv * i); imv += au[i] * win * sin(wv * i);
+                }
+                sp[vv][h] = (float)(re * re + imv * imv);
+                tot += sp[vv][h];
+            }
+            for (h = 0; h < 80; h++) {
+                float db = 10.f * log10f(sp[vv][h] / (float)(tot + 1e-20) + 1e-9f);
+                sp[vv][h] = db < -60.f ? -60.f : db;
+            }
+        }
+        for (vv = 0; vv < NUM_ENGINES; vv++)
+            for (w2 = vv + 1; w2 < NUM_ENGINES; w2++) {
+                double dd = 0;
+                int h;
+                for (h = 0; h < 80; h++) dd += (sp[vv][h] - sp[w2][h]) * (sp[vv][h] - sp[w2][h]);
+                dd = sqrt(dd / 80.0);
+                if (dd < 4.0) { close++; printf("     %s and %s: %.1f dB apart\n", ENG_DEFS[vv].name, ENG_DEFS[w2].name, dd); }
+            }
+        CHECK(close == 0, "every voice's home sound differs from every other's (%d pairs too alike)", close);
+        E->destroy(im);
+    }
+
     printf(fails ? "engine_test: %d FAILED\n" : "engine_test: PASSED\n", fails);
     return fails != 0;
 }

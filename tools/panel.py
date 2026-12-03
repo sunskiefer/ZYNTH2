@@ -141,7 +141,7 @@ THUMB_SW = (8, 16)      # the toggle switches' thumb
 
 # ---------------------------------------------------------------- selector bars (MODULES): key -> (x, y, w, h, n)
 BARS = [("drive_pos", 25, mods(290), 182, 18, 2), ("curve", 28, mods(345), 183, 19, 3),
-        ("fmodel", 249, mods(290), 182, 18, 2), ("sw_mode", 485, mods(289), 182, 18, 2),
+        ("fmodel", 249, mods(290), 182, 18, 4), ("sw_mode", 485, mods(289), 182, 18, 2),
         ("mod_wave", 721, mods(281), 213, 21, 5), ("mod_dest", 723, mods(354), 214, 21, 4)]
 LABEL_OPTS = [("mod_sync", [(941, mods(292), 39, 14), (938, mods(391), 47, 12)])]
 SYNC_SLOT = (961, mods(317), mods(381))       # x, y0, y1: the FREE / TEMPO switch

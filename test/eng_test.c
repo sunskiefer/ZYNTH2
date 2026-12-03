@@ -157,7 +157,7 @@ int main(int argc, char **argv)
                 int i;
                 /* the controls that work through another: that one set first (in the reference too) */
                 static const struct { int t, c, dep; float v; } DEPS[] = {
-                    {ENG_AYBUZZ, 9, 0, .1f}, {ENG_AY, 11, 10, .8f}, {ENG_TURBO, 11, 10, .8f}, {ENG_SN, 10, 9, .8f},
+                    {ENG_AYBUZZ, 9, 0, .1f}, {ENG_SN, 11, 8, 0.f}, {ENG_AY, 11, 10, .8f}, {ENG_TURBO, 11, 10, .8f}, {ENG_SN, 10, 9, .8f},
                     {ENG_SN, 6, 5, .2f}, {ENG_TURBO, 7, 6, .2f}, {ENG_SAA, 9, 8, .2f}, {ENG_POKEY, 9, 8, .2f},
                     {ENG_POKEY, 7, 1, .8f}, {ENG_POKEY, 6, 0, .7f}, {ENG_VIC, 8, 7, .2f}, {ENG_VIC, 10, 9, .8f},
                     {ENG_SCC, 10, 9, .2f}, {ENG_PAULA, 6, 5, .4f}, {ENG_PAULA, 7, 5, .4f}, {ENG_PAULA, 11, 10, .2f},

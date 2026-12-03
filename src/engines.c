@@ -86,11 +86,20 @@ void eng_reset(Eng *e, int type)
     if (mi && eng_on_core(e->type)) mi_reset(mi, e->type);
 }
 
+/* each voice's output trim: the home sounds at about the same loudness */
+static const float TRIM[NUM_ENGINES] = {
+    [ENG_AY] = 1.2f, [ENG_AYBUZZ] = 1.8f, [ENG_TURBO] = 2.3f, [ENG_SN] = 1.15f, [ENG_SAA] = .9f, [ENG_POKEY] = .8f,
+    [ENG_VIC] = .62f, [ENG_SID6581] = .8f, [ENG_SID8580] = .9f, [ENG_SCC] = 1.45f, [ENG_OPLL] = 1.8f, [ENG_VRC7] = 1.1f,
+    [ENG_Y8950] = 3.6f, [ENG_OPL2] = 1.3f, [ENG_OPL3] = .95f, [ENG_OPN2] = 1.1f, [ENG_OPM] = 1.9f, [ENG_PAULA] = 1.f,
+    [ENG_STE] = 2.f, [ENG_BEEPER] = .7f, [ENG_DAC6] = 1.15f, [ENG_NES] = .7f, [ENG_GB] = 2.6f,
+};
+
 void eng_render(Eng *e, const EngIn *in, float *out, int n)
 {
     if (eng_on_core(e->type)) {
         if (e->mi) mi_render(e->mi, e->type, &e->u.core, in, out, n);
         else memset(out, 0, sizeof(float) * (size_t)n);
     } else fam_render(e->type, &e->u.fam, in, out, n);
+    { const float g = TRIM[e->type]; int k; for (k = 0; k < n; k++) out[k] *= g; }
     e->fresh = 0;
 }

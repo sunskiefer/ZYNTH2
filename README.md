@@ -1,4 +1,4 @@
-# ZYNTH2 v0.1.0
+# ZYNTH2 v0.1.1
 
 ![ZYNTH2, the front panel](docs/img/panel.png)
 
@@ -14,7 +14,7 @@ A native VST2 instrument for the Akai Force and MPC standalone (MPC OS 3.x, thro
 **The full manual: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)** (every page and control, the 23 voices and their 184
 starter sounds, the sequencer, the randomizers, CHAOS and SHIFT, presets, Q-Links, recipes, every key combination).
 
-**Status: 0.1.0, not yet tested on a device** (`tested.json` is empty). Every build is tested offline as ARM code
+**Status: 0.1.1. 0.1.0 was tested on a Force (it ran; its voices were too alike, fixed in 0.1.1); 0.1.1 itself is not yet tested on a device** (`tested.json` is empty). Every build is tested offline as ARM code
 under qemu (see [Testing](#testing)). Report anything odd under Issues.
 
 ## What it is
@@ -29,7 +29,7 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
 - **The chips keep their own arithmetic:** the period registers that quantise the pitch, the polynomial counters, the
   bit depths, the 4-bit volume steps, the FM chips' own operators and envelopes.
 - **The shared chain, unchanged from LXRXXL ZYNTH:** FM on any voice, SUB, NOISE, the swarm (BBD or UNISON), DRIVE,
-  the Polivoks or diode-ladder filter with its ADSR, the amp ADSR, the pitch envelope, a modulator, accent and slide.
+  four filter models (Polivoks, diode ladder, and the Wasp as low-pass / band-pass or high-pass / notch) with an ADSR, the amp ADSR, the pitch envelope, a modulator, accent and slide.
 - **The same effects:** the tape / digital delay, CHAOS (a Lorenz attractor moving every track's pitch, cutoff,
   timbre or pan) and SHIFT (a frequency shifter / ring modulator on a send bus).
 - **STEP RANDOM** writes parts over a harmony each pattern keeps; **SOUND RANDOM** makes a new sound that suits the voice.

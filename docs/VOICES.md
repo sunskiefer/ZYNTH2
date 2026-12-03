@@ -49,6 +49,8 @@ Three square channels and noise. Start here for classic chip leads, arps and hat
 
 - **TIMBRE knob:** NOISE. **MORPH knob:** SPREAD.
 - **ENV > a:** NOISE. **ENV > b:** SPREAD. **VEL > c:** NOISE.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** CH 2 LEVEL.
+- **Home sound:** STACK UNISON, SPREAD 10, CH 2 LEVEL 80, CH 3 LEVEL 60.
 - **Starter sounds:** AY, ZX ARP, CPC LEAD, ST CHIP, NOISE HAT, POWER FIFTH, MINOR ARP, WIDE PAD.
 
 ## AY BUZZ
@@ -72,6 +74,8 @@ The AY's envelope run fast as an oscillator. The buzzer bass.
 
 - **TIMBRE knob:** SHAPE. **MORPH knob:** DETUNE.
 - **ENV > a:** DETUNE. **ENV > b:** BUZZ DEPTH. **VEL > c:** TONE LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** TONE LEVEL.
+- **Home sound:** the defaults.
 - **Starter sounds:** AY BUZZ, BUZZ BASS, TRI BUZZ, ST BASS, SQUEAL LEAD, NOISE BUZZ, FIFTH BUZZ, DRONE BUZZ.
 
 ## TURBO AY
@@ -95,6 +99,8 @@ Up to three AYs, nine voices on one note. Pads and walls of squares.
 
 - **TIMBRE knob:** SPREAD. **MORPH knob:** CHIP DETUNE.
 - **ENV > a:** SPREAD. **ENV > b:** CHIP DETUNE. **VEL > c:** SPREAD.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** TREMOLO.
+- **Home sound:** CHIPS 3 CHIPS  9 VOICES, SPREAD 35, CHIP DETUNE 50.
 - **Starter sounds:** TURBO AY, TURBO PAD, SUPER CHORD, DOUBLE LEAD, OCTAVE WALL, ARP CHOIR, NOISE WASH, SINGLE CHIP.
 
 ## SN76489
@@ -118,6 +124,8 @@ Three squares and noise, a touch rougher than the AY, with the periodic-noise ba
 
 - **TIMBRE knob:** NOISE LEVEL. **MORPH knob:** SPREAD.
 - **ENV > a:** NOISE LEVEL. **ENV > b:** SPREAD. **VEL > c:** NOISE LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** SPREAD.
+- **Home sound:** BASS BUZZ 75, SPREAD 12, NOISE LEVEL 0.
 - **Starter sounds:** SN76489, PERIODIC BASS, TI LEAD, SMS ARP, WHITE HIT, BBC BUZZ, FIFTH CHORD, BELL PAD.
 
 ## SAA1099
@@ -141,6 +149,8 @@ Squares with a built-in envelope generator that can buzz.
 
 - **TIMBRE knob:** NOISE. **MORPH knob:** ENVELOPE.
 - **ENV > a:** NOISE. **ENV > b:** ENVELOPE. **VEL > c:** NOISE.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** SPREAD.
+- **Home sound:** MIXER TONE+NOISE, NOISE 30, NOISE RATE TONE TIED, SPREAD 10, OCTAVE SPREAD 50.
 - **Starter sounds:** SAA1099, SAM LEAD, ENV SAW, ENV TRI BASS, WIDE CHORD, NOISE SNARE, ZIGZAG, STEREO PAD.
 
 ## POKEY
@@ -164,6 +174,8 @@ The Atari chip. One fader (MODE) goes from a clean square to grit to noise.
 
 - **TIMBRE knob:** MODE. **MORPH knob:** HI PASS.
 - **ENV > a:** HI PASS. **ENV > b:** CLOCK. **VEL > c:** MODE.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** HP DETUNE.
+- **Home sound:** HI PASS 70, HP DETUNE 35, RESOLUTION 16 BIT JOINED, SPREAD 5.
 - **Starter sounds:** POKEY, BUZZ BASS, POLY5 LEAD, DISTORTED, POLY17 HIT, SIREN, HI PASS PAIR, ATARI ARP.
 
 ## VIC-20
@@ -187,6 +199,8 @@ Three thin squares that are never quite in tune.
 
 - **TIMBRE knob:** NOISE. **MORPH knob:** PERIOD STEP.
 - **ENV > a:** NOISE. **ENV > b:** PERIOD STEP. **VEL > c:** NOISE.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** NOISE.
+- **Home sound:** VOICE ALTO, SPREAD 0, BASS MIX 80, NOISE 0.
 - **Starter sounds:** VIC-20, BASS VOICE, SOPRANO LEAD, PERIOD STEP, NOISE CRASH, ARP CHORD, VOLUME STAIRS, BASS PAD.
 
 ## SID 6581
@@ -210,6 +224,8 @@ The first Commodore 64 chip: three oscillators, ring, sync and its own dirty fil
 
 - **TIMBRE knob:** PULSE WIDTH. **MORPH knob:** FILTER CUTOFF.
 - **ENV > a:** PULSE WIDTH. **ENV > b:** FILTER CUTOFF. **VEL > c:** PULSE WIDTH.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** PULSE WIDTH.
+- **Home sound:** WAVE PULSE, PULSE WIDTH 50, PWM 55, PWM RATE 35, DETUNE 25, FILTER LOW PASS, FILTER CUTOFF 50, FILTER RESO 50.
 - **Starter sounds:** SID 6581, SAW LEAD, PULSE BASS, SYNC LEAD, RING BELL, COMBINED, NOISE DRUM, PWM PAD.
 
 ## SID 8580
@@ -233,6 +249,8 @@ The later, cleaner SID. The same controls as the 6581.
 
 - **TIMBRE knob:** PULSE WIDTH. **MORPH knob:** FILTER CUTOFF.
 - **ENV > a:** PULSE WIDTH. **ENV > b:** FILTER CUTOFF. **VEL > c:** PULSE WIDTH.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** PULSE WIDTH.
+- **Home sound:** WAVE PULSE+SAW, PULSE WIDTH 35, PWM 0, DETUNE 30, OSC 2 INTERVAL +12 semitones, OSC 3 INTERVAL +0 semitones, FILTER HIGH PASS, FILTER CUTOFF 35, FILTER RESO 30.
 - **Starter sounds:** SID 8580, CLEAN SAW, PULSE LEAD, TRI PAD, HIGH PASS, NOTCH SWEEP, SYNC BASS, COMBI PAD.
 
 ## SCC
@@ -256,6 +274,8 @@ Five channels of tiny drawn waveforms. Smooth, organ-like, good for pads and bel
 
 - **TIMBRE knob:** MORPH. **MORPH knob:** SMOOTH.
 - **ENV > a:** MORPH. **ENV > b:** SMOOTH. **VEL > c:** MORPH.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MORPH.
+- **Home sound:** WAVE A ORGAN, WAVE B BELL, MORPH 35, SPREAD 12, SMOOTH 10.
 - **Starter sounds:** SCC, KONAMI LEAD, ORGAN, MORPH PAD, BASS WAVE, CRUSHED, FOLD SAW, BELL ARP.
 
 ## OPLL
@@ -279,6 +299,8 @@ Simple two-operator FM with fifteen ready-made instruments.
 
 - **TIMBRE knob:** MOD LEVEL. **MORPH knob:** FEEDBACK.
 - **ENV > a:** MOD LEVEL. **ENV > b:** FEEDBACK. **VEL > c:** MOD LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MOD LEVEL.
+- **Home sound:** PRESET USER, MOD MULT x2, CAR MULT x1, MOD LEVEL 50, FEEDBACK 35, CAR WAVE HALF SINE.
 - **Starter sounds:** OPLL, PIANO, VIOLIN, TRUMPET, SYN BASS, VIBRAPHONE, USER FM, ORGAN.
 
 ## VRC7
@@ -302,6 +324,8 @@ The OPLL's rare sibling with brighter instruments. The same controls.
 
 - **TIMBRE knob:** MOD LEVEL. **MORPH knob:** FEEDBACK.
 - **ENV > a:** MOD LEVEL. **ENV > b:** FEEDBACK. **VEL > c:** MOD LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MOD LEVEL.
+- **Home sound:** PRESET USER, MOD MULT x1, CAR MULT x1, MOD LEVEL 68, FEEDBACK 70, MOD WAVE HALF SINE.
 - **Starter sounds:** VRC7, BELL, CASTLEVANIA ORGAN, SLAP BASS, BRASS, SQUARE LEAD, USER FM, HARPSICHORD.
 
 ## Y8950
@@ -325,6 +349,8 @@ Two sine operators with separate envelopes for brightness and volume.
 
 - **TIMBRE knob:** MOD LEVEL. **MORPH knob:** FEEDBACK.
 - **ENV > a:** MOD LEVEL. **ENV > b:** FEEDBACK. **VEL > c:** MOD LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MOD LEVEL.
+- **Home sound:** CONNECT FM, MOD MULT x4, CAR MULT x1, MOD LEVEL 52, FEEDBACK 10, MOD DECAY 30, CAR DECAY 60, SUSTAIN 60.
 - **Starter sounds:** Y8950, FM PIANO, ADD ORGAN, FM BASS, MSX AUDIO LEAD, BELL, PAD, TREMOLO EP.
 
 ## OPL2
@@ -348,6 +374,8 @@ The AdLib sound: two operators and four waveforms.
 
 - **TIMBRE knob:** MOD LEVEL. **MORPH knob:** FEEDBACK.
 - **ENV > a:** MOD LEVEL. **ENV > b:** FEEDBACK. **VEL > c:** MOD LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MOD LEVEL.
+- **Home sound:** CONNECT FM, MOD MULT x1, CAR MULT x1, MOD LEVEL 50, FEEDBACK 45, MOD WAVE ABS SINE, CAR WAVE PULSE SINE.
 - **Starter sounds:** OPL2, ADLIB LEAD, SQUARE BASS, FM BELL, ORGAN, PWM BUZZ, VIBE, FEEDBACK GROWL.
 
 ## OPL3
@@ -371,6 +399,8 @@ Two or four operators and eight waveforms. The deepest of the OPL voices.
 
 - **TIMBRE knob:** LEVEL 1. **MORPH knob:** LEVEL 3.
 - **ENV > a:** LEVEL 1. **ENV > b:** LEVEL 3. **VEL > c:** LEVEL 1.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** LEVEL 1.
+- **Home sound:** the defaults.
 - **Starter sounds:** OPL3, 4-OP PIANO, DOOM BASS, PARALLEL ORGAN, SINGLE OP, SYNTH PAD, METAL BELL, OPL4 STYLE.
 
 ## OPN2
@@ -394,6 +424,8 @@ The Mega Drive chip: four operators, eight algorithms, punchy and gritty.
 
 - **TIMBRE knob:** MOD LEVEL. **MORPH knob:** FEEDBACK.
 - **ENV > a:** MOD LEVEL. **ENV > b:** FEEDBACK. **VEL > c:** MOD LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MOD LEVEL.
+- **Home sound:** ALGORITHM 5, MULT 1 x1, MULT 2 x1, MULT 3 x2, MOD LEVEL 62, FEEDBACK 60.
 - **Starter sounds:** OPN2, GENESIS BASS, SLAP, ELEC PIANO, BRASS, CLEAN GUITAR, SYNTH LEAD, BELL PAD.
 
 ## OPM
@@ -417,6 +449,8 @@ The arcade and X68000 chip: four operators, eight algorithms, cleaner than the O
 
 - **TIMBRE knob:** MOD LEVEL. **MORPH knob:** FEEDBACK.
 - **ENV > a:** MOD LEVEL. **ENV > b:** FEEDBACK. **VEL > c:** MOD LEVEL.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MOD LEVEL.
+- **Home sound:** ALGORITHM 7, MULT 1 x1, MULT 2 x2, MULT 3 x4, MOD LEVEL 40, FEEDBACK 25, DETUNE 35.
 - **Starter sounds:** OPM, X68000 LEAD, ARCADE BASS, ELEC PIANO, STRINGS, TUBULAR BELL, DETUNE KEYS, LFO WOBBLE.
 
 ## PAULA
@@ -440,6 +474,8 @@ The Amiga: short 8-bit samples with the Amiga's own pitch steps.
 
 - **TIMBRE knob:** MORPH. **MORPH knob:** MODULATION.
 - **ENV > a:** MORPH. **ENV > b:** MOD AMOUNT. **VEL > c:** MORPH.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MORPH.
+- **Home sound:** WAVE A STRINGS, WAVE B VOICE, MORPH 20, LENGTH 32 BYTES, SPREAD 25.
 - **Starter sounds:** PAULA, PROTRACKER STRINGS, SAW BASS, AM TREMOLO, FM METAL, CHORD STACK, LOW RES, MORPH PAD.
 
 ## ATARI STE
@@ -463,6 +499,8 @@ The Amiga: short 8-bit samples with the Amiga's own pitch steps.
 
 - **TIMBRE knob:** MORPH. **MORPH knob:** RATE.
 - **ENV > a:** MORPH. **ENV > b:** RATE. **VEL > c:** MORPH.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MORPH.
+- **Home sound:** WAVE A BRASS, WAVE B SAW, MORPH 15, RATE 12.5 KHZ, INTERPOLATE OFF, SPREAD 10.
 - **Starter sounds:** ATARI STE, DMA STRINGS, 25K BRASS, 6K GRIT, 12K ORGAN, INTERPOLATED, STACKED, TREMOLO PAD.
 
 ## BEEPER
@@ -486,6 +524,8 @@ One bit, on or off, faking several notes.
 
 - **TIMBRE knob:** PULSE WIDTH. **MORPH knob:** WIDTH SWEEP.
 - **ENV > a:** PULSE WIDTH. **ENV > b:** WIDTH SWEEP. **VEL > c:** PULSE WIDTH.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** PULSE WIDTH.
+- **Home sound:** LOOP RATE 50, PULSE WIDTH 35.
 - **Starter sounds:** BEEPER, TRITONE, 1 BIT LEAD, PHASER, SQUEEKER, OCTODE, 1 BIT DRUM, BEEP ARP.
 
 ## DAC6
@@ -509,6 +549,8 @@ A 6-bit DAC fed by an imaginary program loop. Rough and stepped.
 
 - **TIMBRE knob:** MORPH. **MORPH knob:** RATE.
 - **ENV > a:** MORPH. **ENV > b:** RATE. **VEL > c:** MORPH.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** MORPH.
+- **Home sound:** WAVE A SAW, WAVE B TRIANGLE, MORPH 25, RATE 20, BITS 45, SPREAD 0.
 - **Starter sounds:** DAC6, COCO SQUARE, DRAGON TRI, 6 BIT ORGAN, LOW RATE, NOISE SNARE, BIT BASS, STACK LEAD.
 
 ## NES 2A03
@@ -532,6 +574,8 @@ Pulse, triangle and noise: the NES.
 
 - **TIMBRE knob:** DUTY. **MORPH knob:** DUTY SWEEP.
 - **ENV > a:** DUTY. **ENV > b:** DUTY SWEEP. **VEL > c:** DUTY.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** DETUNE.
+- **Home sound:** CHANNEL PULSE, DUTY 25 %, DUTY SWEEP 0, DETUNE 35.
 - **Starter sounds:** NES 2A03, PULSE LEAD, TRIANGLE BASS, NOISE HAT, NOISE SNARE, ARP PULSE, DETUNED DUO, CHORD.
 
 ## GAME BOY
@@ -555,4 +599,6 @@ Pulse, wave and noise: the Game Boy.
 
 - **TIMBRE knob:** DUTY. **MORPH knob:** WAVE.
 - **ENV > a:** DUTY. **ENV > b:** WAVE. **VEL > c:** DUTY.
+- **The modulator's WAVE destination (and CHAOS > TIMBRE) moves:** WAVE.
+- **Home sound:** CHANNEL WAVE, WAVE VOICE, SPREAD 0.
 - **Starter sounds:** GAME BOY, PULSE LEAD, WAVE BASS, NOISE HIT, 7 BIT NOISE, WAVE LEAD, SWEEP ZAP, ARP.

@@ -140,6 +140,9 @@ void voice_noteOn(Voice *v, const Sound *s, float note, float vel, int accent, i
 void voice_noteOff(Voice *v) { v->gate = 0; }
 
 /* ---------------------------------------------------------------- the modulator */
+/* a CMOS inverter used as an amplifier: soft, and harder on one side than the other */
+static inline float wasp_sat(float x) { return x > 0.f ? x / (1.f + 0.45f * x) : x / (1.f - 0.3f * x); }
+
 static inline float lfo_step(Voice *v, int wave, double inc)
 {
     double ph = v->lfoPh + inc;
@@ -180,7 +183,8 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
     const int wave = (int)s->v[SP_WAVE];
     const int curve = (int)s->v[SP_CURVE];
     const int post = s->v[SP_DRIVE_POS] >= 1.f;
-    const int diode = s->v[SP_FMODEL] >= 1.f;
+    const int model = (int)(s->v[SP_FMODEL] + 0.5f);   /* 0 POLIVOKS, 1 DIODE, 2 WASP (LP / BP), 3 WASP (HP / NOTCH) */
+    const int diode = model == 1, wasp = model >= 2;
     const int bp = s->v[SP_FMODE] < 1.f;
     const int unison = s->v[SP_SW_MODE] >= 1.f;
     const int modWave = (int)s->v[SP_MOD_WAVE], modDest = (int)s->v[SP_MOD_DEST];
@@ -314,7 +318,10 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
                 /* the filter: at 2x the rate. Polivoks: g = tan(pi fc / fs2); diode ladder: a one-pole per stage */
                 float fc = exp2f(clampf(cut, 4.3f, 14.1f));
                 if (fc > 16000.f) fc = 16000.f;
-                if (!diode) {
+                if (wasp) {   /* the Wasp: a state-variable filter whose amplifiers are CMOS inverters */
+                    g2 = tanf(3.14159265f * fc / (2.f * SR));
+                    kRes = 2.f * (1.f - 0.96f * reso);
+                } else if (!diode) {
                     g2 = tanf(3.14159265f * fc / (2.f * SR));
                     kRes = 2.f * (1.f - 0.985f * reso);
                 } else {
@@ -411,7 +418,21 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
                     v->dcX = x;
                     for (os = 0; os < 2; os++) {
                         float lp, bpo;
-                        if (!diode) {
+                        if (wasp) {
+                            /* the input and both integrators run through the inverters' soft, lopsided clipping: the
+                             * Wasp's fuzz, and a resonance that snarls instead of whistling. WASP: low-pass / band-pass;
+                             * W.HP: high-pass / notch (the panel's LP / BP switch picks) */
+                            const float xi = wasp_sat(1.5f * xin[os]);
+                            const float hp = (xi - (kRes + g2) * v->s1 - v->s2) * polG;
+                            const float b = g2 * hp + v->s1;
+                            v->s1 = g2 * hp + b;
+                            lp = g2 * b + v->s2;
+                            v->s2 = g2 * b + lp;
+                            v->s1 = wasp_sat(v->s1);
+                            v->s2 = wasp_sat(v->s2);
+                            if (model == 2) { lp *= 1.25f; bpo = b * 1.2f; }
+                            else { bpo = (lp + hp) * 0.9f; lp = hp * 1.1f; }
+                        } else if (!diode) {
                             const float hp = (xin[os] - (kRes + g2) * v->s1 - v->s2) * polG;
                             const float b = g2 * hp + v->s1;
                             v->s1 = g2 * hp + b;

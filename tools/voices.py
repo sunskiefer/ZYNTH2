@@ -235,6 +235,54 @@ VOICES = [
 ]
 
 
+# ---------------------------------------------------------------- 0.1.1: each voice's home sound and its WAVE target
+# The home settings: what makes each chip sound like itself and unlike the others (0.1.0's homes were too alike: most
+# of the square-wave chips were a plain unison square, the two-operator FM chips one identical patch). A value is a
+# 0..1 level, or an option / step index for a stepped control.
+HOME = {
+    "AY": {"STACK": 0, "SPREAD": .1, "CH 2 LEVEL": .8, "CH 3 LEVEL": .6},
+    "AY BUZZ": {},
+    "TURBO AY": {"CHIPS": 2, "SPREAD": .35, "CHIP DETUNE": .5},
+    "SN76489": {"BASS BUZZ": .75, "SPREAD": .12, "NOISE LEVEL": 0.},
+    "SAA1099": {"MIXER": 1, "NOISE": .3, "NOISE RATE": 3, "SPREAD": .1, "OCTAVE SPREAD": .5},
+    "POKEY": {"HI PASS": .7, "HP DETUNE": .35, "RESOLUTION": 1, "SPREAD": .05},
+    "VIC-20": {"VOICE": 1, "SPREAD": 0., "BASS MIX": .8, "NOISE": 0.},
+    "SID 6581": {"WAVE": 2, "PULSE WIDTH": .5, "PWM": .55, "PWM RATE": .35, "DETUNE": .25, "FILTER": 1,
+                 "FILTER CUTOFF": .5, "FILTER RESO": .5},
+    "SID 8580": {"WAVE": 5, "PULSE WIDTH": .35, "PWM": 0., "DETUNE": .3, "OSC 2 INTERVAL": 24, "OSC 3 INTERVAL": 12, "FILTER": 3,
+                 "FILTER CUTOFF": .35, "FILTER RESO": .3},
+    "SCC": {"WAVE A": 6, "WAVE B": 12, "MORPH": .35, "SPREAD": .12, "SMOOTH": .1},
+    "OPLL": {"PRESET": 0, "MOD MULT": 2, "CAR MULT": 1, "MOD LEVEL": .5, "FEEDBACK": .35, "CAR WAVE": 1},
+    "VRC7": {"PRESET": 0, "MOD MULT": 1, "CAR MULT": 1, "MOD LEVEL": .68, "FEEDBACK": .7, "MOD WAVE": 1},
+    "Y8950": {"CONNECT": 0, "MOD MULT": 4, "CAR MULT": 1, "MOD LEVEL": .52, "FEEDBACK": .1, "MOD DECAY": .3,
+              "CAR DECAY": .6, "SUSTAIN": .6},
+    "OPL2": {"CONNECT": 0, "MOD MULT": 1, "CAR MULT": 1, "MOD LEVEL": .5, "FEEDBACK": .45, "MOD WAVE": 2, "CAR WAVE": 3},
+    "OPL3": {},
+    "OPN2": {"ALGORITHM": 4, "MULT 1": 1, "MULT 2": 1, "MULT 3": 2, "MOD LEVEL": .62, "FEEDBACK": .6},
+    "OPM": {"ALGORITHM": 6, "MULT 1": 1, "MULT 2": 2, "MULT 3": 4, "MOD LEVEL": .4, "FEEDBACK": .25, "DETUNE": .35},
+    "PAULA": {"WAVE A": 7, "WAVE B": 11, "MORPH": .2, "LENGTH": 2, "SPREAD": .25},
+    "ATARI STE": {"WAVE A": 8, "WAVE B": 2, "MORPH": .15, "RATE": 1, "INTERPOLATE": 0, "SPREAD": .1},
+    "BEEPER": {"LOOP RATE": .5, "PULSE WIDTH": .35},
+    "DAC6": {"WAVE A": 2, "WAVE B": 1, "MORPH": .25, "RATE": .2, "BITS": .45, "SPREAD": .0},
+    "NES 2A03": {"CHANNEL": 0, "DUTY": 1, "DUTY SWEEP": 0., "DETUNE": .35},
+    "GAME BOY": {"CHANNEL": 1, "WAVE": 11, "SPREAD": 0.},
+}
+# the control the modulator's WAVE destination (and CHAOS > TIMBRE) moves: one that is heard at every setting
+WAVE_TARGET = {
+    "AY": "CH 2 LEVEL", "AY BUZZ": "TONE LEVEL", "TURBO AY": "TREMOLO", "SN76489": "SPREAD", "SAA1099": "SPREAD",
+    "POKEY": "HP DETUNE", "VIC-20": "NOISE", "SID 6581": "PULSE WIDTH", "SID 8580": "PULSE WIDTH", "SCC": "MORPH",
+    "OPLL": "MOD LEVEL", "VRC7": "MOD LEVEL", "Y8950": "MOD LEVEL", "OPL2": "MOD LEVEL", "OPL3": "LEVEL 1",
+    "OPN2": "MOD LEVEL", "OPM": "MOD LEVEL", "PAULA": "MORPH", "ATARI STE": "MORPH", "BEEPER": "PULSE WIDTH",
+    "DAC6": "MORPH", "NES 2A03": "DETUNE", "GAME BOY": "WAVE",
+}
+for _v in VOICES:
+    _idx = {c["name"]: i for i, c in enumerate(_v["ctrls"])}
+    for _k, _val in HOME[_v["name"]].items():
+        _c = _v["ctrls"][_idx[_k]]
+        _c["def"] = (_val + .5) / _c["steps"] if _c["steps"] else float(_val)
+    _v["timbre"] = _idx[WAVE_TARGET[_v["name"]]]
+
+
 def S(i, n):
     """a stepped control's option i of n, as its value"""
     return (i + 0.5) / n

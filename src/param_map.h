@@ -43,7 +43,7 @@ static const ParamMap PARAM_MAP[P_COUNT] UNUSED = {
     {PK_SOUND, SP_PITCH_DEC, 0},   /* pitch_dec */
     {PK_SOUND, SP_LEVEL, 0},   /* level */
     {PK_SOUND, SP_PAN, 0},   /* pan */
-    {PK_SOUND, SP_FMODEL, 2},   /* fmodel */
+    {PK_SOUND, SP_FMODEL, 4},   /* fmodel */
     {PK_SOUND, SP_KEYTRACK, 0},   /* keytrack */
     {PK_SOUND, SP_SW_MODE, 2},   /* sw_mode */
     {PK_SOUND, SP_SW_RATE, 0},   /* sw_rate */
@@ -222,7 +222,7 @@ static const char *const OPTS_SP_FMODE[] UNUSED = {"BP", "LP"};
 static const char *const OPTS_SP_VOICE[] UNUSED = {"AY", "AY BUZZ", "TURBO AY", "SN76489", "SAA1099", "POKEY", "VIC-20", "SID 6581", "SID 8580", "SCC", "OPLL", "VRC7", "Y8950", "OPL2", "OPL3", "OPN2", "OPM", "PAULA", "ATARI STE", "BEEPER", "DAC6", "NES 2A03", "GAME BOY"};
 static const char *const OPTS_SP_DRIVE_POS[] UNUSED = {"PRE", "POST"};
 static const char *const OPTS_SP_CURVE[] UNUSED = {"SOFT", "HARD", "FOLD"};
-static const char *const OPTS_SP_FMODEL[] UNUSED = {"POLIVOKS", "DIODE"};
+static const char *const OPTS_SP_FMODEL[] UNUSED = {"POLIV", "DIODE", "WASP", "W.HP"};
 static const char *const OPTS_SP_SW_MODE[] UNUSED = {"BBD", "UNISON"};
 static const char *const OPTS_SP_MOD_WAVE[] UNUSED = {"TRI", "SAW", "SQR", "S&H", "NOISE"};
 static const char *const OPTS_SP_MOD_DEST[] UNUSED = {"PITCH", "CUTOFF", "DRIVE", "WAVE"};
@@ -275,7 +275,7 @@ static const SoundDef SOUND_DEFS[] UNUSED = {
     {"pitch_dec", "PITCH DEC", 0.3f, 0, 0},
     {"level", "LEVEL", 0.8f, 0, 0},
     {"pan", "PAN", 0.5f, 0, 0},
-    {"fmodel", "FILTER MODEL", 0.0f, 2, OPTS_SP_FMODEL},
+    {"fmodel", "FILTER MODEL", 0.0f, 4, OPTS_SP_FMODEL},
     {"keytrack", "KEY TRACK", 0.5f, 0, 0},
     {"sw_mode", "SWARM MODE", 0.0f, 2, OPTS_SP_SW_MODE},
     {"sw_rate", "SWARM RATE", 0.3f, 0, 0},

@@ -41,7 +41,7 @@ the two randomizers, CHAOS and SHIFT, the mixer, presets, Q-Links and automation
   DB-01, running in MPC's tempo and transport.
 - **Each track picks a voice** (one of 23). The voice is the oscillator: a sound chip (an AY, a SID, an FM chip, a
   wavetable chip, a 1-bit beeper...). Everything after it is shared: SUB, NOISE, FM, SWARM, DRIVE, the
-  Polivoks or diode filter, the amp ADSR, the delay, CHAOS and SHIFT.
+  filter (Polivoks, diode or Wasp), the amp ADSR, the delay, CHAOS and SHIFT.
 - **Each voice has 20 controls of its own** on the VOICE page, and **8 starter sounds**. Each track remembers every
   voice's whole sound: switch from SID 6581 to OPL3 and back and the SID is as you left it.
 - **The front page is for playing:** TIMBRE and MORPH (the voice's two most expressive controls), the filter, the
@@ -118,7 +118,7 @@ display shows the tempo, or a value while you turn it.
 | **DRIVE** | the overdrive (before or after the filter: FX MOD) |
 | **TIMBRE / MORPH** | the voice's two most expressive controls (they move the same faders as the VOICE page; table in [§5](#5-the-23-chip-voices)) |
 | **SUB: SQR / SAW / TRI** | the SUB oscillator's wave |
-| **BP / LP** | the filter's band-pass or low-pass |
+| **BP / LP** | the filter's band-pass or low-pass (with the model W.HP: notch or high-pass) |
 | **VCF ENV / RESONANCE / CUTOFF** | the filter envelope's amount, the resonance (it sings near the top), the cutoff |
 | **ATTACK / DECAY / SUSTAIN / RELEASE** | the amp ADSR. SUSTAIN at the top: the note holds while the key or step does. SUSTAIN at 0: it dies away over DECAY (plucks, keys) |
 | **MOD RATE / MOD DEPTH** | the modulator's speed and amount (its wave and destination: FX MOD) |
@@ -178,7 +178,7 @@ the loop), **REVERSE**, **TAP SYNC** (tap the time; off: TIME follows MPC's beat
 | Section | Controls |
 |---|---|
 | **DRIVE** | POSITION (PRE / POST the filter), CURVE (SOFT / HARD / FOLD) |
-| **FILTER** | MODEL (POLIVOKS 12 dB state-variable / DIODE ladder), KEY TRACK (the cutoff follows the note), **NOISE** (white noise into the filter) |
+| **FILTER** | MODEL, four of them: **POLIV** (the Polivoks, 12 dB state-variable), **DIODE** (a diode ladder), **WASP** (the Wasp's gritty CMOS filter: low-pass, or band-pass with the PANEL's BP / LP switch on BP) and **W.HP** (the same Wasp filter as a high-pass, or a notch with the switch on BP). KEY TRACK (the cutoff follows the note), **NOISE** (white noise into the filter) |
 | **SWARM** | MODE (BBD: a bucket-brigade chorus of detuned copies / UNISON: a second, detuned copy of the voice), RATE, SPREAD (the detune), MIX |
 | **MODULATOR** | WAVE (TRI SAW SQR S&H NOISE), DEST (PITCH CUTOFF DRIVE WAVE: WAVE moves the voice's main control), FREE / TEMPO (Hz, or note divisions of MPC's tempo); its RATE and DEPTH are on the PANEL |
 
@@ -278,6 +278,9 @@ the note: a phase modulation of the tone's own phase.
 
 ## 6. Starter sounds, home sounds and each voice's memory
 
+- **A voice's home sound has the chain open:** the filter is the WASP model with CUTOFF fully up and no filter envelope,
+  so you hear the chip itself. Turn CUTOFF down to filter it. **MOD DEPTH** starts aimed at PITCH (a vibrato); its
+  other destinations are on FX MOD.
 - **Each voice has 8 starter sounds** (184 in all), picked with **SOUND ◄ ►** on the VOICE page (its name shows between
   the keys). The first one is the voice's **home sound**: the chain set so the chip sounds as itself.
 - **Each track remembers every voice's whole sound:** its 20 controls and the chain (filter, envelopes, drive, FM,

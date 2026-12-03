@@ -269,8 +269,10 @@
    "name": "FILTER MODEL",
    "default": 0,
    "options": [
-    "POLIVOKS",
-    "DIODE"
+    "POLIV",
+    "DIODE",
+    "WASP",
+    "W.HP"
    ]
   },
   {
