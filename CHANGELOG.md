@@ -14,6 +14,11 @@ own music players made sound. Per track, all off until switched on.
 - **SOUND RANDOM takes the LAB page along**, scaled by its amount: a table (gentle ones only below 35 %), the bend's
   faults (at most 0.85 x the amount squared), and with WAVE SEQ on its slots. VOICE RESET clears the track's LAB page.
 - Q-Links for the page (LAB 1-4), the data wheel on every control of it, the readout naming each frame.
+- **For the new MPC OS and the next generation of MPC:** a 64-bit aarch64 build for the Gen2 MPCs (MPC Live III, XL,
+  One G2, Key 37 G2) beside the 32-bit ARMv7 one (`ZYNTH2-0.2.0-mpc-armv7.zip`, `ZYNTH2-0.2.0-mpc-aarch64.zip`), and
+  `ZYNTH2-0.2.0-mpc-sdk.zip` for MPC OS 3.10.1 and later: one folder for every MPC, with both builds in it. The zips
+  carry `plugin.json`. The 64-bit code passes the same three test suites under qemu-aarch64; it has not been run on a
+  Gen2 device yet. A project saved on one generation loads on the other. `ARCH=aarch64 ./build.sh` builds it.
 - Nothing was moved or removed on the four existing pages. **0.1.x projects and presets load**, with the LAB page off;
   with it off the sound is sample for sample 0.1.1's (a test checks this). The state chunk is version 3 (version 2 is
   read). 34 parameters and 3 keys were appended (240 in all); the existing ones keep their numbers.

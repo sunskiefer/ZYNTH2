@@ -23,27 +23,34 @@ SHADOW_ART="$PWD/build/tools/shadow_art" \
 python3 tools/panel_art.py "build/skin/$NAME/Plugin Skins"     # both pages from the artwork
 python3 "$MPC_VST/tools/skin_check.py" "build/skin/$NAME"        # touch boxes, edges, Q-Links, as MPC loads it
 
-TGT="-target arm-linux-gnueabihf.2.31 -mcpu=generic+v7a+vfp3d16-d32-neon+thumb2 -ffp-contract=off"
+ARCH="${ARCH:-armv7}"     # armv7 (Force, MPC Live/One/X/Key Gen1) or aarch64 (Gen2: MPC Live III, XL, One G2, Key 37 G2; glibc <= 2.36 here, the device has 2.39)
+if [ "$ARCH" = aarch64 ]; then
+  TGT="-target aarch64-linux-gnu.2.36 -ffp-contract=off"; BD=build/arm64
+else
+  TGT="-target arm-linux-gnueabihf.2.31 -mcpu=generic+v7a+vfp3d16-d32-neon+thumb2 -ffp-contract=off"; BD=build/arm
+fi
+mkdir -p "$BD"
 COMMON="-O2 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -DNDEBUG -w -std=gnu11"
 OBJS=""
 for f in $LXR_SRCS $PLUGIN_SRCS $CHIP_SRCS src/wrapper/vst2_wrap.c; do
-  o="build/arm/$(echo "$f" | tr / _).o"
+  o="$BD/$(echo "$f" | tr / _).o"
   $ZIG cc $TGT $COMMON -Ibuild -I"$MPC_VST/wrapper" $INCS -c "$f" -o "$o"
   OBJS="$OBJS $o"
 done
 CXXCOMMON="-O2 -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -DNDEBUG -w $CXXFLAGS_MI"
 for f in $CXX_SRCS; do
-  o="build/arm/$(echo "$f" | tr / _).o"
+  o="$BD/$(echo "$f" | tr / _).o"
   $ZIG c++ $TGT $CXXCOMMON $CXXINCS -c "$f" -o "$o"
   OBJS="$OBJS $o"
 done
-printf '{\n  global: VSTPluginMain;\n  local: *;\n};\n' > build/arm/exports.map
-$ZIG c++ $TGT -shared -fPIC -Wl,--no-undefined -Wl,--version-script=build/arm/exports.map -Wl,--gc-sections -Wl,-s \
-  $OBJS -lm -ldl -lpthread -o build/arm/zynth2.so
-PKG="build/package/$NAME"
-rm -rf build/package && mkdir -p "$PKG"
+printf '{\n  global: VSTPluginMain;\n  local: *;\n};\n' > $BD/exports.map
+$ZIG c++ $TGT -shared -fPIC -Wl,--no-undefined -Wl,--version-script=$BD/exports.map -Wl,--gc-sections -Wl,-s \
+  $OBJS -lm -ldl -lpthread -o $BD/zynth2.so
+PKGROOT=build/package; [ "$ARCH" = aarch64 ] && PKGROOT=build/package-aarch64
+PKG="$PKGROOT/$NAME"
+rm -rf "$PKGROOT" && mkdir -p "$PKG"
 cp -r "build/skin/$NAME/." "$PKG/"
-cp build/arm/zynth2.so "$PKG/"
+cp $BD/zynth2.so "$PKG/"
 # every license notice, to go with the binary (release.py --extra build/LICENSES.txt:LICENSES.txt)
 { cat LICENSE; for d in emu2149 emu76489 emu2212 emu2413 ymfm; do printf '\n\n==== third_party/chips/%s ====\n\n' "$d"; cat "third_party/chips/$d/LICENSE"; done
   printf '\n\n==== third_party/mpc-vst-plugins ====\n\n'; cat third_party/mpc-vst-plugins/LICENSE

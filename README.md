@@ -8,13 +8,13 @@ computers and consoles: the AY and its buzzer, three AYs at once, the SN76489, t
 SIDs, the Konami SCC, the OPLL and the VRC7, the Y8950, OPL2 and OPL3, the Mega Drive's OPN2, the OPM, Paula, the
 Atari STe's DMA sound, a 1-bit beeper, a 6-bit DAC, the NES and the Game Boy.
 
-A native VST2 instrument for the Akai Force and MPC standalone (MPC OS 3.x, through
+A native VST2 instrument for the Akai Force and MPC standalone, both generations (32-bit ARMv7 and 64-bit aarch64; MPC OS 3.x, through
 [mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins)), with five full-screen pages (artwork by Suns Kiefer).
 
 **The full manual: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)** (every page and control, the 23 voices and their 184
 starter sounds, the sequencer, the randomizers, CHAOS and SHIFT, the LAB page, presets, Q-Links, recipes, every key combination).
 
-**Status: 0.2.0. 0.1.0 was tested on a Force (it ran; its voices were too alike, fixed in 0.1.1). 0.1.1 and 0.2.0 are not yet tested on a device** (`tested.json` is empty). Every build is tested offline as ARM code
+**Status: 0.2.0. It comes for both generations of MPC: a 32-bit ARMv7 build (the Force and the other 32-bit MPCs), a 64-bit aarch64 build (MPC Live III, XL, One G2, Key 37 G2), and an SDK zip for MPC OS 3.10.1 and later. The 32-bit build was run on a Force by its author (0.1.0 and 0.2.0); the aarch64 build has not been run on a device yet** (`tested.json` waits for the MPC OS version of that test). Every build is tested offline as ARM code
 under qemu (see [Testing](#testing)). Report anything odd under Issues.
 
 ## What it is
@@ -511,7 +511,13 @@ The release zip carries `LICENSES.txt` with every notice.
 
 ## Installing
 
-Needs root SSH access to the device (for example MockbaMod) and MPC OS 3.x. Unzip the release, then:
+**Which zip:** `-mpc-armv7.zip` for the Force and the 32-bit MPCs; `-mpc-aarch64.zip` for the 64-bit MPCs (MPC Live
+III, XL, One G2, Key 37 G2); `-mpc-sdk.zip` on MPC OS 3.10.1 and later for any MPC: it is one plugin folder holding
+both builds, copied as it is into a `VST2 Plugins` (Synths) folder, no script. On a 64-bit MPC, where `/sdcard` is not
+there, presets are kept in `ZYNTH2 Data` inside the plugin folder.
+
+With the armv7 or aarch64 zip: needs root SSH access to the device (for example MockbaMod) and MPC OS 3.x. Unzip the
+release, then:
 
 ```
 scp -r ZYNTH2-<version> root@<device-ip>:/tmp/
@@ -536,6 +542,7 @@ tests. No Docker. Only the ARM binary is built and tested.
 git clone https://github.com/sunskiefer/ZYNTH2
 cd ZYNTH2
 ./build.sh             # build/arm/zynth2.so + the skin -> build/package/
+ARCH=aarch64 ./build.sh   # build/arm64/zynth2.so -> build/package-aarch64/  (Gen2, 64-bit)
 test/arm_eng.sh        # every chip voice on its own, built for ARM, run under qemu-arm
 test/arm_sim.sh        # the plugin driven as MPC drives it, built for ARM, run under qemu-arm
 ```
@@ -555,7 +562,7 @@ The tools:
 
 ## Testing
 
-Offline, every build, as ARM code under qemu-arm (and in CI):
+Offline, every build, as ARM code under qemu-arm and again as ARM64 code under qemu-aarch64 (`ARCH=aarch64 test/...`), and in CI:
 - **Every voice on its own** (`test/arm_eng.sh`, `test/eng_test.c`): each of the 23 at its defaults plays in tune (its
   partials on the note; the VIC-20 and AY BUZZ are checked for level only, their registers put A3 up to 2 % off, as on
   the machines), at a sensible level, with no NaN; each deeper control changes the sound; 1140 random settings and

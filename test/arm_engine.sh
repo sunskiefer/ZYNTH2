@@ -8,11 +8,13 @@ cd "$(dirname "$0")/.."
 ZIG="${ZIG:-python3 -m ziglang}"
 MPC_VST=third_party/mpc-vst-plugins
 python3 $MPC_VST/tools/gen_vst.py vst.json --params-h >/dev/null
-TGT="-target arm-linux-musleabihf -mcpu=generic+v7a+vfp3d16-d32-neon+thumb2 -ffp-contract=off"
+# ARCH=aarch64: the Gen2 (64-bit) code, under qemu-aarch64
+if [ "${ARCH:-armv7}" = aarch64 ]; then TGT="-target aarch64-linux-musl -ffp-contract=off"; QEMU="${QEMU:-qemu-aarch64-static}"; BT=build/armengine64
+else TGT="-target arm-linux-musleabihf -mcpu=generic+v7a+vfp3d16-d32-neon+thumb2 -ffp-contract=off"; QEMU="${QEMU:-qemu-arm}"; BT=build/armengine; fi
 FL="-O2 -w -std=gnu11 -Ibuild -I$MPC_VST/wrapper $INCS"
-mkdir -p build/armengine
+mkdir -p $BT
 OBJS=""
-for f in $LXR_SRCS $PLUGIN_SRCS $CHIP_SRCS test/engine_test.c; do o="build/armengine/$(echo $f | tr / _).o"; $ZIG cc $TGT $FL -c $f -o $o; OBJS="$OBJS $o"; done
-for f in $CXX_SRCS; do o="build/armengine/$(echo $f | tr / _).o"; $ZIG c++ $TGT -O2 -w $CXXFLAGS_MI $CXXINCS -c $f -o $o; OBJS="$OBJS $o"; done
-$ZIG c++ $TGT -static $OBJS -lm -o build/armengine/engine_test
-(cd build/armengine && qemu-arm ./engine_test)
+for f in $LXR_SRCS $PLUGIN_SRCS $CHIP_SRCS test/engine_test.c; do o="$BT/$(echo $f | tr / _).o"; $ZIG cc $TGT $FL -c $f -o $o; OBJS="$OBJS $o"; done
+for f in $CXX_SRCS; do o="$BT/$(echo $f | tr / _).o"; $ZIG c++ $TGT -O2 -w $CXXFLAGS_MI $CXXINCS -c $f -o $o; OBJS="$OBJS $o"; done
+$ZIG c++ $TGT -static $OBJS -lm -o $BT/engine_test
+(cd $BT && $QEMU ./engine_test)

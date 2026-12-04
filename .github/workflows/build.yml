@@ -27,13 +27,21 @@ jobs:
           test/arm_engine.sh
           test/arm_sim.sh
 
-      - name: Build (armv7, glibc 2.31)
+      - name: Tests (the Gen2 code under qemu-aarch64)
         run: |
-          if ! ./build.sh > build.log 2>&1; then
-            tail -40 build.log | while IFS= read -r line; do echo "::error title=build.sh::$line"; done
-            exit 1
-          fi
-          tail -3 build.log
+          ARCH=aarch64 QEMU=qemu-aarch64 test/arm_eng.sh
+          ARCH=aarch64 QEMU=qemu-aarch64 test/arm_engine.sh
+          ARCH=aarch64 QEMU=qemu-aarch64 test/arm_sim.sh
+
+      - name: Build (armv7, glibc 2.31; aarch64, glibc 2.36)
+        run: |
+          for a in armv7 aarch64; do
+            if ! ARCH=$a ./build.sh > build-$a.log 2>&1; then
+              tail -40 build-$a.log | while IFS= read -r line; do echo "::error title=build.sh $a::$line"; done
+              exit 1
+            fi
+            tail -1 build-$a.log
+          done
 
       # A release is made by a v* tag, or by a push to main whose top CHANGELOG version ("## X.Y.Z...") has no tag yet.
       - name: Version
@@ -48,28 +56,43 @@ jobs:
           esac
           echo "version=$V" >> "$GITHUB_OUTPUT"; echo "release=$REL" >> "$GITHUB_OUTPUT"; echo "version $V, release $REL"
 
+      # One zip per build (Gen1 armv7, Gen2 aarch64) and the SDK-format zip for MPC OS 3.10.1 and later (both builds
+      # in one folder), made with the catalog's packaging tools (third_party/mpc-release-tools).
       - name: Package
         run: |
           VERSION="${{ steps.ver.outputs.version }}"
-          python3 third_party/mpc-vst-plugins/tools/release.py \
-            --so build/arm/zynth2.so \
-            --skin "build/package/L'Cronx - VST - ZYNTH2" \
-            --entry build/pluginlist-entry.xml \
-            --version "$VERSION" \
-            --about "ZYNTH2 by L'Cronx: an 8-track chip synth with 23 retro sound chips as voices, for MPC OS" \
-            --id zynth2 --repo sunskiefer/ZYNTH2 --license LicenseRef-LXR02-Open \
-            --extra build/LICENSES.txt:LICENSES.txt \
-            -o dist
+          T=third_party/mpc-release-tools
+          pack() {   # <.so> <package root>
+            python3 $T/release.py \
+              --so "$1" \
+              --skin "$2/L'Cronx - VST - ZYNTH2" \
+              --entry build/pluginlist-entry.xml \
+              --version "$VERSION" \
+              --about "ZYNTH2 by L'Cronx: an 8-track chip synth with 23 retro sound chips as voices, for MPC OS" \
+              --id zynth2 --repo sunskiefer/ZYNTH2 --license LicenseRef-LXR02-Open \
+              --extra build/LICENSES.txt:LICENSES.txt \
+              -o dist
+          }
+          pack build/arm/zynth2.so build/package
+          pack build/arm64/zynth2.so build/package-aarch64
+          python3 $T/sdk_zip.py "dist/ZYNTH2-$VERSION-mpc-sdk.zip" "dist/ZYNTH2-$VERSION-mpc-armv7.zip" "dist/ZYNTH2-$VERSION-mpc-aarch64.zip"
+          # the L'Cronx apostrophe: every installer script must parse
+          for z in dist/*-mpc-armv7.zip dist/*-mpc-aarch64.zip; do
+            d=$(mktemp -d); unzip -q "$z" -d "$d"
+            for f in "$d"/*/install.sh "$d"/*/uninstall.sh; do sh -n "$f"; done
+          done
           # the LXR02 Open-Source license: a binary goes with its complete source, released beside it
           git archive --format=zip --prefix="ZYNTH2-$VERSION-source/" -o "dist/ZYNTH2-$VERSION-source.zip" HEAD
 
       - name: Catalog check
         if: steps.ver.outputs.release == '1'
-        run: python3 third_party/mpc-vst-plugins/tools/catalog_check.py dist/*-mpc-armv7.zip --catalog
+        run: |
+          python3 third_party/mpc-release-tools/catalog_check.py dist/*-mpc-armv7.zip --catalog
+          python3 third_party/mpc-release-tools/catalog_check.py dist/*-mpc-aarch64.zip --catalog
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ZYNTH2-mpc-armv7
+          name: ZYNTH2-mpc
           path: dist/*.zip
 
       - name: Release
