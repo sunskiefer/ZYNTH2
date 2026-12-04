@@ -75,9 +75,13 @@ static inline float coef(float seconds) { return 1.f - expf(-1.f / (seconds * SR
 void voice_init(Voice *v)
 {
     void *m0 = v->eng[0].mi, *m1 = v->eng[1].mi;
+    const Lab *lab = v->lab;
     memset(v, 0, sizeof *v);
     v->eng[0].mi = m0;
     v->eng[1].mi = m1;
+    v->lab = lab;
+    v->bRnd = 0x1F123BB5u;
+    v->tblDir = v->seqDir = 1;
     v->eng[0].type = v->eng[1].type = 0xff;   /* set up at the first note */
     v->noise = 0x9E3779B9u;
     v->lfoRnd = 0x2545F491u;
@@ -104,6 +108,149 @@ void voice_kill(Voice *v)
     voice_init(v);
     v->noise = n;
     v->lfoRnd = r;
+}
+
+/* ---------------------------------------------------------------- the LAB page (lab.c): table, wave sequence, bend */
+static inline float lab_unit(Voice *v) { return (bl_rand(&v->bRnd) & 0xffff) / 65536.f; }
+
+/* a new note (not a slide): the table starts over, the wave sequence takes its next slot, the bend throws its dice */
+static void lab_noteOn(Voice *v, const Sound *s)
+{
+    const Lab *lb = v->lab;
+    int j;
+    if (!lb) return;
+    v->tblPos = 0;
+    v->tblT = 0;
+    v->tblDir = 1;
+    v->tblHold = 0;
+    if (lb->seqOn) {
+        const int len = lb->seqLen < 1 ? 1 : lb->seqLen > LAB_SLOTS ? LAB_SLOTS : lb->seqLen;
+        const int type = (int)clampf(s->v[SP_VOICE], 0, NUM_ENGINES - 1);
+        int idx = v->seqIdx;
+        if (!v->seqStarted) { idx = 0; v->seqDir = 1; }
+        else if (lb->order == 2) {   /* RND: any slot but the one just played */
+            idx = len > 1 ? (idx + 1 + (int)(bl_rand(&v->lfoRnd) % (uint32_t)(len - 1))) % len : 0;
+        } else if (lb->order == 1 && len > 1) {   /* PING */
+            idx += v->seqDir;
+            if (idx >= len - 1) { idx = len - 1; v->seqDir = -1; }
+            if (idx <= 0) { idx = 0; v->seqDir = 1; }
+        } else idx = (idx + 1) % len;
+        if (idx >= len) idx = 0;
+        v->seqIdx = (uint8_t)idx;
+        for (j = 0; j < LAB_OWN; j++) {
+            v->seqTgt[j] = lb->sv[idx][j] / 65535.f;
+            /* no glide, the first note, or a control that picks options: there at once */
+            if (!v->seqStarted || lb->glide <= 0.001f || ENG_DEFS[type].steps[j] > 1) v->seqVal[j] = v->seqTgt[j];
+        }
+        v->seqStarted = 1;
+        v->seqAct = 1;
+    } else v->seqAct = v->seqStarted = 0;
+    /* the bend */
+    if (lb->seed) v->bRnd = 0x5EED1234u;   /* LOCK: the same faults every note */
+    v->bStuck = 0;
+    if (lb->stuck > 0.f && v->bHave) {
+        for (j = 0; j < LAB_OWN; j++)
+            if (lab_unit(v) < lb->stuck * 0.7f) { v->bStuck |= (uint16_t)(1u << j); v->bFroze[j] = v->bLast[j]; }
+        if (lab_unit(v) < lb->stuck * 0.55f) { v->bStuck |= 1u << 12; v->bFrozePitch = v->bLastPitch; }
+        if (lab_unit(v) < lb->stuck * 0.3f) v->tblHold = 1;
+    }
+    for (j = 0; j <= LAB_OWN; j++) {
+        v->bMask[j] = 0;
+        if (lb->bit > 0.f && lab_unit(v) < 0.15f + lb->bit * 0.6f)
+            v->bMask[j] = (uint8_t)(1u << (int)(lab_unit(v) * (1.5f + 6.4f * lb->bit)));
+    }
+    v->glLeft = 0;
+    if (lb->sag > 0.f) v->sagEnv = clampf(v->sagEnv + 0.6f + 0.6f * v->vel, 0, 1.6f);
+}
+
+/* one control tick of dt seconds: the table's frame and the bend onto the controls p[], the pitch (semitones) and the
+ * level; *hold: the chip's clock divided (frames each output sample is held) */
+static void lab_tick(Voice *v, int type, float bpm, float dt, float *p, float *pitch, float *amp, int *hold)
+{
+    const Lab *lb = v->lab;
+    const EngDef *d = &ENG_DEFS[type];
+    int j;
+    if (lb->tbl) {
+        static const float FPS[5] = {25.f, 50.f, 60.f, 100.f, 200.f};
+        const int len = lb->len < 1 ? 1 : lb->len > LAB_FRAMES ? LAB_FRAMES : lb->len;
+        const float fps = lb->speed < 5 ? FPS[lb->speed] : (bpm > 0 ? bpm : 120.f) / 60.f * (float)(4 << (lb->speed - 5));
+        const float dp = lb->depth;
+        int f = v->tblPos;
+        if (f >= len) f = len - 1;
+        if (f < 0) f = 0;
+        if (dp > 0.f) {
+            const int tm = d->macro[0], mo = d->macro[1];
+            const int wb = lb->f[LN_WAVE][f];
+            *pitch += (float)(int)lroundf(lab_semis(lb->f[LN_PITCH][f]) * dp);
+            *amp *= 1.f - dp * (1.f - lab_level(lb->f[LN_LEVEL][f]) / 15.f);
+            if (tm >= 0 && lb->f[LN_TIMBRE][f] != 128) p[tm] = clampf(p[tm] + (lb->f[LN_TIMBRE][f] - 128) / 127.f * dp, 0, 1);
+            if (mo >= 0 && lb->f[LN_MORPH][f] != 128) p[mo] = clampf(p[mo] + (lb->f[LN_MORPH][f] - 128) / 127.f * dp, 0, 1);
+            if (wb != 128) {
+                const int st = d->steps[0];
+                if (st > 1) {   /* options up or down from the sound's own, round the list */
+                    const int dl = (int)lroundf((wb - 128) / 8.f * dp);
+                    if (dl) {
+                        const int cur = eng_step(type, 0, p[0]);
+                        p[0] = ((((cur + dl) % st) + st) % st + 0.5f) / (float)st;
+                    }
+                } else p[0] = clampf(p[0] + (wb - 128) / 127.f * dp, 0, 1);
+            }
+        }
+        if (!v->tblHold) {
+            v->tblT += fps * dt;
+            while (v->tblT >= 1.f) {
+                v->tblT -= 1.f;
+                if (lb->loop == 0) { if (v->tblPos < len - 1) v->tblPos++; }
+                else if (lb->loop == 1) v->tblPos = (int8_t)((v->tblPos + 1) % len);
+                else if (len > 1) {
+                    int q = v->tblPos + v->tblDir;
+                    if (q >= len - 1) { q = len - 1; v->tblDir = -1; }
+                    if (q <= 0) { q = 0; v->tblDir = 1; }
+                    v->tblPos = (int8_t)q;
+                }
+            }
+        }
+    }
+    /* ---- the bend: what reaches the chip is not what was sent */
+    if (v->bStuck) {   /* STUCK: registers that did not take this note's values */
+        for (j = 0; j < LAB_OWN; j++) if (v->bStuck & (1u << j)) p[j] = v->bFroze[j];
+        if (v->bStuck & (1u << 12)) *pitch = v->bFrozePitch;
+    }
+    if (lb->bit > 0.f) {   /* BIT ERROR: a bit of a register flipped (the pitch's: in 16ths of a semitone) */
+        for (j = 0; j < LAB_OWN; j++)
+            if (v->bMask[j]) p[j] = (float)(((int)(p[j] * 255.f)) ^ v->bMask[j]) / 255.f;
+        if (v->bMask[LAB_OWN]) *pitch = (float)(((int)(*pitch * 16.f)) ^ (v->bMask[LAB_OWN] << 1)) / 16.f;
+    }
+    if (lb->glitch > 0.f) {   /* GLITCH: now and then a register takes a wrong value for a moment */
+        if (v->glLeft > 0) v->glLeft--;
+        else if (lab_unit(v) < lb->glitch * lb->glitch * 24.f * dt) {
+            v->glIdx = (uint8_t)(bl_rand(&v->bRnd) % (LAB_OWN + 2));   /* 12, 13: the pitch */
+            v->glVal = lab_unit(v);
+            v->glLeft = (int16_t)((0.012f + 0.09f * lab_unit(v)) / (dt > 1e-6f ? dt : 1e-6f));
+        }
+        if (v->glLeft > 0) {
+            static const float JUMP[8] = {12.f, -12.f, 7.f, 24.f, -24.f, 5.f, 19.f, -7.f};
+            if (v->glIdx >= LAB_OWN) *pitch += JUMP[(int)(v->glVal * 7.99f)];
+            else p[v->glIdx] = v->glVal;
+        }
+    }
+    if (lb->clock > 0.f) {   /* CLOCK: the crystal starved: the chip runs slow and unsteady, its output in steps */
+        v->drift = v->drift * (1.f - 6.f * dt) + (lab_unit(v) - 0.5f) * 30.f * dt;
+        *pitch += lb->clock * 6.f * v->drift;
+        *hold += (int)(lb->clock * lb->clock * 36.f);
+    }
+    if (lb->sag > 0.f) {   /* SAG: the supply gives way under each note and hums */
+        const float e = v->sagEnv > 1.f ? 1.f : v->sagEnv;
+        v->sagEnv *= 1.f - dt / 0.16f;
+        v->sagPh += 50.f * dt;
+        if (v->sagPh >= 1.f) v->sagPh -= 1.f;
+        *pitch -= lb->sag * lb->sag * 5.f * e;
+        *amp *= (1.f - 0.55f * lb->sag * e) * (1.f - 0.3f * lb->sag * (0.5f + 0.5f * sinf(TWO_PI * v->sagPh)));
+        *hold += (int)(lb->sag * e * 8.f);
+    }
+    for (j = 0; j < LAB_OWN; j++) v->bLast[j] = p[j];
+    v->bLastPitch = *pitch;
+    v->bHave = 1;
 }
 
 void voice_noteOn(Voice *v, const Sound *s, float note, float vel, int accent, int slide, int penv, int mod)
@@ -135,6 +282,7 @@ void voice_noteOn(Voice *v, const Sound *s, float note, float vel, int accent, i
     v->active = 1;
     v->idle = 0;
     if (s->v[SP_MOD_WAVE] >= 3.f && s->v[SP_MOD_SYNC] >= 1.f) v->lfoPh = 0;   /* a tempo S&H / noise restarts with the note */
+    lab_noteOn(v, s);
 }
 
 void voice_noteOff(Voice *v) { v->gate = 0; }
@@ -238,6 +386,10 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
     /* control-rate state */
     float freq = 0, g2 = 0, kRes = 0, drvG = 1, ampNow = 0;
     int tiSub = 0;
+    const Lab *lab = v->lab;
+    const int labOn = lab && (lab->tbl || v->bStuck || lab->bit > 0.f || lab->glitch > 0.f || lab->clock > 0.f || lab->sag > 0.f);
+    const float seqC = lab && lab->seqOn ? coef(0.004f * powf(250.f, lab->glide)) : 1.f;
+    int labHold = 1;
     float out[CR], o[CR], o2[CR];
     EngIn in;
     memset(&in, 0, sizeof in);
@@ -281,7 +433,14 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
                         + accAmt * (0.8f * v->accent + 1.2f * v->sweep);
             float drv = driveK;
             int j;
+            float labAmp = 1.f;
             for (j = 0; j < ENG_SLIDERS; j++) in.p[j] = sl[j];
+            if (lab && lab->seqOn && v->seqAct) {   /* the wave sequence: this note's slot in place of the faders */
+                for (j = 0; j < LAB_OWN; j++) {
+                    v->seqVal[j] += seqC * (v->seqTgt[j] - v->seqVal[j]);
+                    in.p[j] = v->seqVal[j];
+                }
+            }
             if (envA != 0.f && tA >= 0) in.p[tA] = clampf(in.p[tA] + envA * v->menv, 0, 1);
             if (envB != 0.f && tB >= 0) in.p[tB] = clampf(in.p[tB] + envB * v->menv, 0, 1);
             if (velA != 0.f && tV >= 0) in.p[tV] = clampf(in.p[tV] + velA * (v->vel - 0.5f), 0, 1);
@@ -306,8 +465,11 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
             case 2: drv = clampf(drv + 0.5f * lv, 0, 1); break;
             default: if (timbre >= 0) in.p[timbre] = clampf(in.p[timbre] + 0.5f * lv, 0, 1); break;
             }
+            labHold = 1;
+            if (labOn) lab_tick(v, type, bpm, m / SR, in.p, &pitch, &labAmp, &labHold);
             freq = 440.f * exp2f((pitch - 69.f) / 12.f);
             if (freq > 18000.f) freq = 18000.f;
+            if (freq < 8.f) freq = 8.f;
             {
                 const float subNote = pitch + bazzOct - 12.f * (subOct > 1.5f ? 2.f : 1.f);
                 tiSub = subNote < 0.f ? 0 : subNote >= 132.f ? 10 : (int)(subNote / 12.f);
@@ -330,7 +492,7 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
                 }
             }
             drvG = 1.f + 30.f * drv * drv;
-            ampNow = v->aenv * (0.75f + 0.25f * v->vel) * (1.f + accAmt * v->accent * 0.9f);
+            ampNow = v->aenv * (0.75f + 0.25f * v->vel) * (1.f + accAmt * v->accent * 0.9f) * labAmp;
             in.vel = v->vel;
             in.accent = v->accent;
             in.env = v->aenv;
@@ -350,6 +512,12 @@ void voice_render(Voice *v, const Sound *s, float bpm, float *L, float *R, int n
             u.freq = in.freq * exp2f(spread * 0.25f / 12.f);
             eng_render(&v->eng[1], &u, o2, m);
             for (k = 0; k < m; k++) o[k] = o[k] * (1.f - 0.35f * swMix) + o2[k] * 0.6f * swMix;
+        }
+        if (labHold > 1) {   /* the LAB's CLOCK / SAG: the chip's output held, as from a slower clock */
+            for (k = 0; k < m; k++) {
+                if (--v->dsCnt <= 0) { v->dsHold = o[k]; v->dsCnt = labHold; }
+                o[k] = v->dsHold;
+            }
         }
         /* ---- audio */
         {

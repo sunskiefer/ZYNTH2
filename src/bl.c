@@ -39,6 +39,8 @@ void bl_initProject(Project *p)
     for (t = 0; t < NUM_TRACKS; t++) { p->chaosAmt[t] = 1.f; p->shiftSend[t] = 1.f; }
     for (t = 0; t < NUM_TRACKS; t++) { p->rset[t].lenOpt = 3; p->rset[t].vel = RV_GROOVE; p->rset[t].style = RS_AUTO; }
     p->master = 0.8f;
+    for (t = 0; t < NUM_TRACKS; t++) lab_init(&p->lab[t], &p->snd[t]);
+    for (t = 0; t < LAB_USER; t++) lab_userInit(&p->user[t]);
 }
 
 void bl_init(Bl *x)
@@ -54,7 +56,7 @@ void bl_init(Bl *x)
     x->fx.buf[0] = b0;
     x->fx.buf[1] = b1;
     for (t = 0; t < NUM_TRACKS; t++) { x->v[t].eng[0].mi = mi[t][0]; x->v[t].eng[1].mi = mi[t][1]; }
-    for (t = 0; t < NUM_TRACKS; t++) voice_init(&x->v[t]);
+    for (t = 0; t < NUM_TRACKS; t++) { voice_init(&x->v[t]); x->v[t].lab = &x->p.lab[t]; }
     fx_init(&x->fx);
     alien_init(&x->al);
     x->nextPat = 0xff;
@@ -62,6 +64,7 @@ void bl_init(Bl *x)
     x->rnd = 0x7F4A7C15u;
     x->seq.hostTempo = 120;
     x->touched = -1;
+    for (t = 0; t < LAB_FRAMES; t++) x->labPos[t] = -1.f;
     x->rnd2.amt = x->rnd2.seqAmt = 5;
     bl_factory(x);
     ui_init(x);

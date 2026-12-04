@@ -15,11 +15,12 @@ the two randomizers, CHAOS and SHIFT, the mixer, presets, Q-Links and automation
 1. [The idea in one minute](#1-the-idea-in-one-minute)
 2. [First five minutes](#2-first-five-minutes)
 3. [How a track makes sound](#3-how-a-track-makes-sound)
-4. [The four pages](#4-the-four-pages)
+4. [The five pages](#4-the-five-pages)
    - [PANEL: the performance front](#41-panel-the-performance-front)
    - [VOICE: the voice and its envelopes](#42-voice-the-voice-and-its-envelopes)
    - [FX MOD: delay, CHAOS, SHIFT, drive, filter, swarm, modulator, presets](#43-fx-mod)
    - [MIXER](#44-mixer)
+   - [LAB](#45-lab)
 5. [The 23 chip voices](#5-the-23-chip-voices)
 6. [Starter sounds, home sounds and each voice's memory](#6-starter-sounds-home-sounds-and-each-voices-memory)
 7. [The sequencer](#7-the-sequencer)
@@ -32,6 +33,7 @@ the two randomizers, CHAOS and SHIFT, the mixer, presets, Q-Links and automation
 14. [Every key combination](#14-every-key-combination)
 15. [Questions and troubleshooting](#15-questions-and-troubleshooting)
 16. [Lessons: step by step](#16-lessons-step-by-step)
+17. [The LAB page: tables, wave sequence, bend](#17-the-lab-page-tables-wave-sequence-bend)
 
 ---
 
@@ -93,13 +95,13 @@ of the voice's controls), **accent** (ACCENT AMOUNT, SWEEP), **slide**, **vibrat
 
 ---
 
-## 4. The four pages
+## 4. The five pages
 
-MPC shows four tabs: **PANEL**, **VOICE**, **FX MOD**, **MIXER**. PANEL and VOICE (and FX MOD's DRIVE, FILTER,
-SWARM and MODULATOR) edit the **selected track**. The delay, CHAOS and SHIFT are shared by all tracks. MIXER shows
+MPC shows five tabs: **PANEL**, **VOICE**, **FX MOD**, **MIXER**, **LAB**. PANEL, VOICE and LAB (and FX MOD's DRIVE,
+FILTER, SWARM and MODULATOR) edit the **selected track**. The delay, CHAOS and SHIFT are shared by all tracks. MIXER shows
 all eight tracks at once.
 
-A **readout** strip at the bottom of VOICE, FX MOD and MIXER shows the last control you touched, its track and its
+A **readout** strip at the bottom of VOICE, FX MOD, MIXER and LAB shows the last control you touched, its track and its
 value in words (`T3   CUTOFF   75`, `T1   SID 6581 PULSE WIDTH   50`, `SHIFT FREQ   +250 Hz`). The PANEL's three-character
 display shows the tempo, or a value while you turn it.
 
@@ -189,6 +191,16 @@ the loop), **REVERSE**, **TAP SYNC** (tap the time; off: TIME follows MPC's beat
 Eight strips and MASTER. Each strip: the track's number, **PAN**, **DLY SEND**, **CHAOS** (how much CHAOS moves this
 track), **SHIFT** (how much of this track goes to the SHIFT bus), the **LEVEL** fader, **MUTE** and **SOLO**. Any
 track, not only the selected one.
+
+---
+
+### 4.5 LAB
+
+New in 0.2.0: three things the chips' own music players did that a plain synth voice does not, for the selected
+track. **TABLE** (top): a note steps through up to sixteen frames that change its pitch, level and sound.
+**WAVE SEQ** (bottom left): eight stored settings of the voice; each new note plays the next. **BEND** (bottom
+right): circuit-bending faults. All of it is off until you switch it on. The whole page is explained in
+[section 17](#17-the-lab-page-tables-wave-sequence-bend).
 
 ---
 
@@ -421,6 +433,11 @@ true to its voice. Its knob is how far it goes (0-100 %).
   ceiling that opens with the square of the amount; the cutoff stays open enough to be heard.
 - The voice, LEVEL, PAN, the swarm's mode and the modulator's sync never change. A value never lands where it was,
   nor back where it was before the last press.
+- **The LAB page takes part (0.2.0), lightly at low amounts.** Each press may pick a table (below 35 % only the gentle
+  ones: trills, CLICK, TREMOLO, DECAY, SWELL, the sweeps; above that any of the 32; often none at all) and sets BEND's
+  five faults, each one in or out. A fault's level is at most 0.85 × the amount squared: under 1 % at 10 %, up to 21 %
+  at 50 %, up to 85 % at 100 %. With WAVE SEQ on, the selected slot becomes the new sound and the other slots become
+  variations of it. To clear it all again: **VOICE RESET**.
 
 ---
 
@@ -511,6 +528,9 @@ MPC's own project also saves and restores the whole instance.
 | FX MOD | FX MOD 4 | SWARM MODE, SWARM RATE, DETUNE, SWARM MIX, MOD WAVE, MOD DEST, MOD SYNC |
 | MIXER | MIXER 1-5 | LEVEL 1-8; PAN 1-8; DLY SEND 1-8; CHAOS 1-8; SHIFT SEND 1-8 |
 | MIXER | MIXER 6 | MASTER |
+| LAB | LAB 1-2 | the sixteen frame faders (1-8, 9-16) |
+| LAB | LAB 3 | TABLE, SPEED, LEN, DEPTH, LOOP, the lane, the WAVE SEQ slot, GLIDE |
+| LAB | LAB 4 | GLITCH, BIT ERR, STUCK, CLOCK, SAG, SEED, WAVE SEQ LEN, ORDER |
 
 ---
 
@@ -676,3 +696,120 @@ chips, start by stepping through **ALGORITHM** with MOD LEVEL a third up.
 7. **Hands on.** Map the Q-Links you use most ([§12](#12-playing-it-from-mpc)); TIMBRE and MORPH are the two that do
    the most on every voice.
 
+
+---
+
+## 17. The LAB page: tables, wave sequence, bend
+
+The LAB page (0.2.0) adds a different way of making a sound. A synth voice is an oscillator shaped by envelopes. The
+music of the chip years was made another way: a small **table** told the chip what to do fifty times a second (jump
+an octave, drop the volume a step, switch the wave), and that is where its arpeggio chords, its drums made from one
+square wave and its "wah" basses came from. LAB brings that, plus two relatives: a sequence of whole sounds, and the
+faults of a broken or modified machine.
+
+The page shows the **selected track**. Each track has its own table, slots and bend. Everything on it starts
+switched off, and a project or preset from 0.1.x loads with it off: it sounds exactly as it did.
+
+### 17.1 TABLE
+
+A table is up to **sixteen frames**. When a note starts, the table starts at frame 1 and steps along at its SPEED.
+Every frame can change five things, one **lane** each:
+
+| Lane | What a frame sets | The fader |
+|---|---|---|
+| **PITCH** | the note moved by whole semitones | centre: no change; up to +24, down to -24 |
+| **LEVEL** | the volume, in the chips' sixteen steps | top: full (15); bottom: silent (0) |
+| **TIMBRE** | the voice's TIMBRE control (the PANEL's TIMBRE knob), pushed up or down | centre: no change |
+| **MORPH** | the voice's MORPH control (the PANEL's MORPH knob), pushed up or down | centre: no change |
+| **WAVE** | the voice's first control (V1: its wave, mixer or algorithm), moved a number of options up or down from the sound's own, round the list | centre: as the sound has it |
+
+The controls, left to right:
+
+- **TABLE < >** and the name window: OFF, the 32 factory tables, USER 1-8. Drag the window, turn the data wheel on
+  it, or tap the arrows (they go round).
+- **SPEED**: 25, 50, 60, 100 or 200 frames a second (50 is the European machines' frame rate, 60 the American and
+  Japanese ones'), or one frame per **1/16**, **1/32** or **1/64** note of MPC's tempo.
+- **LEN**: how many frames play, 1-16. The green bar under the faders shows it.
+- **DEPTH**: how much of the table is applied. At full it is exact. Lower, the level, timbre, morph and wave lanes
+  do less, and the pitch lane's intervals shrink (to whole semitones).
+- **The lane tiles** (PITCH, LEVEL, TIMBRE, MORPH, WAVE): which lane the sixteen faders show and edit. All five lanes
+  always play.
+- **ONCE / LOOP / PING**: at the last frame, hold it (ONCE), start again (LOOP), or go back and forth (PING).
+- **The sixteen faders**: the selected lane, frame by frame. The readout says what a frame does
+  (`T1   MAJ ARP   PITCH 3   +7 SEMI`).
+
+Picking a factory table copies it to the track: you can then redraw it, and the track keeps your version in the
+project and in its sound presets. Picking a **USER** table works on the USER table itself: what you draw there is
+kept in the project (and in performance presets) and is found by any other track that picks the same USER table.
+A held slide (a legato note) does not restart the table.
+
+**The factory tables:**
+
+| Tables | What they do |
+|---|---|
+| OCT ARP, OCT 3, MAJ ARP, MIN ARP, MAJ7 ARP, MIN7 ARP, SUS4 ARP, DIM ARP, FIFTHS, OCT DOWN | the chip-tune chord: one voice running through a chord's notes 50 times a second |
+| TRILL, TRILL 2 | a semitone or whole-tone trill |
+| ARP 16TH, ARP 32ND | arpeggios in time with MPC's tempo |
+| SLIDE UP, SLIDE DN | a slide into the note, from an octave below or above |
+| KICK DROP, LASER, COIN, POWER UP, JUMP, CLICK | drums and game sounds from any voice: a fast fall, a zap, two tones, a rising fanfare, a jump, a click at the start |
+| TREMOLO, GATE, STUTTER, ECHO, DECAY, SWELL | the level lane: tremolo, tempo gates, echoes made of volume steps, a 16-step decay, a swell |
+| T SWEEP, T BLIP, M SWEEP | the TIMBRE and MORPH controls swept or blipped (a pulse-width sweep on the SIDs, an FM "wah") |
+| WAVE CYC | the voice's wave stepping through four options |
+
+### 17.2 WAVE SEQ
+
+Eight **slots**. A slot holds the voice's twelve own controls (V1-V12, the VOICE page's left faders, both rows).
+With WAVE SEQ **ON**, every new note plays the next slot's settings in place of the faders, so a pattern of plain
+notes becomes a sequence of different sounds.
+
+- **Slot tiles 1-8**: tap one to select it. Its settings jump onto the VOICE page's faders, so you can see and
+  edit them.
+- **STORE**: writes the VOICE page's faders into the selected slot.
+- **ON / OFF**. While it is ON, moving a V1-V12 fader edits the selected slot directly.
+- **LEN** 1-8: how many slots take part.
+- **FWD / PING / RND**: in order, back and forth, or any slot but the one just played.
+- **GLIDE**: at zero each note jumps to its slot. Turned up, the controls slide there (controls that pick options
+  always jump).
+
+When a track gets a new voice, a starter sound or a VOICE RESET, all eight slots are set to that sound, since the
+twelve controls mean something else on another chip. The slots are saved with the project and with sound presets.
+
+### 17.3 BEND
+
+Circuit bending: what reaches the chip is not what was sent. Five amounts, all at zero until you turn them:
+
+| Knob | The fault |
+|---|---|
+| **GLITCH** | now and then a register takes a wrong value for a moment: a control jumps, or the pitch leaps a fifth or an octave. More often as you turn it up. |
+| **BIT ERR** | a bit flips in some registers: a control lands on the wrong value, the pitch's notes come out scrambled. Higher bits (bigger errors) as you turn it up. |
+| **STUCK** | some registers don't take a new note's values: a control stays where the last note left it, a note keeps the last note's pitch, a table does not advance. |
+| **CLOCK** | the chip's clock starved: the pitch drifts and the output comes in coarse steps (aliasing, a lower sample rate). |
+| **SAG** | the power supply gives way: each note dips in pitch and level and recovers, with a 50 Hz hum on the level. |
+
+**SEED: FREE / LOCK.** FREE: the faults fall differently on every note. LOCK: the same faults on every note, so a
+pattern repeats with its damage in the same places.
+
+### 17.4 Saving, Q-Links, the randomizer
+
+- The LAB page is saved in MPC's project, in **performance** presets (all of it, the USER tables too) and in **sound**
+  presets (the track's table as drawn, its slots and its bend).
+- **VOICE RESET** switches the track's LAB page off (table OFF, WAVE SEQ off, BEND at zero).
+- **Q-Links:** LAB 1 and 2 are the sixteen frame faders; LAB 3 the table's controls, the slot and GLIDE; LAB 4 the
+  bend, SEED, the sequence's LEN and ORDER. The data wheel works on whatever you touched last.
+- **SOUND RANDOM** takes the LAB page along: see [section 9](#9-sound-random).
+
+### Lesson 6: one voice, three chip tricks
+
+1. **A chord from one note.** Pick a track with a held sound (SID 6581, home sound). LAB, **TABLE >** until
+   `MAJ ARP`. Play a note: a major chord, the way a C64 tune plays it. Try **SPEED** `1/16` for a slow arpeggio in
+   time, then back to `50 FPS`.
+2. **Draw your own.** **TABLE** to `USER 1`. With the **PITCH** lane lit, set LEN to 4 and put faders 1-4 at
+   0, +12, +7, +12 (watch the readout). Tap **LEVEL** and pull faders 2-4 down a little each: the chord fades as it
+   runs. Tap **ONCE**: it runs once and holds.
+3. **A drum from the same voice.** **TABLE** to `KICK DROP`, play low notes: a kick. `CLICK` on a bass gives it a
+   harder front.
+4. **A sequence of sounds.** TABLE to OFF. On VOICE set a sound you like, LAB, slot **1**, **STORE**. Change the
+   sound on VOICE (another wave, the pulse width), LAB, slot **2**, **STORE**. Do two more. **ON**, LEN 4: your
+   pattern now plays four sounds in turn. **RND** shuffles them, **GLIDE** melts one into the next.
+5. **Break it.** **SAG** to half: every note dips like a toy with flat batteries. **GLITCH** to a third with SEED
+   on **LOCK**: the same hiccups every bar. **CLOCK** up: grit and drift. Zero them all to go back.

@@ -18,7 +18,7 @@ char *store_serialize(Bl *x, int *len)
     int h, t;
     if (!s) return NULL;
     for (t = 0; t < NUM_TRACKS; t++) sound_sync(&x->p.snd[t]);   /* each voice's memory holds the sound in use */
-    h = snprintf(s, 128, "%s 2 %u %u %u\n", MAGIC, (unsigned)n, (unsigned)x->patSlot, (unsigned)x->ui.track);
+    h = snprintf(s, 128, "%s 3 %u %u %u\n", MAGIC, (unsigned)n, (unsigned)x->patSlot, (unsigned)x->ui.track);
     for (i = 0; i < n; i++) {
         s[h + 2 * i] = hex[b[i] >> 4];
         s[h + 2 * i + 1] = hex[b[i] & 15];
@@ -46,7 +46,8 @@ int store_deserialize(Bl *x, const char *text)
     int t;
     if (!text || strncmp(text, MAGIC " ", strlen(MAGIC) + 1)) return 0;
     if (sscanf(text + strlen(MAGIC) + 1, "%u %u %u %u", &ver, &size, &pat, &track) != 4) return 0;
-    if (!(ver == 2 && size == sizeof(Project))) return 0;
+    /* 3: this project; 2: 0.1.x's, which is this one's beginning (the LAB page then starts switched off) */
+    if (!((ver == 3 && size == sizeof(Project)) || (ver == 2 && size == PROJECT_V2_SIZE))) return 0;
     p = strchr(text, '\n');
     if (!p) return 0;
     p++;
@@ -59,8 +60,15 @@ int store_deserialize(Bl *x, const char *text)
         if (a < 0 || b < 0) { free(np); free(raw); return 0; }
         raw[i] = (uint8_t)(a << 4 | b);
     }
-    memcpy(np, raw, sizeof *np);
+    memset(np, 0, sizeof *np);
+    memcpy(np, raw, size);
     free(raw);
+    if (ver == 2) {
+        for (t = 0; t < NUM_TRACKS; t++) lab_init(&np->lab[t], &np->snd[t]);
+        for (t = 0; t < LAB_USER; t++) lab_userInit(&np->user[t]);
+    }
+    for (t = 0; t < NUM_TRACKS; t++) lab_sanitize(&np->lab[t]);
+    for (t = 0; t < LAB_USER; t++) lab_userSanitize(&np->user[t]);
     /* sanity: values in range */
     for (t = 0; t < NUM_TRACKS; t++) {
         int k;

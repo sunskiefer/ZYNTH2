@@ -539,6 +539,138 @@
      "key": "mix_master"
     }
    ]
+  },
+  "lab": {
+   "knobs": [
+    {
+     "n": 1,
+     "key": "tf1"
+    },
+    {
+     "n": 2,
+     "key": "tf2"
+    },
+    {
+     "n": 3,
+     "key": "tf3"
+    },
+    {
+     "n": 4,
+     "key": "tf4"
+    },
+    {
+     "n": 5,
+     "key": "tf5"
+    },
+    {
+     "n": 6,
+     "key": "tf6"
+    },
+    {
+     "n": 7,
+     "key": "tf7"
+    },
+    {
+     "n": 8,
+     "key": "tf8"
+    },
+    {
+     "n": 9,
+     "key": "tf9"
+    },
+    {
+     "n": 10,
+     "key": "tf10"
+    },
+    {
+     "n": 11,
+     "key": "tf11"
+    },
+    {
+     "n": 12,
+     "key": "tf12"
+    },
+    {
+     "n": 13,
+     "key": "tf13"
+    },
+    {
+     "n": 14,
+     "key": "tf14"
+    },
+    {
+     "n": 15,
+     "key": "tf15"
+    },
+    {
+     "n": 16,
+     "key": "tf16"
+    },
+    {
+     "n": 17,
+     "key": "tbl"
+    },
+    {
+     "n": 18,
+     "key": "tbl_speed"
+    },
+    {
+     "n": 19,
+     "key": "tbl_len"
+    },
+    {
+     "n": 20,
+     "key": "tbl_depth"
+    },
+    {
+     "n": 21,
+     "key": "tbl_loop"
+    },
+    {
+     "n": 22,
+     "key": "tbl_lane"
+    },
+    {
+     "n": 23,
+     "key": "seq_slot"
+    },
+    {
+     "n": 24,
+     "key": "seq_glide"
+    },
+    {
+     "n": 25,
+     "key": "bend_glitch"
+    },
+    {
+     "n": 26,
+     "key": "bend_bit"
+    },
+    {
+     "n": 27,
+     "key": "bend_stuck"
+    },
+    {
+     "n": 28,
+     "key": "bend_clock"
+    },
+    {
+     "n": 29,
+     "key": "bend_sag"
+    },
+    {
+     "n": 30,
+     "key": "bend_seed"
+    },
+    {
+     "n": 31,
+     "key": "seq_len"
+    },
+    {
+     "n": 32,
+     "key": "seq_order"
+    }
+   ]
   }
  }
 }

@@ -158,7 +158,10 @@ enum {
     B_SRND = 66,
     B_SND_PREV = 67,
     B_SND_NEXT = 68,
-    NUM_BUTTONS = 69
+    B_TBL_PREV = 69,
+    B_TBL_NEXT = 70,
+    B_SEQ_STORE = 71,
+    NUM_BUTTONS = 72
 };
 #define NUM_SLOTS 64
 #define GLYPHS " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-+/"

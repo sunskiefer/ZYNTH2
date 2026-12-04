@@ -196,6 +196,7 @@ void ui_readout(Bl *x, char *buf, int n)
     if (p < 0 || p >= P_COUNT) { snprintf(buf, (size_t)n, "TRACK %d", x->ui.track + 1); return; }
     {
         const ParamMap *m = &PARAM_MAP[p];
+        if (m->kind == PK_LAB) { lab_text(x, m->id, buf, n); return; }
         if (m->kind == PK_UI) {
             const Step *st = &bl_edit(x)->s[x->ui.sel];
             if (m->id == UI_SEL) snprintf(buf, (size_t)n, "T%d   STEP %d", x->ui.track + 1, x->ui.sel + 1);
@@ -571,6 +572,7 @@ void ui_press(Bl *x, int b)
             Sound *snd = &x->p.snd[x->ui.track];
             sound_resetVoice(snd, voice_of(snd));   /* the voice's home sound (LEVEL and PAN kept) */
             x->p.starter[x->ui.track][voice_of(snd)] = 0;
+            lab_init(&x->p.lab[x->ui.track], snd);   /* the LAB page off */
             ui_message(x, "INI", 0, 1000);
             snprintf(x->pr.msg, sizeof x->pr.msg, "T%d   VOICE RESET", x->ui.track + 1);
         }
@@ -583,6 +585,7 @@ void ui_press(Bl *x, int b)
         uint8_t *si = &x->p.starter[x->ui.track][ty];
         *si = (uint8_t)((*si + (b == B_SND_NEXT ? 1 : NUM_STARTER_SOUNDS - 1)) % NUM_STARTER_SOUNDS);
         sound_starter(snd, ty, *si);
+        lab_slotsFromSound(&x->p.lab[x->ui.track], snd);
         ui_message(x, "SND", 0, 800);
         snprintf(x->pr.msg, sizeof x->pr.msg, "T%d   %s   SOUND %d / %d   %s", x->ui.track + 1, ENG_DEFS[ty].name, *si + 1,
                  NUM_STARTER_SOUNDS, sound_starterName(ty, *si));
@@ -590,10 +593,29 @@ void ui_press(Bl *x, int b)
         flash(x, b);
         break;
     }
+    case B_TBL_PREV: case B_TBL_NEXT: {   /* LAB: the table, one step either way (round) */
+        const int n = LAB_FACTORY_N + LAB_USER + 1;
+        const int i = (x->p.lab[x->ui.track].tbl + (b == B_TBL_NEXT ? 1 : n - 1)) % n;
+        lab_setTable(&x->p, x->ui.track, i);
+        ui_message(x, "TBL", 0, 800);
+        snprintf(x->pr.msg, sizeof x->pr.msg, "T%d   TABLE   %s", x->ui.track + 1, lab_tableName(i));
+        x->touched = TOUCH_PRESET;
+        flash(x, b);
+        break;
+    }
+    case B_SEQ_STORE:
+        lab_store(x);
+        ui_message(x, "STO", 0, 800);
+        snprintf(x->pr.msg, sizeof x->pr.msg, "T%d   WAVE SEQ   THE VOICE FADERS STORED IN SLOT %d", x->ui.track + 1,
+                 x->p.lab[x->ui.track].slot + 1);
+        x->touched = TOUCH_PRESET;
+        flash(x, b);
+        break;
     case B_V_PREV: case B_V_NEXT: {   /* MODULES: the selected track's voice, one step either way (round) */
         Sound *snd = &x->p.snd[x->ui.track];
         const int ty = (voice_of(snd) + (b == B_V_NEXT ? 1 : NUM_ENGINES - 1)) % NUM_ENGINES;
         sound_setVoice(snd, ty);
+        lab_slotsFromSound(&x->p.lab[x->ui.track], snd);
         ui_message(x, ENG_DEFS[ty].shortName, 0, 1000);
         snprintf(x->pr.msg, sizeof x->pr.msg, "T%d   VOICE   %s", x->ui.track + 1, ENG_DEFS[ty].name);
         x->touched = TOUCH_PRESET;

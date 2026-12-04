@@ -27,6 +27,13 @@ static uint64_t next(Bl *x)
 static uint32_t below(Bl *x, uint32_t n) { return n ? (uint32_t)((next(x) >> 33) % n) : 0; }
 static float unit(Bl *x) { return (float)(next(x) >> 40) / (float)(1u << 24); }   /* 0..1 */
 
+static int lab_semisAny(const Lab *lb)
+{
+    int i;
+    for (i = 0; i < lb->len && i < LAB_FRAMES; i++) if (lb->f[LN_PITCH][i] != 128) return 1;
+    return 0;
+}
+
 static int skip(int sp)
 {
     return sp == SP_VOICE || sp == SP_LEVEL || sp == SP_PAN || sp == SP_MOD_SYNC || sp == SP_SW_MODE ||
@@ -108,6 +115,42 @@ static float land(Bl *x, float cur, float prev, float lo, float hi, float span)
     return v;
 }
 
+/* 0.2.0: the LAB page takes part, lightly at a low amount: a table (gentle ones first, any of them as the amount goes
+ * up, none at all some of the time), the bend's five faults (each one in or out, never far up at a low amount), and,
+ * with the wave sequence on, its slots: the selected one is the new sound, the others variations of it */
+static void lab_random(Bl *x, int t, float a)
+{
+    static const uint8_t GENTLE[] = {11, 12, 22, 23, 27, 28, 29, 30, 31, 32};   /* trills, CLICK, TREMOLO, DECAY .. WAVE CYC */
+    Lab *lb = &x->p.lab[t];
+    const Sound *s = &x->p.snd[t];
+    const int type = (int)(s->v[SP_VOICE] + 0.5f);
+    float *b[5];
+    int i, j;
+    if (unit(x) < 0.15f + 0.55f * a) {
+        const int idx = a < 0.35f || unit(x) < 0.3f ? GENTLE[below(x, sizeof GENTLE)] : 1 + (int)below(x, LAB_FACTORY_N);
+        lab_setTable(&x->p, t, idx);
+        lb->depth = clampf(0.35f + 0.65f * a + 0.2f * unit(x), 0, 1);
+        if (lab_semisAny(lb)) lb->depth = 1.f;   /* a table that plays notes: in tune */
+    } else lb->tbl = 0;
+    b[0] = &lb->glitch; b[1] = &lb->bit; b[2] = &lb->stuck; b[3] = &lb->clock; b[4] = &lb->sag;
+    for (i = 0; i < 5; i++) *b[i] = unit(x) < 0.2f + 0.45f * a ? unit(x) * a * a * 0.85f : 0.f;
+    if (a > 0.5f) lb->seed = (uint8_t)below(x, 2);
+    if (lb->seqOn) {
+        for (j = 0; j < LAB_OWN; j++) {
+            const int st = ENG_DEFS[type].steps[j];
+            const float base = s->v[SP_V1 + j];
+            for (i = 0; i < LAB_SLOTS; i++) {
+                float v = base;
+                if (i != lb->slot) {
+                    if (st > 1) { if (unit(x) < 0.5f * a) v = (below(x, (uint32_t)st) + 0.5f) / (float)st; }
+                    else v = clampf(base + (unit(x) - 0.5f) * 1.6f * a, 0, 1);
+                }
+                lb->sv[i][j] = (uint16_t)(v * 65535.f + 0.5f);
+            }
+        }
+    }
+}
+
 static const char *one_track(Bl *x, int t, float a)
 {
     Sound *s = &x->p.snd[t];
@@ -160,6 +203,7 @@ static const char *one_track(Bl *x, int t, float a)
         x->rnd2.prev[t][k] = was;
     }
     sound_sync(s);
+    lab_random(x, t, a);
     return name;
 }
 

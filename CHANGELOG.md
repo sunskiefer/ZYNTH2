@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.0
+"Something is needed to give it a different style of synthesis": a fifth page, **LAB**, with the three ways the chips'
+own music players made sound. Per track, all off until switched on.
+- **TABLE: instrument tables**, as chip-music trackers have them. A note steps through up to 16 frames; each frame
+  sets the pitch (semitones, -24..+24), the level (the chips' 16 volume steps), the voice's TIMBRE and MORPH controls
+  and its WAVE (its first control, options up or down). SPEED 25 / 50 / 60 / 100 / 200 frames a second or a 16th,
+  32nd or 64th of MPC's tempo; LEN 1-16; DEPTH; ONCE / LOOP / PING. **32 factory tables** (arpeggio chords, trills,
+  slides, KICK DROP, LASER, COIN, POWER UP, gates, echoes, sweeps) and **8 USER tables** drawn on sixteen faders.
+- **WAVE SEQ: eight slots**, each the voice's twelve own controls; every new note plays the next slot. STORE, LEN 1-8,
+  FWD / PING / RND, GLIDE. A slot's tap puts it on the VOICE page's faders.
+- **BEND: circuit bending** on every voice: GLITCH, BIT ERR, STUCK, CLOCK, SAG, and SEED FREE / LOCK.
+- **SOUND RANDOM takes the LAB page along**, scaled by its amount: a table (gentle ones only below 35 %), the bend's
+  faults (at most 0.85 x the amount squared), and with WAVE SEQ on its slots. VOICE RESET clears the track's LAB page.
+- Q-Links for the page (LAB 1-4), the data wheel on every control of it, the readout naming each frame.
+- Nothing was moved or removed on the four existing pages. **0.1.x projects and presets load**, with the LAB page off;
+  with it off the sound is sample for sample 0.1.1's (a test checks this). The state chunk is version 3 (version 2 is
+  read). 34 parameters and 3 keys were appended (240 in all); the existing ones keep their numbers.
+
 ## 0.1.1
 After the first test on a Force (0.1.0: "most voices make the same sounds", "MOD RATE and MOD DEPTH don't do anything").
 - **Every voice has its own home sound.** In 0.1.0 OPLL and VRC7 were the same patch, as were Y8950 and OPL2; the two

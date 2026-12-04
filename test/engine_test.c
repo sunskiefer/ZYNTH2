@@ -854,6 +854,284 @@ int main(int argc, char **argv)
         E->destroy(im);
     }
 
+
+    /* ---- 0.2.0, the LAB page */
+    {
+        void *ia = E->create("/tmp/zy_lab_a"), *ib = E->create("/tmp/zy_lab_b");
+        Bl *a = (Bl *)ia, *b = (Bl *)ib;
+        uint8_t on[3] = {0x90, 48, 100}, off[3] = {0x80, 48, 0};
+        int16_t b1[256], b2[256];
+        int i, k, t, same = 1, vv;
+        char ro[128];
+        /* everything off: the same samples as without the page (0.1.1's sound, untouched) */
+        for (t = 0; t < NUM_TRACKS; t++) b->v[t].lab = NULL;
+        for (k = 0; k < 3; k++) {
+            char vs[8];
+            snprintf(vs, sizeof vs, "%d", k == 0 ? ENG_AY : k == 1 ? ENG_SID6581 : ENG_OPN2);
+            set(ia, "voice", vs); set(ib, "voice", vs);
+            E->midi(ia, on, 3); E->midi(ib, on, 3);
+            for (i = 0; i < 200; i++) {
+                set(ia, "host_time", "0 0 120"); set(ib, "host_time", "0 0 120");
+                E->render(ia, b1, 128); E->render(ib, b2, 128);
+                if (memcmp(b1, b2, sizeof b1)) same = 0;
+            }
+            E->midi(ia, off, 3); E->midi(ib, off, 3);
+            for (i = 0; i < 300; i++) { E->render(ia, b1, 128); E->render(ib, b2, 128); if (memcmp(b1, b2, sizeof b1)) same = 0; }
+        }
+        CHECK(same, "the LAB page off: sample for sample the sound without it");
+        E->destroy(ib);
+
+        /* a 0.1.x state (version 2: the project up to the LAB page) loads, the page off */
+        {
+            static char st[900000], old[900000];
+            int len = E->get_param(ia, "state", st, sizeof st), h;
+            const char *nl = strchr(st, '\n');
+            void *ic = E->create("/tmp/zy_lab_c");
+            Bl *c = (Bl *)ic;
+            CHECK(len > 0 && nl && !strncmp(st, "ZYNTH2 3 ", 9), "the state is version 3");
+            a->p.snd[2].v[SP_CUTOFF] = 0.123f;
+            E->get_param(ia, "state", st, sizeof st);
+            nl = strchr(st, '\n');
+            h = snprintf(old, sizeof old, "ZYNTH2 2 %u 0 0\n", (unsigned)PROJECT_V2_SIZE);
+            memcpy(old + h, nl + 1, 2 * PROJECT_V2_SIZE);
+            old[h + 2 * PROJECT_V2_SIZE] = 0;
+            c->p.lab[0].tbl = 5; c->p.lab[0].glitch = 0.7f;
+            set(ic, "state", old);
+            CHECK(fabsf(c->p.snd[2].v[SP_CUTOFF] - 0.123f) < 1e-6f, "a 0.1.x state loads (cutoff %f)", c->p.snd[2].v[SP_CUTOFF]);
+            CHECK(c->p.lab[0].tbl == 0 && c->p.lab[0].glitch == 0.f && c->p.lab[0].depth == 1.f && !c->p.lab[0].seqOn,
+                  "a 0.1.x state: the LAB page off");
+            CHECK(c->p.user[0].len == 16, "a 0.1.x state: the USER tables empty");
+            a->p.snd[2].v[SP_CUTOFF] = 1.f;
+            E->destroy(ic);
+        }
+
+        /* the table's keys and faders */
+        set(ia, "trk1", "1");
+        set(ia, "tbl", "0");
+        set(ia, "tbl_next", "1");
+        CHECK(a->p.lab[0].tbl == 1 && a->p.lab[0].len == 2 && lab_semis(a->p.lab[0].f[LN_PITCH][1]) == 12.f, "TABLE >: OCT ARP (%d)", a->p.lab[0].tbl);
+        E->get_param(ia, "readout", ro, sizeof ro);
+        CHECK(strstr(ro, "OCT ARP") != NULL, "the readout names the table ('%s')", ro);
+        set(ia, "tbl_prev", "1"); set(ia, "tbl_prev", "1");
+        CHECK(a->p.lab[0].tbl == 40, "TABLE < goes round to USER 8 (%d)", a->p.lab[0].tbl);
+        set(ia, "tbl", "33");
+        set(ia, "tbl_lane", "0");
+        setf(ia, "tf1", 1.f); setf(ia, "tf2", 0.f); setf(ia, "tf3", 0.5f);
+        CHECK(lab_semis(a->p.lab[0].f[0][0]) == 24.f && lab_semis(a->p.lab[0].f[0][1]) == -24.f && lab_semis(a->p.lab[0].f[0][2]) == 0.f,
+              "the PITCH lane's faders: +24, -24, 0 semitones");
+        E->get_param(ia, "readout", ro, sizeof ro);
+        CHECK(strstr(ro, "USER 1") && strstr(ro, "PITCH 3") && strstr(ro, "+0 SEMI"), "the readout names the frame ('%s')", ro);
+        set(ia, "tbl_lane", "1");
+        setf(ia, "tf1", 0.5f);
+        CHECK(lab_level(a->p.lab[0].f[1][0]) == 8 && fabsf(getf(ia, "tf1") - 0.5f) < 0.04f, "the LEVEL lane: sixteen steps (%d)", lab_level(a->p.lab[0].f[1][0]));
+        set(ia, "tbl_len", "2"); set(ia, "tbl_loop", "2");
+        CHECK(a->p.user[0].len == 3 && a->p.user[0].loop == 2 && lab_semis(a->p.user[0].f[0][0]) == 24.f, "a USER table keeps what is drawn");
+        set(ia, "trk2", "1");
+        set(ia, "tbl", "33");
+        CHECK(a->p.lab[1].len == 3 && lab_semis(a->p.lab[1].f[0][1]) == -24.f, "another track finds the USER table");
+        set(ia, "trk1", "1");
+
+        /* the table is heard on every voice: against the same note without it, window by window (20 ms): OCT ARP
+         * moves the pitch, STUTTER the level; T SWEEP moves the sound wherever the front panel's TIMBRE knob does */
+        {
+            int dead = 0, tb;
+            static const int TB[3] = {1, 25, 29};
+            static const char *const TN[3] = {"OCT ARP", "STUTTER", "T SWEEP"};
+            for (vv = 0; vv < NUM_ENGINES; vv++) {
+                static float ref[3][80];
+                double knob = 0;
+                for (tb = -3; tb < 3; tb++) {   /* -3: plain; -2, -1: TIMBRE fully down, fully up; 0..2: the tables */
+                    double q = 0, dl = 0, db = 0;
+                    int w, n;
+                    char ks[8];
+                    const int tm = ENG_DEFS[vv].macro[0];
+                    snprintf(ks, sizeof ks, "%d", vv);
+                    set(ia, "voice", ks);
+                    set(ia, "v_reset", "1");
+                    if (tb == -2 || tb == -1) a->p.snd[0].v[SP_V1 + tm] = tb == -2 ? 0.f : 1.f;
+                    if (tb >= 0) {
+                        snprintf(ks, sizeof ks, "%d", TB[tb]);
+                        set(ia, "tbl", ks);
+                        set(ia, "tbl_speed", "0");   /* 25 frames a second: 40 ms a frame */
+                        if (tb == 2) { set(ia, "tbl_len", "1"); a->p.lab[0].f[LN_TIMBRE][1] = 1; a->p.lab[0].f[LN_TIMBRE][0] = 255; }   /* two frames: up, down */
+                    }
+                    play(ia, &q, 120, 0.05, 0, &rms, NULL);
+                    E->midi(ia, on, 3);
+                    for (n = 0; n < 40; n++) {
+                        double e = 0, de = 0;
+                        int prev = 0;
+                        float l, br;
+                        for (w = 0; w < 7; w++) {
+                            set(ia, "host_time", "0 0 120");
+                            E->render(ia, b1, 128);
+                            for (i = 0; i < 256; i += 2) {
+                                const double v = b1[i] / 32768.0, dv = v - prev / 32768.0;
+                                e += v * v; de += dv * dv;
+                                prev = b1[i];
+                            }
+                        }
+                        l = (float)(10.0 * log10(e + 1e-9));
+                        br = (float)(10.0 * log10((de + 1e-9) / (e + 1e-9)));
+                        if (tb == -3) { ref[0][2 * n] = l; ref[0][2 * n + 1] = br; }
+                        else if (tb == -2) { ref[1][2 * n] = l; ref[1][2 * n + 1] = br; }
+                        else if (tb == -1) knob += fabs(l - ref[1][2 * n]) + fabs(br - ref[1][2 * n + 1]);
+                        else { dl += fabs(l - ref[0][2 * n]); db += fabs(br - ref[0][2 * n + 1]); }
+                    }
+                    E->midi(ia, off, 3);
+                    play(ia, &q, 120, 0.5, 0, &rms, NULL);
+                    dl /= 40; db /= 40;
+                    if (tb >= 0) {
+                        const int ok = tb == 0 ? db > 1.0 : tb == 1 ? dl > 6.0 : (knob / 40 < 1.0 || dl + db > 0.3);
+                        if (!ok) {
+                            dead++;
+                            printf("     %s, table %s: level %.2f dB, brightness %.2f dB from the plain note (the TIMBRE knob: %.2f)\n",
+                                   ENG_DEFS[vv].name, TN[tb], dl, db, knob / 40);
+                        }
+                    }
+                }
+            }
+            CHECK(dead == 0, "the table's PITCH, LEVEL and TIMBRE lanes are heard on every voice (%d dead)", dead);
+        }
+
+        /* the wave sequence: each new note the next slot */
+        {
+            double q = 0, br[6];
+            int n, seqs[6];
+            set(ia, "voice", "7");   /* SID 6581 */
+            set(ia, "v_reset", "1");
+            CHECK(a->p.lab[0].tbl == 0, "VOICE RESET switches the table off");
+            set(ia, "seq_slot", "0");
+            setf(ia, "cutoff", 1.f);
+            setf(ia, "v1", (0 + 0.5f) / (float)ENG_DEFS[ENG_SID6581].steps[0]);
+            set(ia, "seq_store", "1");
+            set(ia, "seq_slot", "1");
+            setf(ia, "v1", (1 + 0.5f) / (float)ENG_DEFS[ENG_SID6581].steps[0]);
+            setf(ia, "v2", 0.9f);
+            set(ia, "seq_store", "1");
+            CHECK(a->p.lab[0].sv[0][0] != a->p.lab[0].sv[1][0] && a->p.lab[0].sv[1][1] > 58000, "STORE keeps the faders in the slot");
+            set(ia, "seq_slot", "0");
+            CHECK(fabsf(a->p.snd[0].v[SP_V1] - 0.5f / ENG_DEFS[ENG_SID6581].steps[0]) < 1e-3f, "a slot's tap brings its faders back (%f)", a->p.snd[0].v[SP_V1]);
+            set(ia, "seq_len", "1");   /* two slots */
+            set(ia, "seq_on", "1");
+            for (n = 0; n < 6; n++) {
+                double e = 0, de = 0;
+                int prev = 0, w;
+                E->midi(ia, on, 3);
+                play(ia, &q, 120, 0.05, 0, &rms, NULL);
+                seqs[n] = a->v[0].seqIdx;
+                for (w = 0; w < 40; w++) {
+                    E->render(ia, b1, 128);
+                    for (i = 0; i < 256; i += 2) { const double v = b1[i] / 32768.0, dv = v - prev / 32768.0; e += v * v; de += dv * dv; prev = b1[i]; }
+                }
+                br[n] = 10.0 * log10((de + 1e-9) / (e + 1e-9));
+                E->midi(ia, off, 3);
+                play(ia, &q, 120, 0.4, 0, &rms, NULL);
+            }
+            CHECK(seqs[0] == 0 && seqs[1] == 1 && seqs[2] == 0 && seqs[3] == 1, "WAVE SEQ: FWD over two slots (%d %d %d %d)", seqs[0], seqs[1], seqs[2], seqs[3]);
+            CHECK(fabs(br[0] - br[2]) < 0.5 && fabs(br[1] - br[3]) < 0.5 && fabs(br[0] - br[1]) > 1.0,
+                  "WAVE SEQ: the notes alternate between two sounds (%.1f %.1f %.1f %.1f dB)", br[0], br[1], br[2], br[3]);
+            setf(ia, "v2", 0.2f);
+            CHECK(a->p.lab[0].sv[a->p.lab[0].slot][1] < 14000, "WAVE SEQ on: a fader is the selected slot's");
+            set(ia, "seq_on", "0");
+        }
+
+        /* the bend: each fault changes what is heard, on every voice; nothing blows up with all five full */
+        {
+            static const char *const BK[5] = {"bend_glitch", "bend_bit", "bend_stuck", "bend_clock", "bend_sag"};
+            int dead = 0, bad = 0, f;
+            for (vv = 0; vv < NUM_ENGINES; vv++) {
+                static float ref[2400];   /* 8 notes x 15 windows x 2 */
+                char ks[8];
+                snprintf(ks, sizeof ks, "%d", vv);
+                set(ia, "voice", ks);
+                set(ia, "v_reset", "1");
+                for (f = -1; f < 6; f++) {
+                    double q = 0, diff = 0, tot = 0;
+                    int n, w, c = 0;
+                    for (i = 0; i < 5; i++) setf(ia, BK[i], f == 5 ? 1.f : i == f ? 1.f : 0.f);
+                    set(ia, "bend_seed", "0");
+                    a->v[0].bRnd = 0x1F123BB5u;
+                    for (n = 0; n < 8; n++) {   /* eight notes, far apart (STUCK: a note that keeps the one before's pitch) */
+                        uint8_t o2[3] = {0x90, (uint8_t)(n & 1 ? 60 : 36), 100}, f2[3] = {0x80, (uint8_t)(n & 1 ? 60 : 36), 0};
+                        E->midi(ia, o2, 3);
+                        for (w = 0; w < 90; w++) {   /* 15 windows of 6 blocks: the level and the brightness of each */
+                            float peak2 = 0;
+                            double e = 0, de = 0;
+                            int prev = 0, z;
+                            for (z = 0; z < 6; z++) {
+                                E->render(ia, b1, 128);
+                                for (i = 0; i < 256; i += 2) {
+                                    const double v = b1[i] / 32768.0, dv = v - prev / 32768.0;
+                                    e += v * v; de += dv * dv; prev = b1[i];
+                                    if (fabs(v) > peak2) peak2 = (float)fabs(v);
+                                }
+                            }
+                            if (!(peak2 == peak2) || peak2 >= 0.9999f) bad++;
+                            {
+                                const float l = (float)(10.0 * log10(e + 1e-9)), br2 = (float)(10.0 * log10((de + 1e-9) / (e + 1e-9)));
+                                if (f < 0) { ref[c] = l; ref[c + 1] = br2; }
+                                else { diff += fabs(l - ref[c]) + fabs(br2 - ref[c + 1]); }
+                                tot += 1;
+                                c += 2;
+                            }
+                            w += 5;
+                        }
+                        E->midi(ia, f2, 3);
+                        play(ia, &q, 120, 0.25, 0, &rms, NULL);
+                    }
+                    if (f >= 0 && f < 5 && diff / tot < 0.25) { dead++; printf("     %s, %s: %.2f dB apart\n", ENG_DEFS[vv].name, BK[f], diff / tot); }
+                }
+                for (i = 0; i < 5; i++) setf(ia, BK[i], 0.f);
+            }
+            CHECK(dead == 0, "each of the bend's faults is heard on every voice (%d dead)", dead);
+            CHECK(bad == 0, "the bend full up stays in bounds (%d blocks)", bad);
+        }
+
+        /* SOUND RANDOM takes the page along: light at 10 %%, further at 100 %% */
+        {
+            int n, tables = 0, bends = 0;
+            float mx = 0;
+            set(ia, "rnd_amt", "1");
+            for (n = 0; n < 60; n++) {
+                const Lab *lb = &a->p.lab[0];
+                set(ia, "rnd", "1");
+                if (lb->glitch > mx) mx = lb->glitch;
+                if (lb->bit > mx) mx = lb->bit;
+                if (lb->stuck > mx) mx = lb->stuck;
+                if (lb->clock > mx) mx = lb->clock;
+                if (lb->sag > mx) mx = lb->sag;
+            }
+            CHECK(mx < 0.02f, "SOUND RANDOM at 10 %%: the bend barely there (%f)", mx);
+            set(ia, "rnd_amt", "10");
+            for (n = 0; n < 60; n++) {
+                const Lab *lb = &a->p.lab[0];
+                set(ia, "rnd", "1");
+                if (lb->tbl) tables++;
+                if (lb->glitch + lb->bit + lb->stuck + lb->clock + lb->sag > 0.1f) bends++;
+            }
+            CHECK(tables > 20 && tables < 60 && bends > 20, "SOUND RANDOM at 100 %%: tables and bend (%d, %d of 60)", tables, bends);
+            set(ia, "rnd_amt", "5");
+        }
+
+        /* a sound preset's LAB lines round-trip */
+        {
+            static char txt[4000];
+            Lab l2;
+            const char *p2;
+            a->p.lab[0].depth = 0.42f; a->p.lab[0].seqOn = 1; a->p.lab[0].f[2][7] = 200; a->p.lab[0].sv[3][4] = 12345;
+            CHECK(lab_write(&a->p.lab[0], txt, sizeof txt) > 600, "a preset's LAB lines");
+            lab_init(&l2, NULL);
+            for (p2 = txt; p2 && *p2; p2 = strchr(p2, '\n') ? strchr(p2, '\n') + 1 : NULL) {
+                char key[48];
+                const char *eq = strchr(p2, '=');
+                if (eq && sscanf(p2, "%47[^=\n]", key) == 1) lab_parseLine(&l2, key, eq + 1);
+            }
+            l2.lane = a->p.lab[0].lane; l2.slot = a->p.lab[0].slot;
+            CHECK(!memcmp(&l2, &a->p.lab[0], sizeof l2), "a preset's LAB lines read back the same");
+        }
+        E->destroy(ia);
+    }
+
     printf(fails ? "engine_test: %d FAILED\n" : "engine_test: PASSED\n", fails);
     return fails != 0;
 }

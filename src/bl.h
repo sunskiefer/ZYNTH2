@@ -7,6 +7,7 @@
 #pragma once
 #include <stdint.h>
 #include <stddef.h>
+#include <stddef.h>
 #include "ids.h"
 #include "eng.h"
 
@@ -47,6 +48,31 @@ typedef struct {
     float full[NUM_ENGINES][SP_COUNT];   /* each voice's whole sound as last left on this track (its home sound until
                                             then): switching back finds it; LEVEL and PAN stay the track's */
 } Sound;
+
+/* 0.2.0, the LAB page (lab.c): a track's instrument table, wave sequence and circuit bend */
+#define LAB_LANES 5                  /* PITCH, LEVEL, TIMBRE, MORPH, WAVE */
+#define LAB_FRAMES 16
+#define LAB_SLOTS 8
+#define LAB_OWN 12                   /* a voice's own controls (V1..V12): what a wave-sequence slot keeps */
+#define LAB_USER 8
+#define LAB_FACTORY_N 32
+enum { LN_PITCH, LN_LEVEL, LN_TIMBRE, LN_MORPH, LN_WAVE };
+typedef struct {
+    float depth;                     /* the table's depth 0..1 */
+    float glide;                     /* the wave sequence's glide 0..1 */
+    float glitch, bit, stuck, clock, sag;   /* the circuit bend 0..1 */
+    uint8_t tbl;                     /* 0 OFF, 1..32 a factory table, 33..40 USER 1..8 */
+    uint8_t speed;                   /* 0..4: 25 / 50 / 60 / 100 / 200 frames a second; 5..7: a 16th / 32nd / 64th */
+    uint8_t len;                     /* 1..16 frames */
+    uint8_t loop;                    /* 0 ONCE, 1 LOOP, 2 PING-PONG */
+    uint8_t seqOn, seqLen, order;    /* the wave sequence: on, 1..8 slots, FWD / PING / RND */
+    uint8_t seed;                    /* the bend's seed: 0 FREE, 1 LOCK (the same faults every note) */
+    uint8_t lane, slot;              /* the page: the lane the sixteen faders show, the slot selected */
+    uint8_t pad[2];
+    uint8_t f[LAB_LANES][LAB_FRAMES];        /* the table in use (lab.c: lab_decode) */
+    uint16_t sv[LAB_SLOTS][LAB_OWN];         /* the slots: the voice's twelve controls, 0..65535 */
+} Lab;
+typedef struct { uint8_t speed, len, loop, pad; uint8_t f[LAB_LANES][LAB_FRAMES]; } LabUser;
 
 /* STEP RANDOM: the harmony of a pattern (every track generated in it shares it) and each track's settings */
 typedef struct {
@@ -92,7 +118,11 @@ typedef struct {
     float chaosAmt[NUM_TRACKS];      /* each track's CHAOS amount (the MIXER) */
     float shiftSend[NUM_TRACKS];     /* each track's SHIFT send (the MIXER) */
     uint8_t pad3[(4 - (NUM_TRACKS * NUM_ENGINES) % 4) % 4];
+    /* 0.2.0 (state version 3; everything above is version 2's project, byte for byte) */
+    Lab lab[NUM_TRACKS];
+    LabUser user[LAB_USER];
 } Project;
+#define PROJECT_V2_SIZE offsetof(Project, lab)
 
 /* ---------------------------------------------------------------- the voice (voice.c) */
 #define BBD_LEN 2048
@@ -137,6 +167,25 @@ typedef struct {
     /* CHAOS (alien.c), this block: the track's value (-1..1, its amount and the depth in) and where it goes */
     float chaos;
     uint8_t chaosDest;
+    /* 0.2.0, the LAB page */
+    const Lab *lab;                  /* the track's (NULL: none); kept over voice_init */
+    float tblT;                      /* the table: the time into the frame, the frame, ping-pong's direction */
+    int8_t tblPos, tblDir;
+    uint8_t tblHold;                 /* STUCK: this note's table does not advance */
+    uint8_t seqIdx, seqAct, seqStarted;
+    int8_t seqDir;
+    float seqVal[LAB_OWN], seqTgt[LAB_OWN];
+    uint32_t bRnd;                   /* the bend's generator */
+    float bLast[LAB_OWN], bFroze[LAB_OWN], bLastPitch, bFrozePitch;
+    uint16_t bStuck;                 /* bit j: control j is stuck this note; bit 12: the pitch */
+    uint8_t bHave;
+    uint8_t bMask[LAB_OWN + 1];      /* BIT ERROR: the bits flipped in each control's register, and the pitch's */
+    int16_t glLeft;                  /* GLITCH: control ticks left of the fault, which register, its value */
+    uint8_t glIdx;
+    float glVal;
+    float sagEnv, sagPh, drift;
+    float dsHold;                    /* CLOCK: the held sample and the count to the next one */
+    int dsCnt;
 } Voice;
 
 /* ---------------------------------------------------------------- CHAOS and SHIFT (alien.c) */
@@ -244,6 +293,7 @@ typedef struct Bl {
     uint32_t displayRev;
     uint32_t rnd;                    /* the RND PATT generator */
     int16_t touched;                 /* the plugin parameter last edited (the readout), -1 none, TOUCH_PRESET */
+    float labPos[LAB_FRAMES];        /* LAB: where each frame fader stands (a lane holds steps: the fader moves between them) */
     char dataDir[512];
 
     struct {                         /* presets on the device's storage (preset.c) */
@@ -295,6 +345,23 @@ void sound_home(int type, float *v);          /* a voice's home sound: the chain
 void sound_starter(Sound *s, int type, int idx);   /* a voice's starter sound (0: the home sound) */
 const char *sound_starterName(int type, int idx);
 #define NUM_STARTER_SOUNDS 8
+
+/* lab.c: the LAB page */
+void lab_init(Lab *lb, const Sound *s);                 /* everything off, the slots holding the sound */
+void lab_sanitize(Lab *lb);
+void lab_userInit(LabUser *u);
+void lab_userSanitize(LabUser *u);
+void lab_slotsFromSound(Lab *lb, const Sound *s);       /* every slot = the voice's controls now (a new voice) */
+void lab_setTable(Project *p, int track, int idx);      /* pick a table: its frames, length, loop and speed */
+void lab_set(struct Bl *x, int id, float v);            /* a LAB parameter of the selected track (LB_*) */
+float lab_get(struct Bl *x, int id);
+void lab_text(struct Bl *x, int id, char *buf, int n);  /* the readout's line */
+const char *lab_tableName(int idx);
+void lab_store(struct Bl *x);                           /* STORE: the faders into the selected slot */
+int lab_write(const Lab *lb, char *b, int cap);         /* a sound preset's LAB lines */
+int lab_parseLine(Lab *lb, const char *key, const char *val);
+float lab_semis(uint8_t b);
+int lab_level(uint8_t b);
 
 /* random.c */
 const char *rnd_sounds(Bl *x, int pct, int track);   /* SOUND RANDOM: one track, or every track (track < 0); the

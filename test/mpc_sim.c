@@ -294,6 +294,41 @@ int main(void)
     note(a, 0x80, 36, 0);
     run(a, 1.0);
 
+    /* the LAB page (0.2.0) through the wrapper: the table's keys, the wheel and a Q-Link on a frame fader, a note */
+    {
+        int k;
+        float f0;
+        tap(a, P_TRK1);
+        a->setP(a, P_TBL, 0.f);
+        tap(a, P_TBL_NEXT);
+        CHECK(opt(a, P_TBL, 41) == 1, "LAB: TABLE > picks the first table (%d)", opt(a, P_TBL, 41));
+        CHECK(opt(a, P_TBL_LEN, 16) == 1, "LAB: its length shows (%d frames)", opt(a, P_TBL_LEN, 16) + 1);
+        a->setP(a, P_TBL, a->getP(a, P_TBL) + 0.01f);
+        CHECK(opt(a, P_TBL, 41) == 2, "LAB: the wheel forwards: the next table (%d)", opt(a, P_TBL, 41));
+        a->setP(a, P_TBL_LANE, 1.f / 4);
+        CHECK(opt(a, P_TBL_LANE, 5) == 1, "LAB: the LEVEL lane");
+        CHECK(a->getP(a, P_TF1) > 0.99f, "LAB: the faders show the lane (level %.2f)", a->getP(a, P_TF1));
+        f0 = a->getP(a, P_TF1);
+        for (k = 0; k < 20; k++) a->setP(a, P_TF1, a->getP(a, P_TF1) - 1.f / 128);   /* twenty Q-Link ticks down */
+        CHECK(a->getP(a, P_TF1) < f0 - 0.12f && a->getP(a, P_TF1) > f0 - 0.2f, "LAB: a Q-Link moves a frame fader through the lane's steps (%.3f -> %.3f)", f0, a->getP(a, P_TF1));
+        {
+            char rd[128] = "";
+            a->d(a, 7, P_READOUT, 0, rd, 0);
+            CHECK(strstr(rd, "LEVEL 1") != NULL, "LAB: the readout names the frame ('%s')", rd);
+        }
+        a->setP(a, P_TF1, 1.f);
+        a->setP(a, P_BEND_GLITCH, 0.8f);
+        a->setP(a, P_BEND_SAG, 0.8f);
+        note(a, 0x90, 48, 100);
+        r = run(a, 0.5);
+        note(a, 0x80, 48, 0);
+        CHECK(r == r && r > 0.003, "LAB: a note with a table and the bend plays (rms %.4f)", r);
+        a->setP(a, P_BEND_GLITCH, 0.f);
+        a->setP(a, P_BEND_SAG, 0.f);
+        a->setP(a, P_TBL, 0.f);
+        run(a, 0.5);
+    }
+
     /* the project: saved as MPC saves it, loaded into a new instance */
     {
         void *chunk = NULL;

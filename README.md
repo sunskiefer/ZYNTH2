@@ -1,4 +1,4 @@
-# ZYNTH2 v0.1.1
+# ZYNTH2 v0.2.0
 
 ![ZYNTH2, the front panel](docs/img/panel.png)
 
@@ -9,12 +9,12 @@ SIDs, the Konami SCC, the OPLL and the VRC7, the Y8950, OPL2 and OPL3, the Mega 
 Atari STe's DMA sound, a 1-bit beeper, a 6-bit DAC, the NES and the Game Boy.
 
 A native VST2 instrument for the Akai Force and MPC standalone (MPC OS 3.x, through
-[mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins)), with four full-screen pages of artwork by Suns Kiefer.
+[mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins)), with five full-screen pages (artwork by Suns Kiefer).
 
 **The full manual: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)** (every page and control, the 23 voices and their 184
-starter sounds, the sequencer, the randomizers, CHAOS and SHIFT, presets, Q-Links, recipes, every key combination).
+starter sounds, the sequencer, the randomizers, CHAOS and SHIFT, the LAB page, presets, Q-Links, recipes, every key combination).
 
-**Status: 0.1.1. 0.1.0 was tested on a Force (it ran; its voices were too alike, fixed in 0.1.1); 0.1.1 itself is not yet tested on a device** (`tested.json` is empty). Every build is tested offline as ARM code
+**Status: 0.2.0. 0.1.0 was tested on a Force (it ran; its voices were too alike, fixed in 0.1.1). 0.1.1 and 0.2.0 are not yet tested on a device** (`tested.json` is empty). Every build is tested offline as ARM code
 under qemu (see [Testing](#testing)). Report anything odd under Issues.
 
 ## What it is
@@ -34,12 +34,22 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
   timbre or pan) and SHIFT (a frequency shifter / ring modulator on a send bus).
 - **STEP RANDOM** writes parts over a harmony each pattern keeps; **SOUND RANDOM** makes a new sound that suits the voice.
 - **An 8-track mixer, sound and performance presets** on the device (64 slots each).
+- **The LAB page (new in 0.2.0): a different kind of synthesis, the chip players' own.** Per track:
+  - **TABLE**: an instrument table as chip-music trackers have them. A note steps through up to 16 frames, each
+    setting its pitch (semitones), level (the chips' 16 volume steps), TIMBRE, MORPH and WAVE. 32 factory tables
+    (arpeggio chords, trills, slides, kick, laser, coin, gates, echoes, sweeps) and 8 USER tables you draw on
+    sixteen faders; 25 to 200 frames a second or in time with MPC's tempo.
+  - **WAVE SEQ**: eight slots, each a whole setting of the voice's twelve controls; every new note plays the next
+    slot (forwards, ping-pong or random, with glide).
+  - **BEND**: circuit bending. GLITCH, BIT ERROR, STUCK registers, a starved CLOCK and a SAGging supply, on every
+    voice, free or locked to repeat.
+  - SOUND RANDOM takes the LAB page along, lightly at low amounts.
 
-**The four pages:**
+**The five pages:**
 
-| PANEL | VOICE | FX MOD | MIXER |
-|---|---|---|---|
-| ![PANEL](docs/img/panel.png) | ![VOICE](docs/img/voice.png) | ![FX MOD](docs/img/fx_mod.png) | ![MIXER](docs/img/mixer.png) |
+| PANEL | VOICE | FX MOD | MIXER | LAB |
+|---|---|---|---|---|
+| ![PANEL](docs/img/panel.png) | ![VOICE](docs/img/voice.png) | ![FX MOD](docs/img/fx_mod.png) | ![MIXER](docs/img/mixer.png) | ![LAB](docs/img/lab.png) |
 
 ## Quick start
 
@@ -48,7 +58,8 @@ under qemu (see [Testing](#testing)). Report anything odd under Issues.
 3. Turn **TIMBRE** and **MORPH**. On the **VOICE** page, the arrows change the chip and **SOUND** its starter sounds.
 4. Tap **STEP RANDOM** (the yellow "?" key) on a few tracks: new parts over the pattern's harmony.
 5. Turn **CHAOS** and **SHIFT** (top right of the PANEL) up a little.
-6. Save it: FX MOD, **PERF**, a **SLOT**, **SAVE**, **SAVE**.
+6. On the **LAB** page tap **TABLE >** to `MAJ ARP` and play a note: a chord from one voice. Turn **SAG** up.
+7. Save it: FX MOD, **PERF**, a **SLOT**, **SAVE**, **SAVE**.
 
 ## The voices
 
@@ -537,7 +548,8 @@ The tools:
   accent (one constant), the ZYNTH2 logo (writes `art/panel/`).
 - `tools/voices.py` and `tools/starters.py`: the voices, their twenty controls, the options' names and the starter
   sounds (writes `src/voice_defs.h`, `src/voice_opts.h` and `src/starter_defs.h`).
-- `tools/panel_art.py`: builds the four pages from the artwork (`art/panel/`), with the voice selector and the label
+- `tools/lab_tables.py`: the LAB page's 32 factory tables (writes `src/lab_tables.h`).
+- `tools/panel_art.py`: builds the five pages from the artwork (`art/panel/`), with the voice selector and the label
   windows (each voice's labels, from `tools/voices.py`).
 - `tools/preview.py`: draws a page with chosen values.
 
@@ -552,6 +564,12 @@ Offline, every build, as ARM code under qemu-arm (and in CI):
   display, TRACK, the VOICE selector (its keys, the data wheel and a Q-Link), CHAOS DEST stepped, SHIFT MIX, all 23
   voices played through the whole plugin, the readout, the encoders, SHIFT functions, the project saved and loaded,
   RESET.
+
+- **The LAB page** (in `test/arm_engine.sh` and `test/arm_sim.sh`): with the page off the output is sample for
+  sample the same as without it; a 0.1.x state loads with it off; the table's PITCH, LEVEL and TIMBRE lanes are heard
+  on all 23 voices; the wave sequence alternates its slots; each of the bend's five faults changes the sound on all 23
+  voices and nothing leaves bounds with all five full; SOUND RANDOM's reach at 10 % and 100 %; a preset's LAB lines
+  read back the same; the table's keys, the data wheel and a Q-Link on a frame fader through the wrapper.
 
 On a device: not yet (`tested.json`). The cost of each voice was compared with LXRXXL ZYNTH's voices under the same
 qemu run: the heaviest chips (OPL3, OPN2, OPM) cost about what ZYNTH's DRONE does, the others less. That is a

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the four pages of ZYNTH2's skin from the artwork (art/panel/), into the skin mpc-vst-plugins made
+"""Build the five pages of ZYNTH2's skin from the artwork (art/panel/), into the skin mpc-vst-plugins made
 from layout.conf (which only gave the tabs and their Q-Links).
 
     python3 tools/panel_art.py "<skin dir>/Plugin Skins"
@@ -36,6 +36,9 @@ import voices  # noqa: E402
 
 FONT = os.path.join(P.ROOT, "art", "fonts", "DSEG14Classic-Italic.ttf")
 LABEL_FONT = os.path.join(P.ROOT, "art", "fonts", "Michroma-Regular.ttf")
+# MPC's own font (OFL), from the framework: the LAB page's legends and tiles, at the sizes MPC's own pages use
+TI_DIR = os.path.join(P.ROOT, "third_party", "mpc-vst-plugins", "tools", "html_art", "fonts")
+PALE = (226, 233, 228)
 LIT = (102, 214, 78)            # the accent: ZYNTH2's green (art/panel, tools/zynth_art.py)
 GHOST = (12, 34, 14)            # its unlit segments
 WINDOW = (4, 7, 9)              # the display window
@@ -144,6 +147,64 @@ def printed_label(page, rect, text, cap=8):
     ox, oy = R(x + w / 2 - glow.width / 2), R(y + h / 2 - glow.height / 2)
     page.alpha_composite(glow, (ox, oy))
     page.alpha_composite(core, (ox + pad, oy + pad))
+
+
+def ti_font(px, bold=True):
+    return ImageFont.truetype(os.path.join(TI_DIR, "TitilliumWeb-%s.ttf" % ("Bold" if bold else "SemiBold")), px)
+
+
+def ti_text(img, rect, text, px, fill=PALE, glow=False):
+    """text in MPC's font, px tall, centred in rect of img (a long word is condensed to the rect, never made smaller)"""
+    x, y, w, h = [R(v) for v in rect]
+    f = ti_font(px * SS)
+    tw = int(f.getlength(text)) + 4 * SS
+    word = Image.new("RGBA", (tw, h * SS), (0, 0, 0, 0))
+    ImageDraw.Draw(word).text((tw / 2, h * SS / 2), text, font=f, anchor="mm", fill=tuple(fill) + (255,))
+    room = (w - 6) * SS
+    if tw > room:
+        word = word.resize((int(room), h * SS), Image.LANCZOS)
+    layer = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    layer.alpha_composite(word, ((w * SS - word.width) // 2, 0))
+    small = layer.resize((w, h), Image.LANCZOS)
+    if glow:
+        img.alpha_composite(small.filter(ImageFilter.GaussianBlur(2.5)), (x, y))
+    img.alpha_composite(small, (x, y))
+
+
+def tile(w, h, text, px, lit):
+    """a tile: lit (the accent's box, dark letters) or not (the display's dark window, the accent's letters)"""
+    big = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    if lit:
+        d.rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=5 * SS, fill=(196, 242, 186, 255), outline=(236, 255, 232, 255), width=SS)
+    else:
+        d.rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=5 * SS, fill=WINDOW + (255,), outline=(58, 66, 70, 255), width=SS)
+    im = big.resize((w, h), Image.LANCZOS)
+    ti_text(im, (0, 0, w, h - 2), text, px, fill=(8, 30, 10) if lit else LIT, glow=not lit)
+    return im
+
+
+def build_lab_bg(page):
+    """the LAB page's ground: the legends, the fader boxes and their numbers, the knobs' rings, the rules"""
+    L = P.LAB
+    d = ImageDraw.Draw(page)
+    for x, y, w, h in L["rules"]:
+        d.rectangle([x, y, x + w - 1, y + h - 1], fill=(60, 66, 70, 255))
+    for rect, txt, px in L["heads"]:
+        ti_text(page, rect, txt, px, fill=LIT, glow=True)
+    for rect, txt, px in L["labels"] + L["knob_labels"]:
+        ti_text(page, rect, txt, px)
+    for key, (cx, cy, s) in L["knobs"].items():
+        rl = ring_layer(s)
+        page.alpha_composite(rl, (R(cx - rl.size[0] / 2), R(cy - rl.size[1] / 2)))
+    fx, fy, fw, fh = L["fader"]
+    ny, nh, npx = L["numbers"]
+    for i in range(16):
+        x0 = P.LAB_FADER_X0 + i * P.LAB_FADER_PITCH
+        page.alpha_composite(fader_box(fw, fh), (x0 + fx, fy))
+        ti_text(page, (x0, ny, P.LAB_FADER_PITCH, nh), str(i + 1), npx)
+    for key, rect in L["sels"].items():
+        window(d, rect, 6)
 
 
 def window(d, rect, radius=6):
@@ -327,6 +388,8 @@ def make_background(tab):
             page.paste(im, (x, y))
     if tab == 3:
         build_mixer_bg(page)
+    if tab == 4:
+        build_lab_bg(page)
     if tab == 2:
         # the presets' legends, in the display's orange (as drawn by Suns Kiefer's mockup)
         for key, gx, gy, txt, lx, ly in P.PRESET_KEYS:
@@ -716,7 +779,7 @@ def build_page(sk, tab):
     """(the page's background, its components)"""
     bg = make_background(tab)
     kids = []
-    t = "fmxz"[tab]
+    t = "fmxzl"[tab]
     sx, sy = P.scale(tab)
     seen_focus = set()
 
@@ -991,6 +1054,9 @@ def build_page(sk, tab):
     # ---- the mixer (MIXER)
     if tab == 3:
         build_mixer(sk, bg, kids, place, knob, thumb)
+    # ---- the LAB page
+    if tab == 4:
+        build_lab(sk, bg, kids, place, knob, thumb, radio)
 
     # ---- the PANEL's characters
     if tab == 0:
@@ -1057,6 +1123,67 @@ def build_mixer(sk, bg, kids, place, knob, thumb):
             mkey("%s%d" % (k, n), (x0 + x, y0 + y, w, h), txt)
     fx, fy, fw, fh = P.MIX_MASTER["fader"]
     fader("mix_master", (fx, y0 + fy, fw, fh))
+
+
+def build_lab(sk, bg, kids, place, knob, thumb, radio):
+    L = P.LAB
+    # the selectors: the display's font, a filmstrip each (drag, the data wheel, a Q-Link)
+    for key, rect in L["sels"].items():
+        texts = sk.opt_names(key)
+        x, y, w, h = rect
+        f = fit_font(max(texts, key=len), w - 12, h - 10)
+        strip = Image.new("RGB", (w, h * len(texts)))
+        for i, txt in enumerate(texts):
+            strip.paste(lit_text(txt, w, h, f).convert("RGB"), (0, i * h))
+        name = sk.save(strip, "zy_l_sel_%s.png" % key)
+        dkey = "zySel_%s" % key
+        sk.defs.append(definition(dkey, KNOB_ACTIONS, [focus(w, h), filmstrip("Selector", name, len(texts), w, h)]))
+        place(dkey, key, key, rect)
+    # the keys: TABLE < and >, STORE (lit while pressed)
+    for key, (rect, txt) in L["keys"].items():
+        x, y, w, h = rect
+        off = bg.crop((x, y, x + w, y + h)).convert("RGBA")
+        on = off.copy()
+        off.alpha_composite(tile(w, h, txt, 28 if len(txt) > 1 else 34, False))
+        on.alpha_composite(tile(w, h, txt, 28 if len(txt) > 1 else 34, True))
+        on_n = sk.save(on, "zy_l_key_%s_on.png" % key)
+        off_n = sk.save(off, "zy_l_key_%s_off.png" % key)
+        dkey = "bzKey_%s" % key
+        sk.defs.append(definition(dkey, KEY_ACTIONS, [focus(w, h), button(on_n, off_n, 1, 1, w, h)]))
+        place(dkey, key, key, rect)
+    # the option tiles
+    for key, zones in L["tiles"].items():
+        words = sk.opt_names(key)
+        px = 30 if key == "seq_slot" else 26
+        radio(key, zones,
+              lambda i, img, rect, words=words, px=px: img.alpha_composite(tile(rect[2], rect[3], words[i], px, True)),
+              lambda i, img, rect, words=words, px=px: img.alpha_composite(tile(rect[2], rect[3], words[i], px, False)),
+              lab="tile")
+    for key, (cx, cy, s) in L["knobs"].items():
+        knob(key, cx, cy, s, "big")
+    # the sixteen frame faders (the artwork's slider box and cap, as the mixer's)
+    fx, fy, fw, fh = L["fader"]
+    t0, t1 = fader_travel(fw, fh)
+    cap = thumb.resize((R(fw * 0.36), R(fw * 0.36 * 25 / 14)), Image.LANCZOS)
+    for i in range(16):
+        key = "tf%d" % (i + 1)
+        rect = (P.LAB_FADER_X0 + i * P.LAB_FADER_PITCH + fx, fy, fw, fh)
+        name, frames = slider_strip(sk, bg, rect, cap, t0, t1, "zy_l_fader_%s.png" % key)
+        dkey = "zyFrame_%s" % key
+        sk.defs.append(definition(dkey, KNOB_ACTIONS, [focus(fw + 24, fh), filmstrip("Fader", name, frames, fw, fh, "Vertical", 12, 0)]))
+        place(dkey, key, key, (rect[0] - 12, fy, fw + 24, fh))
+    # the table's length: a lit bar under the frames it plays (a picture per length)
+    by, bh = L["len_bar"]
+    x0, x1 = P.LAB_FADER_X0, P.LAB_FADER_X0 + 16 * P.LAB_FADER_PITCH
+    for n in range(16):
+        im = bg.crop((x0, by, x1, by + bh)).convert("RGBA")
+        dd = ImageDraw.Draw(im)
+        for i in range(16):
+            cx0 = i * P.LAB_FADER_PITCH + 8
+            dd.rounded_rectangle([cx0, 0, cx0 + P.LAB_FADER_PITCH - 17, bh - 1], radius=2,
+                                 fill=LIT + (255,) if i <= n else (40, 46, 48, 255))
+        name = sk.save(im, "zy_l_len_%d.png" % n)
+        kids.append(picture(name, (x0, by, x1 - x0, bh), sk.index["tbl_len"], n, 16))
 
 
 # ------------------------------------------------------------------------------------------------ selector looks

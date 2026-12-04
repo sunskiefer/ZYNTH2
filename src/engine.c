@@ -117,7 +117,7 @@ static float read_value(const ParamMap *m, const char *v)
 static int m_kind_editable(int i)
 {
     const int k = PARAM_MAP[i].kind;
-    return k == PK_SOUND || k == PK_GLOBAL || k == PK_MIX ||
+    return k == PK_SOUND || k == PK_GLOBAL || k == PK_MIX || k == PK_LAB ||
            (k == PK_UI && PARAM_MAP[i].id != UI_TRACK && PARAM_MAP[i].id != UI_SLOT);
 }
 
@@ -140,8 +140,13 @@ static void set_param(void *p, const char *k, const char *v)
         switch (m->kind) {
         case PK_SOUND: {
             Sound *snd = &x->p.snd[x->ui.track];
-            if (m->id == SP_VOICE) sound_setVoice(snd, (int)read_value(m, v));
-            else if (m->id >= SP_V1 && m->id <= SP_V20) sound_setSlider(snd, m->id - SP_V1, read_value(m, v));
+            if (m->id == SP_VOICE) { sound_setVoice(snd, (int)read_value(m, v)); lab_slotsFromSound(&x->p.lab[x->ui.track], snd); }
+            else if (m->id >= SP_V1 && m->id <= SP_V20) {
+                Lab *lb = &x->p.lab[x->ui.track];
+                sound_setSlider(snd, m->id - SP_V1, read_value(m, v));
+                /* the wave sequence on: the fader is the selected slot's */
+                if (lb->seqOn && m->id - SP_V1 < LAB_OWN) lb->sv[lb->slot][m->id - SP_V1] = (uint16_t)(snd->v[m->id] * 65535.f + 0.5f);
+            }
             else { snd->v[m->id] = read_value(m, v); sound_sync(snd); }
             ui_soundTouched(x, m->id);
             break;
@@ -179,6 +184,9 @@ static void set_param(void *p, const char *k, const char *v)
             else x->p.send[t] = f;
             break;
         }
+        case PK_LAB:
+            lab_set(x, m->id, read_value(m, v));
+            break;
         case PK_BUTTON:
             /* a tap: whatever value the host sends is a press (the key's picture is its LED, which the host toggled on
              * its own: report the real LED again a moment after the tap so the picture follows it) */
@@ -253,6 +261,12 @@ static int get_param(void *p, const char *k, char *buf, int n)
             if (on) return 0;
             snprintf(t2, sizeof t2, "%.5f", v);
             return put(buf, n, t2);
+        }
+        case PK_LAB: {
+            const float v = lab_get(x, m->id);
+            if (on) return 0;
+            if (m->nopts) snprintf(t, sizeof t, "%d", (int)v); else snprintf(t, sizeof t, "%.5f", v);
+            return put(buf, n, t);
         }
         case PK_SHOW: {
             char d[4];

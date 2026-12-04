@@ -103,6 +103,7 @@ void bl_factory(Bl *x)
             else s->v[SOUNDS[t][i].sp] = SOUNDS[t][i].v;
         }
         sound_sync(s);
+        lab_init(&x->p.lab[t], s);
     }
     for (i = 0; i < (int)(sizeof NOTES / sizeof NOTES[0]); i++) {
         Step *st = &x->p.pats[NOTES[i].pat].t[NOTES[i].track].s[NOTES[i].step - 1];

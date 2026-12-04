@@ -10,6 +10,7 @@ MPC_VST="${MPC_VST:-$PWD/third_party/mpc-vst-plugins}"
 ZIG="${ZIG:-python3 -m ziglang}"
 NAME="L'Cronx - VST - ZYNTH2"
 . ./build_srcs.sh
+python3 tools/lab_tables.py
 python3 tools/gen_params.py
 python3 tools/panel.py --check
 

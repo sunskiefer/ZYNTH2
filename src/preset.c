@@ -112,7 +112,7 @@ static int write_async(const char *dir, const char *path, char *buf, size_t len)
     return 1;
 }
 
-static char *sound_text(const Sound *s, size_t *len)
+static char *sound_text(const Sound *s, const Lab *lb, size_t *len)
 {
     size_t cap = 65536, n;
     char *b = malloc(cap);
@@ -129,6 +129,7 @@ static char *sound_text(const Sound *s, size_t *len)
             if (SOUND_DEFS[k].nopts) n += (size_t)snprintf(b + n, cap - n, "m%d.%s=%d\n", e, SOUND_DEFS[k].key, (int)s->full[e][k]);
             else n += (size_t)snprintf(b + n, cap - n, "m%d.%s=%.6f\n", e, SOUND_DEFS[k].key, s->full[e][k]);
         }
+    if (lb && n + 1400 < cap) n += (size_t)lab_write(lb, b + n, (int)(cap - n));   /* 0.2.0: the LAB page */
     *len = n < cap ? n : cap - 1;
     return b;
 }
@@ -140,7 +141,7 @@ static int save(Bl *x)
     size_t len = 0;
     folder(x, x->pr.kind, dir, sizeof dir);
     file_path(x, x->pr.kind, x->pr.slot, path, sizeof path);
-    if (x->pr.kind == PR_SOUND) buf = sound_text(&x->p.snd[x->ui.track], &len);
+    if (x->pr.kind == PR_SOUND) buf = sound_text(&x->p.snd[x->ui.track], &x->p.lab[x->ui.track], &len);
     else {
         int l = 0;
         buf = store_serialize(x, &l);   /* a snapshot: the card write happens later, off the audio thread */
@@ -202,17 +203,23 @@ static int load(Bl *x)
     return 1;
 }
 
-static int parse_sound(const char *text, Sound *s)
+static int parse_sound(const char *text, Sound *s, Lab *lb)
 {
     const char *p = text;
-    int k, got = 0;
+    int k, got = 0, hasLab = 0;
     if (strncmp(p, SOUND_MAGIC, strlen(SOUND_MAGIC))) return 0;
     init_sound(s);   /* a key the file lacks: its default */
+    lab_init(lb, NULL);
     while ((p = strchr(p, '\n'))) {
         char key[48], sub[40];
         float v;
         int e, j;
         p++;
+        if (!strncmp(p, "lab.", 4)) {   /* 0.2.0: the LAB page */
+            const char *eq = strchr(p, '=');
+            if (eq && eq - p < 40 && sscanf(p, "%47[^=\n]", key) == 1 && lab_parseLine(lb, key, eq + 1)) hasLab = 1;
+            continue;
+        }
         if (sscanf(p, "%47[^=\n]=%f", key, &v) != 2) continue;
         if (sscanf(key, "m%d.%39s", &e, sub) == 2) {   /* a voice's whole sound (0.2.0) */
             if (e < 0 || e >= NUM_ENGINES) continue;
@@ -239,6 +246,8 @@ static int parse_sound(const char *text, Sound *s)
         s->v[SP_SUSTAIN] = s->v[SP_VCA_DEC] <= 0.02f ? 1.f : 0.f;
     }
     sound_sync(s);   /* the sound in use is the file's */
+    if (!hasLab) lab_slotsFromSound(lb, s);   /* a 0.1.x sound: the LAB page off, its slots the sound */
+    lab_sanitize(lb);
     return got > 0;
 }
 
@@ -258,8 +267,10 @@ void preset_poll(Bl *x)
         if (x->pr.loading) x->pr.loading--;
         if (l->kind == PR_SOUND) {
             Sound s;
-            if (l->text && parse_sound(l->text, &s)) {
+            Lab lb;
+            if (l->text && parse_sound(l->text, &s, &lb)) {
                 x->p.snd[l->track] = s;
+                x->p.lab[l->track] = lb;
                 say(x, "LOADED SOUND %02d ON T%d", l->slot, l->track);
             } else say(x, "SOUND %02d: CAN'T READ IT", l->slot, l->track);
         } else {

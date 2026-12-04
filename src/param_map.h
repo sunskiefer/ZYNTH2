@@ -4,7 +4,8 @@
 #include "param_ids.h"
 #define UNUSED __attribute__((unused))
 
-enum { PK_SOUND, PK_GLOBAL, PK_UI, PK_BUTTON, PK_SHOW, PK_MIX };
+enum { PK_SOUND, PK_GLOBAL, PK_UI, PK_BUTTON, PK_SHOW, PK_MIX, PK_LAB };
+enum { LB_TBL, LB_SPEED, LB_DEPTH, LB_LEN, LB_LOOP, LB_LANE, LB_F1, LB_F2, LB_F3, LB_F4, LB_F5, LB_F6, LB_F7, LB_F8, LB_F9, LB_F10, LB_F11, LB_F12, LB_F13, LB_F14, LB_F15, LB_F16, LB_SEQ_ON, LB_SLOT, LB_SEQ_LEN, LB_ORDER, LB_GLIDE, LB_GLITCH, LB_BIT, LB_STUCK, LB_CLOCK, LB_SAG, LB_SEED, LB_COUNT };
 enum { UI_SEL, UI_NOTE, UI_TRACK, UI_SLOT, UI_RND_AMT, UI_SRND_AMT, UI_TIMBRE, UI_MORPH };
 enum { SH_DISP1, SH_DISP2, SH_DISP3, SH_DOT1, SH_DOT2, SH_DOT3, SH_READOUT, SH_SNDNAME };
 
@@ -214,6 +215,42 @@ static const ParamMap PARAM_MAP[P_COUNT] UNUSED = {
     {PK_MIX, 45, 0},   /* mix_shs6 */
     {PK_MIX, 46, 0},   /* mix_shs7 */
     {PK_MIX, 47, 0},   /* mix_shs8 */
+    {PK_LAB, LB_TBL, 41},   /* tbl */
+    {PK_LAB, LB_SPEED, 8},   /* tbl_speed */
+    {PK_LAB, LB_DEPTH, 0},   /* tbl_depth */
+    {PK_LAB, LB_LEN, 16},   /* tbl_len */
+    {PK_LAB, LB_LOOP, 3},   /* tbl_loop */
+    {PK_LAB, LB_LANE, 5},   /* tbl_lane */
+    {PK_LAB, LB_F1, 0},   /* tf1 */
+    {PK_LAB, LB_F2, 0},   /* tf2 */
+    {PK_LAB, LB_F3, 0},   /* tf3 */
+    {PK_LAB, LB_F4, 0},   /* tf4 */
+    {PK_LAB, LB_F5, 0},   /* tf5 */
+    {PK_LAB, LB_F6, 0},   /* tf6 */
+    {PK_LAB, LB_F7, 0},   /* tf7 */
+    {PK_LAB, LB_F8, 0},   /* tf8 */
+    {PK_LAB, LB_F9, 0},   /* tf9 */
+    {PK_LAB, LB_F10, 0},   /* tf10 */
+    {PK_LAB, LB_F11, 0},   /* tf11 */
+    {PK_LAB, LB_F12, 0},   /* tf12 */
+    {PK_LAB, LB_F13, 0},   /* tf13 */
+    {PK_LAB, LB_F14, 0},   /* tf14 */
+    {PK_LAB, LB_F15, 0},   /* tf15 */
+    {PK_LAB, LB_F16, 0},   /* tf16 */
+    {PK_LAB, LB_SEQ_ON, 2},   /* seq_on */
+    {PK_LAB, LB_SLOT, 8},   /* seq_slot */
+    {PK_LAB, LB_SEQ_LEN, 8},   /* seq_len */
+    {PK_LAB, LB_ORDER, 3},   /* seq_order */
+    {PK_LAB, LB_GLIDE, 0},   /* seq_glide */
+    {PK_LAB, LB_GLITCH, 0},   /* bend_glitch */
+    {PK_LAB, LB_BIT, 0},   /* bend_bit */
+    {PK_LAB, LB_STUCK, 0},   /* bend_stuck */
+    {PK_LAB, LB_CLOCK, 0},   /* bend_clock */
+    {PK_LAB, LB_SAG, 0},   /* bend_sag */
+    {PK_LAB, LB_SEED, 2},   /* bend_seed */
+    {PK_BUTTON, B_TBL_PREV, 0},   /* tbl_prev */
+    {PK_BUTTON, B_TBL_NEXT, 0},   /* tbl_next */
+    {PK_BUTTON, B_SEQ_STORE, 0},   /* seq_store */
 };
 
 typedef struct { const char *key, *name; float def; uint8_t nopts; const char *const *opts; } SoundDef;
@@ -313,4 +350,48 @@ static const SoundDef GLOBAL_DEFS[] UNUSED = {
     {"shift_fb", "SHIFT FEEDBACK", 0.0f, 0, 0},
     {"shift_mode", "SHIFT MODE", 0.0f, 2, OPTS_G_SHIFT_MODE},
     {"shift_mix", "SHIFT MIX", 0.0f, 0, 0},
+};
+static const char *const OPTS_LB_SPEED[] UNUSED = {"25 FPS", "50 FPS", "60 FPS", "100 FPS", "200 FPS", "1/16", "1/32", "1/64"};
+static const char *const OPTS_LB_LEN[] UNUSED = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"};
+static const char *const OPTS_LB_LOOP[] UNUSED = {"ONCE", "LOOP", "PING"};
+static const char *const OPTS_LB_LANE[] UNUSED = {"PITCH", "LEVEL", "TIMBRE", "MORPH", "WAVE"};
+static const char *const OPTS_LB_SEQ_ON[] UNUSED = {"OFF", "ON"};
+static const char *const OPTS_LB_SLOT[] UNUSED = {"1", "2", "3", "4", "5", "6", "7", "8"};
+static const char *const OPTS_LB_SEQ_LEN[] UNUSED = {"1", "2", "3", "4", "5", "6", "7", "8"};
+static const char *const OPTS_LB_ORDER[] UNUSED = {"FWD", "PING", "RND"};
+static const char *const OPTS_LB_SEED[] UNUSED = {"FREE", "LOCK"};
+static const SoundDef LAB_DEFS[] UNUSED = {
+    {"tbl", "TABLE", 0.0f, 41, 0},
+    {"tbl_speed", "TABLE SPEED", 1.0f, 8, OPTS_LB_SPEED},
+    {"tbl_depth", "TABLE DEPTH", 1.0f, 0, 0},
+    {"tbl_len", "TABLE LENGTH", 15.0f, 16, OPTS_LB_LEN},
+    {"tbl_loop", "TABLE LOOP", 1.0f, 3, OPTS_LB_LOOP},
+    {"tbl_lane", "TABLE LANE", 0.0f, 5, OPTS_LB_LANE},
+    {"tf1", "FRAME 1", 0.5f, 0, 0},
+    {"tf2", "FRAME 2", 0.5f, 0, 0},
+    {"tf3", "FRAME 3", 0.5f, 0, 0},
+    {"tf4", "FRAME 4", 0.5f, 0, 0},
+    {"tf5", "FRAME 5", 0.5f, 0, 0},
+    {"tf6", "FRAME 6", 0.5f, 0, 0},
+    {"tf7", "FRAME 7", 0.5f, 0, 0},
+    {"tf8", "FRAME 8", 0.5f, 0, 0},
+    {"tf9", "FRAME 9", 0.5f, 0, 0},
+    {"tf10", "FRAME 10", 0.5f, 0, 0},
+    {"tf11", "FRAME 11", 0.5f, 0, 0},
+    {"tf12", "FRAME 12", 0.5f, 0, 0},
+    {"tf13", "FRAME 13", 0.5f, 0, 0},
+    {"tf14", "FRAME 14", 0.5f, 0, 0},
+    {"tf15", "FRAME 15", 0.5f, 0, 0},
+    {"tf16", "FRAME 16", 0.5f, 0, 0},
+    {"seq_on", "WAVE SEQ", 0.0f, 2, OPTS_LB_SEQ_ON},
+    {"seq_slot", "SEQ SLOT", 0.0f, 8, OPTS_LB_SLOT},
+    {"seq_len", "SEQ LENGTH", 3.0f, 8, OPTS_LB_SEQ_LEN},
+    {"seq_order", "SEQ ORDER", 0.0f, 3, OPTS_LB_ORDER},
+    {"seq_glide", "SEQ GLIDE", 0.0f, 0, 0},
+    {"bend_glitch", "BEND GLITCH", 0.0f, 0, 0},
+    {"bend_bit", "BEND BIT ERROR", 0.0f, 0, 0},
+    {"bend_stuck", "BEND STUCK", 0.0f, 0, 0},
+    {"bend_clock", "BEND CLOCK", 0.0f, 0, 0},
+    {"bend_sag", "BEND SAG", 0.0f, 0, 0},
+    {"bend_seed", "BEND SEED", 0.0f, 2, OPTS_LB_SEED},
 };

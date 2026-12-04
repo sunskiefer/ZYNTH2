@@ -30,7 +30,7 @@ def main(skin, out, tab, sets):
         i = [p["key"] for p in params].index(k)
         if k.startswith("disp"):
             v = str(gen_params.GLYPHS.index(v if v != "_" else " "))
-        if k == "readout":
+        if k in ("readout", "snd_name"):
             texts[i] = v
             continue
         vals[i] = (float(v), vals[i][1])

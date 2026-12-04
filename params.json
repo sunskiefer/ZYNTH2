@@ -1795,6 +1795,357 @@
    "min": 0,
    "max": 1,
    "default": 1.0
+  },
+  {
+   "key": "tbl",
+   "name": "TABLE",
+   "default": 0,
+   "options": [
+    "OFF",
+    "OCT ARP",
+    "OCT 3",
+    "MAJ ARP",
+    "MIN ARP",
+    "MAJ7 ARP",
+    "MIN7 ARP",
+    "SUS4 ARP",
+    "DIM ARP",
+    "FIFTHS",
+    "OCT DOWN",
+    "TRILL",
+    "TRILL 2",
+    "ARP 16TH",
+    "ARP 32ND",
+    "SLIDE UP",
+    "SLIDE DN",
+    "KICK DROP",
+    "LASER",
+    "COIN",
+    "POWER UP",
+    "JUMP",
+    "CLICK",
+    "TREMOLO",
+    "GATE",
+    "STUTTER",
+    "ECHO",
+    "DECAY",
+    "SWELL",
+    "T SWEEP",
+    "T BLIP",
+    "M SWEEP",
+    "WAVE CYC",
+    "USER 1",
+    "USER 2",
+    "USER 3",
+    "USER 4",
+    "USER 5",
+    "USER 6",
+    "USER 7",
+    "USER 8"
+   ]
+  },
+  {
+   "key": "tbl_speed",
+   "name": "TABLE SPEED",
+   "default": 1,
+   "options": [
+    "25 FPS",
+    "50 FPS",
+    "60 FPS",
+    "100 FPS",
+    "200 FPS",
+    "1/16",
+    "1/32",
+    "1/64"
+   ]
+  },
+  {
+   "key": "tbl_depth",
+   "name": "TABLE DEPTH",
+   "default": 1.0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tbl_len",
+   "name": "TABLE LENGTH",
+   "default": 15,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+   ]
+  },
+  {
+   "key": "tbl_loop",
+   "name": "TABLE LOOP",
+   "default": 1,
+   "options": [
+    "ONCE",
+    "LOOP",
+    "PING"
+   ]
+  },
+  {
+   "key": "tbl_lane",
+   "name": "TABLE LANE",
+   "default": 0,
+   "options": [
+    "PITCH",
+    "LEVEL",
+    "TIMBRE",
+    "MORPH",
+    "WAVE"
+   ]
+  },
+  {
+   "key": "tf1",
+   "name": "FRAME 1",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf2",
+   "name": "FRAME 2",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf3",
+   "name": "FRAME 3",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf4",
+   "name": "FRAME 4",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf5",
+   "name": "FRAME 5",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf6",
+   "name": "FRAME 6",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf7",
+   "name": "FRAME 7",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf8",
+   "name": "FRAME 8",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf9",
+   "name": "FRAME 9",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf10",
+   "name": "FRAME 10",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf11",
+   "name": "FRAME 11",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf12",
+   "name": "FRAME 12",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf13",
+   "name": "FRAME 13",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf14",
+   "name": "FRAME 14",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf15",
+   "name": "FRAME 15",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "tf16",
+   "name": "FRAME 16",
+   "default": 0.5,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "seq_on",
+   "name": "WAVE SEQ",
+   "default": 0,
+   "options": [
+    "OFF",
+    "ON"
+   ]
+  },
+  {
+   "key": "seq_slot",
+   "name": "SEQ SLOT",
+   "default": 0,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "key": "seq_len",
+   "name": "SEQ LENGTH",
+   "default": 3,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "key": "seq_order",
+   "name": "SEQ ORDER",
+   "default": 0,
+   "options": [
+    "FWD",
+    "PING",
+    "RND"
+   ]
+  },
+  {
+   "key": "seq_glide",
+   "name": "SEQ GLIDE",
+   "default": 0.0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "bend_glitch",
+   "name": "BEND GLITCH",
+   "default": 0.0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "bend_bit",
+   "name": "BEND BIT ERROR",
+   "default": 0.0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "bend_stuck",
+   "name": "BEND STUCK",
+   "default": 0.0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "bend_clock",
+   "name": "BEND CLOCK",
+   "default": 0.0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "bend_sag",
+   "name": "BEND SAG",
+   "default": 0.0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "key": "bend_seed",
+   "name": "BEND SEED",
+   "default": 0,
+   "options": [
+    "FREE",
+    "LOCK"
+   ]
+  },
+  {
+   "key": "tbl_prev",
+   "name": "TABLE <",
+   "display": "string",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "tbl_next",
+   "name": "TABLE >",
+   "display": "string",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "seq_store",
+   "name": "SEQ STORE",
+   "display": "string",
+   "min": 0,
+   "max": 1,
+   "default": 0
   }
  ]
 }

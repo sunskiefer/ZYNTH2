@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ZYNTH2's four pages: where every control of the artwork sits on MPC's plugin screen.
+"""ZYNTH2's five pages: where every control of the artwork sits on MPC's plugin screen.
 
     python3 tools/panel.py --write     (writes layout.conf from this file)
     python3 tools/panel.py --check     (fails when layout.conf is stale)
@@ -12,6 +12,8 @@ plugin area:
                ACCENT knobs above, the SOUND selector and the pitch envelope below; a readout at the bottom
     FX MOD     (0.2.0) modules_bg.png's bottom (the delay and the gate/duck, y 395..625) over its sound modules (DRIVE,
                FILTER, SWARM, MODULATOR: y 248..418), at 1.28, and a readout
+    LAB        (ZYNTH2 0.2.0) the mixer's ground; the selected track's instrument TABLE (sixteen frame faders),
+               WAVE SEQ (eight slots) and circuit BEND (five faults)
     MIXER      (0.2.0) the vein texture and eight strips (the track, PAN, DLY SEND, LEVEL, MUTE and SOLO the size of the
                step keys) and MASTER
 The VOICE and FX MOD pictures are put together by tools/panel_art.py (compose()); positions on them are given here in
@@ -32,7 +34,7 @@ Y0 = 86
 W, H = 1280, 628
 ART_W, ART_H = 1000, 625
 
-TABS = ["PANEL", "VOICE", "FX MOD", "MIXER"]
+TABS = ["PANEL", "VOICE", "FX MOD", "MIXER", "LAB"]
 
 
 def fx(y):
@@ -54,6 +56,7 @@ PAGES = {
     1: ("voice", (0, 0, 1000, 456), 1.28, 1.28),     # composed (panel_art.compose)
     2: ("fxmod", (0, 0, 1000, 400), 1.28, 1.28),     # composed
     3: ("mixer_bg.png", (0, 0, 1000, 491), 1.28, 1.28),
+    4: ("mixer_bg.png", (0, 0, 1000, 491), 1.28, 1.28),     # LAB (0.2.0): the same ground as the mixer
 }
 # the parts of modules_bg.png that are wiped before the pages are put together (artwork pixels)
 MASKS = {
@@ -61,7 +64,7 @@ MASKS = {
     2: [(383, 395, 94, 20)],
 }
 VOICE_CENTRE = (380, 242, 168, 214)   # VOICE: the second row's centre column (its copy of the ACCENT knobs), cleared
-READOUT = {1: (0, 586, 1280, 42), 2: (0, 516, 1280, 108), 3: (0, 586, 1280, 42)}   # page px: the readout strip
+READOUT = {1: (0, 586, 1280, 42), 2: (0, 516, 1280, 108), 3: (0, 586, 1280, 42), 4: (0, 586, 1280, 42)}   # page px: the readout strip
 MIXER_Y = 4                                                        # page px: the mixer (MIXER)
 
 
@@ -262,6 +265,58 @@ MIX = {   # inside a strip (x from its left edge, y from MIXER_Y)
 MIX_MASTER = {"label": (MASTER_X, 10, 1280 - MASTER_X - 8, 26), "fader": (MASTER_X + 40, 44, 56, 510)}
 
 
+# ---------------------------------------------------------------- the LAB page (0.2.0, page pixels)
+# Three blocks on the mixer's ground: TABLE across the top (the table, its speed, length, depth, the lane tiles, LOOP and
+# the sixteen frame faders), WAVE SEQ bottom left, BEND bottom right. Everything is ZYNTH2's own art (the fader box and
+# cap, the knob, the display's font for the selectors); the legends are new text (Titillium Web, MPC's own font).
+LAB_FADER_X0, LAB_FADER_PITCH = 14, 78
+LAB = {
+    "heads": [((14, 8, 100, 44), "TABLE", 32), ((14, 366, 150, 44), "WAVE SEQ", 32), ((664, 366, 90, 44), "BEND", 32)],
+    "labels": [((532, 8, 92, 44), "SPEED", 26), ((846, 8, 56, 44), "LEN", 26), ((986, 8, 84, 44), "DEPTH", 26),
+               ((14, 490, 52, 44), "LEN", 26), ((464, 546, 130, 30), "GLIDE", 26), ((952, 366, 76, 44), "SEED", 26)],
+    # the selectors in the display's font: key -> rect
+    "sels": {"tbl": (166, 6, 296, 46), "tbl_speed": (628, 6, 206, 46), "tbl_len": (906, 6, 66, 46), "seq_len": (70, 488, 66, 46)},
+    # keys (tiles that are pressed): key -> (rect, text)
+    "keys": {"tbl_prev": ((114, 6, 48, 46), "<"), "tbl_next": ((466, 6, 48, 46), ">"), "seq_store": ((492, 366, 138, 44), "STORE")},
+    # option tiles: key -> [rect per option]
+    "tiles": {
+        "tbl_lane": [(14 + i * 152, 68, 146, 42) for i in range(5)],
+        "tbl_loop": [(806 + i * 154, 68, 148, 42) for i in range(3)],
+        "seq_on": [(176, 366, 86, 44), (266, 366, 86, 44)],
+        "seq_slot": [(14 + i * 77, 418, 72, 58) for i in range(8)],
+        "seq_order": [(152 + i * 98, 488, 94, 46) for i in range(3)],
+        "bend_seed": [(1032, 366, 112, 44), (1148, 366, 112, 44)],
+    },
+    # knobs: key -> (cx, cy, size), and each one's legend under it
+    "knobs": {"tbl_depth": (1112, 31, 50), "seq_glide": (529, 510, 62),
+              "bend_glitch": (722, 470, 84), "bend_bit": (844, 470, 84), "bend_stuck": (966, 470, 84),
+              "bend_clock": (1088, 470, 84), "bend_sag": (1210, 470, 84)},
+    "knob_labels": [((662, 528, 120, 34), "GLITCH", 26), ((784, 528, 120, 34), "BIT ERR", 26), ((906, 528, 120, 34), "STUCK", 26),
+                    ((1028, 528, 120, 34), "CLOCK", 26), ((1150, 528, 120, 34), "SAG", 26)],
+    # the sixteen frame faders: the box (x from the column's left, y, w, h), the numbers under them, the length's bar
+    "fader": (17, 118, 44, 204),
+    "numbers": (324, 28, 26),          # y, h, px
+    "len_bar": (354, 5),               # y, h: lit under the frames the table plays
+    "rules": [(8, 361, 1264, 2), (647, 368, 2, 210)],
+}
+
+
+def lab_controls():
+    """(key, x, y) of the LAB page's parameters (not its keys)"""
+    out = []
+    for key, (x, y, w, h) in LAB["sels"].items():
+        out.append((key, x + w / 2, y + h / 2))
+    for key, zones in LAB["tiles"].items():
+        x, y, w, h = zones[0]
+        out.append((key, x + w / 2, y + h / 2))
+    for key, (cx, cy, s) in LAB["knobs"].items():
+        out.append((key, cx, cy))
+    fx, fy, fw, fh = LAB["fader"]
+    for i in range(16):
+        out.append(("tf%d" % (i + 1), LAB_FADER_X0 + i * LAB_FADER_PITCH + fx + fw / 2, fy + fh / 2))
+    return out
+
+
 # ---------------------------------------------------------------- Q-Links: every parameter of a page, in reading order
 def controls(tab):
     """(key, page x, page y) of every parameter on a page (not the keys: they are pressed, not turned)"""
@@ -288,6 +343,8 @@ def controls(tab):
             out.append((key,) + page(tab, x + w / 2, y + h / 2))
         x, y, w, h = PRESET_SLOT
         out.append(("pr_slot", x + w / 2, y + h / 2))
+    if tab == 4:
+        out += lab_controls()
     seen, uniq = set(), []
     for c in out:
         if c[0] not in seen:
@@ -296,7 +353,7 @@ def controls(tab):
     return uniq
 
 
-ROW_GAP = {0: 48, 1: 110, 2: 48, 3: 48}   # page px: how far below a row's top a control still belongs to that row
+ROW_GAP = {0: 48, 1: 110, 2: 48, 3: 48, 4: 48}   # page px: how far below a row's top a control still belongs to that row
 
 
 def rows_of(items, row_gap):
@@ -334,7 +391,7 @@ def chunks(keys, n=8):
 
 
 QLINK_FILE = os.path.join(ROOT, "qlinks.json")   # the Q-Link order (the Q-Link Map's format)
-PAGE_IDS = ["panel", "voice", "fxmod", "mixer"]
+PAGE_IDS = ["panel", "voice", "fxmod", "mixer", "lab"]
 
 
 def mapped_keys(tab):
@@ -368,7 +425,7 @@ def qlink_pages(tab):
 
 def qlink_names(tab):
     """each Q-Link page's short name in MPC's page strip"""
-    base = ["PANEL", "VOICE", "FX MOD", "MIXER"][tab]
+    base = ["PANEL", "VOICE", "FX MOD", "MIXER", "LAB"][tab]
     return ["%s %d" % (base, i + 1) for i in range(len(qlink_pages(tab)))]
 
 
@@ -376,7 +433,7 @@ def layout_lines():
     """layout.conf: each tab with a knob per Q-Link control (panel_art.py replaces every control) and its Q-Links"""
     L = ["# ZYNTH2 -- page layout (mpc-vst-plugins layout.conf syntax: tools/shadow_skin.py).",
          "# GENERATED by tools/panel.py: edit that, then run `python3 tools/panel.py --write`. tools/panel_art.py then",
-         "# builds every control of the four pages from the artwork (art/panel/).",
+         "# builds every control of the five pages from the artwork (art/panel/).",
          "theme_bg=0e0e0e", "theme_panel=0e0e0e", "theme_ink=ececec", "theme_ink_dim=cfcfcf", "theme_accent=66d64e",
          "theme_knob_ring=66d64e", "theme_seg_active=66d64e", ""]
     for t, name in enumerate(TABS):

@@ -4,7 +4,7 @@ K=third_party/chips
 # the LXR's band-limited oscillator tables (const data only: the SUB oscillator)
 LXR_SRCS="$L/DSPAudio/wavetable.c"
 # the plugin (C)
-PLUGIN_SRCS="src/voice.c src/fx.c src/seq.c src/ui.c src/bl.c src/factory.c src/store.c src/preset.c src/engine.c src/sound.c src/random.c src/seqgen.c src/alien.c src/engines.c src/eng_chips.c"
+PLUGIN_SRCS="src/voice.c src/fx.c src/seq.c src/ui.c src/bl.c src/factory.c src/store.c src/preset.c src/engine.c src/sound.c src/random.c src/seqgen.c src/alien.c src/engines.c src/eng_chips.c src/lab.c"
 # the engines alone (test/eng_test.c)
 ENG_SRCS="src/engines.c src/eng_chips.c"
 # the chip cores (C, MIT): AY-3-8910 / YM2149, SN76489, Konami SCC, YM2413 / VRC7
