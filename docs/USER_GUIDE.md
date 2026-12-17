@@ -813,3 +813,7 @@ pattern repeats with its damage in the same places.
    pattern now plays four sounds in turn. **RND** shuffles them, **GLIDE** melts one into the next.
 5. **Break it.** **SAG** to half: every note dips like a toy with flat batteries. **GLITCH** to a third with SEED
    on **LOCK**: the same hiccups every bar. **CLOCK** up: grit and drift. Zero them all to go back.
+
+## MIDI control
+
+MIDI CC 20-35 move the first panel's Q-Links, and NRPN reaches every parameter by its fixed number, on any channel, with no MIDI Learn. The full table of numbers is in the README.

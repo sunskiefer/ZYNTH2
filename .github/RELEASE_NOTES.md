@@ -1,3 +1,5 @@
+ZYNTH2 0.2.1: MIDI control is on again. MIDI CC 20-35 move the first panel's Q-Links and NRPN reaches every parameter by its fixed number (table in the README), on any channel, with no MIDI Learn. Installs over the previous version in place.
+
 **ZYNTH2 0.2.0: the LAB page, and builds for every MPC.**
 
 A chip synth for Force and MPC: 23 retro sound chips as voices, eight tracks, a step sequencer. New in 0.2.0:

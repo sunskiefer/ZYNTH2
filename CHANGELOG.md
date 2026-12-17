@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- MIDI control switched back on (it had been off since the first version): MIDI CC 20-35 move the first panel's Q-Links and NRPN reaches every parameter by its fixed number, on any channel, with no MIDI Learn. The table of numbers is in the README. This is what lets the AXiS phone app's ZYNTH2 presets move the knobs straight away. Nothing else changed; installs over the last version in place.
+
 ## 0.2.0
 "Something is needed to give it a different style of synthesis": a fifth page, **LAB**, with the three ways the chips'
 own music players made sound. Per track, all off until switched on.
